@@ -91,7 +91,7 @@ namespace GameOff.Game.UI
         {
             var items = new System.Collections.Generic.List<MenuList.Item> { Button("PLAY", () => loop.EnterSelect()) };
             if (Unlocks.EndlessOnTitle) items.Add(Button("ENDLESS", () => loop.EnterSelect(RunMode.Endless)));
-            items.Add(Button("TEST MODE", () => loop.StartTestMode()));
+            if (Unlocks.All) items.Add(Button("TEST MODE", () => loop.StartTestMode())); // the tester's switch only
             items.Add(Button("LAB", () => loop.StartLab()));
             items.Add(Button("OPTIONS", () => OpenOptions(titleMenu)));
             // A browser tab has nothing to quit to (2026-12-02).
