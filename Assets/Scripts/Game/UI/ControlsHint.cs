@@ -18,14 +18,37 @@ namespace GameOff.Game.UI
         private GameObject _keys, _mouse, _touchLeft, _touchRight;
         public bool ShowsTouch => _touchLeft != null && _touchLeft.activeSelf;
 
-        private void Update()
+        private float _side;
+        private bool _tucked;
+        /// <summary>Where the two pictures sit when tucked under the pause menu's STATS panel (the BUILD panel fills the left).</summary>
+        public const float TuckedKeysX = 470f, TuckedMouseX = 740f;
+        public bool Tucked => _tucked;
+        public float KeysX => _keys != null ? ((RectTransform)_keys.transform).anchoredPosition.x : 0f;
+
+        /// <summary>
+        /// 2026-12-02: on the pause menu the keys picture sat on top of the BUILD panel. Tucked, both pictures go to the right,
+        /// under STATS; the stick pictures (too wide for that) are left out: the sticks themselves are on the screen.
+        /// </summary>
+        public void SetTucked(bool tucked)
         {
+            _tucked = tucked;
+            if (_keys == null) return;
+            ((RectTransform)_keys.transform).anchoredPosition = new Vector2(tucked ? TuckedKeysX : -_side, 0f);
+            ((RectTransform)_mouse.transform).anchoredPosition = new Vector2(tucked ? TuckedMouseX : _side, 0f);
+            Refresh();
+        }
+
+        private void Update() => Refresh();
+
+        private void Refresh()
+        {
+            if (_touchLeft == null) return;
             bool touch = GameOff.Game.Gameplay.TouchControls.Touchy;
-            if (_touchLeft == null || _touchLeft.activeSelf == touch) return;
-            _keys.SetActive(!touch);
-            _mouse.SetActive(!touch);
-            _touchLeft.SetActive(touch);
-            _touchRight.SetActive(touch);
+            bool sticks = touch && !_tucked;
+            if (_keys.activeSelf != !touch) _keys.SetActive(!touch);
+            if (_mouse.activeSelf != !touch) _mouse.SetActive(!touch);
+            if (_touchLeft.activeSelf != sticks) _touchLeft.SetActive(sticks);
+            if (_touchRight.activeSelf != sticks) _touchRight.SetActive(sticks);
         }
 
         private static GameObject StickPicture(RectTransform root, TMP_FontAsset font, string name, float x, string words, Color c, Vector2 tilt)
@@ -88,6 +111,7 @@ namespace GameOff.Game.UI
             UiKit.Image(mouse, "ButtonLine", at + new Vector2(0f, body.y / 2f - buttonH), new Vector2(body.x, 3f), c).raycastTarget = false;
             Caption(mouse, font, AimWord, c);
             hint.AimText = AimWord;
+            hint._side = side;
             hint._keys = keys.gameObject;
             hint._mouse = mouse.gameObject;
             hint._touchLeft = StickPicture(root, font, "TouchMove", -side, TouchMoveWord, c, new Vector2(-14f, 10f));

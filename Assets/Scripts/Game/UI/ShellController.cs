@@ -121,6 +121,7 @@ namespace GameOff.Game.UI
                 Controls = ControlsHint.BuildStrip(canvas.rootCanvas.transform, any.font);
             }
             Controls.gameObject.SetActive(on);
+            if (on) Controls.SetTucked(loop.State == RunState.Paused);
         }
 
         public void OpenOptions(MenuList from)
