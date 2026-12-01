@@ -1,5 +1,6 @@
 #!/bin/bash
-# The upload build for itch.io: the web build with placeholder art. The 132 card pictures become grey placeholders
+# The upload build for itch.io: the web build, with the real pictures and title. With GLYPHWAR_PLACEHOLDERS=1 it is the
+# old placeholder build instead: the card pictures become grey placeholders
 # (Tools/card_art/make_upload_placeholders.py) and the title screen's title becomes a placeholder box (UI/PlaceholderTitle,
 # compiled in only by WebBuild.BuildUpload). It's made in batch mode on a throwaway copy of the project (a git worktree of the
 # committed HEAD), so the open Editor, your uncommitted work and the real pictures in Assets/Art/Cards are never touched.
@@ -40,8 +41,12 @@ if [ ! -d "$COPY/Library" ]; then
     rsync -a --exclude 'Bee/' --exclude 'il2cpp_cache/' "$ROOT/Library/" "$COPY/Library/"
 fi
 
-echo "== placeholder card pictures"
-python3 "$COPY/Tools/card_art/make_upload_placeholders.py" --out "$COPY/Assets/Art/Cards"
+if [ "${GLYPHWAR_PLACEHOLDERS:-0}" = "1" ]; then
+    echo "== placeholder card pictures"
+    python3 "$COPY/Tools/card_art/make_upload_placeholders.py" --out "$COPY/Assets/Art/Cards"
+else
+    echo "== real card pictures and title"
+fi
 
 echo "== building (batch mode; a few minutes)"
 mkdir -p "$COPY/Logs"

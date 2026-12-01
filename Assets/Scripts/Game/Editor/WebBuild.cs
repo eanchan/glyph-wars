@@ -30,7 +30,10 @@ namespace GameOff.Game.Editor
         /// placeholder card pictures are swapped in by <c>Tools/build-upload.sh</c>, which runs this on a throwaway copy of
         /// the project (the real pictures in Assets/Art/Cards are never touched).
         /// </summary>
-        public static string BuildUpload() => Build(UploadOutputDir, UploadZipPath, new[] { PlaceholderDefine });
+        public static string BuildUpload() => Build(UploadOutputDir, UploadZipPath, Placeholders ? new[] { PlaceholderDefine } : new string[0]);
+
+        /// <summary>2026-12-02: the upload carries the real pictures and title; set GLYPHWAR_PLACEHOLDERS=1 for the grey ones.</summary>
+        public static bool Placeholders => System.Environment.GetEnvironmentVariable("GLYPHWAR_PLACEHOLDERS") == "1";
 
         /// <summary>For <c>-executeMethod</c> in batch mode: <see cref="BuildUpload"/>, exit code 0 on success, 1 on failure.</summary>
         public static void BuildUploadAndExit()
