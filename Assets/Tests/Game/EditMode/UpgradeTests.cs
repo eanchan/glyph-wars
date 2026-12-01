@@ -128,6 +128,46 @@ namespace GameOff.Game.Tests
         }
 
         [Test]
+        public void Compound_StartsAtAMaxOf30_AndEachLevelRaisesTheRateAndTheMax()
+        {
+            UpgradeDef compound = UpgradeCatalog.Get("compound");
+            PlayerStats one = UpgradeLevels.At(compound, 1), two = UpgradeLevels.At(compound, 2), three = UpgradeLevels.At(compound, 3);
+            Assert.AreEqual(0.1f, one.InterestRate, 1e-4f);
+            Assert.AreEqual(30, one.InterestCap);
+            Assert.AreEqual(0.15f, two.InterestRate, 1e-4f);
+            Assert.AreEqual(45, two.InterestCap);
+            Assert.AreEqual(0.2f, three.InterestRate, 1e-4f);
+            Assert.AreEqual(60, three.InterestCap);
+        }
+
+        [Test]
+        public void OnATouchScreen_TheDashIsNeverDealt()
+        {
+            UpgradeDef dash = UpgradeCatalog.Get("space_bar");
+            var ctx = new DraftContext(null, 5, UpgradeFor.Shooter);
+            bool was = ControlWords.Touch;
+            try
+            {
+                ControlWords.Touch = false;
+                Assert.IsTrue(UpgradeDraft.IsEligible(dash, ctx, UpgradeCatalog.All));
+                ControlWords.Touch = true;
+                Assert.IsFalse(UpgradeDraft.IsEligible(dash, ctx, UpgradeCatalog.All));
+                foreach (UpgradeDef d in UpgradeCatalog.All)
+                    if (d.HasTag(UpgradeTag.Dash)) Assert.IsFalse(UpgradeDraft.IsEligible(d, ctx, UpgradeCatalog.All), d.Id);
+            }
+            finally { ControlWords.Touch = was; }
+        }
+
+        [Test]
+        public void Italic_AlsoFiresFaster()
+        {
+            var s = new PlayerStats();
+            float before = s.FireRateMul;
+            UpgradeCatalog.Get("italic").Apply(s, 1);
+            Assert.AreEqual(before + 0.15f, s.FireRateMul, 1e-4f);
+        }
+
+        [Test]
         public void Interest_IsAFractionOfBankedMoney_Capped()
         {
             var s = new PlayerStats { InterestRate = 0.1f, InterestCap = 15 };

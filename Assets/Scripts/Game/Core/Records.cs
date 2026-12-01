@@ -123,6 +123,7 @@ namespace GameOff.Game.Core
         private const string EndlessOpen = Prefix + "endless.unlocked";
         /// <summary>Milestone 24: wins over Σ as each letter (+ the letter).</summary>
         private const string SigmaWinsBy = Prefix + "sigma.wins.";
+        private const string PlayedAs = Prefix + "played.";
         private static string LetterWave(char letter, Difficulty d = Difficulty.Regular) => K(Prefix + "endless.wave." + char.ToUpperInvariant(letter), d);
         /// <summary>Saves from before milestone 24 may hold these: the old EASY's records (read for its wins, wiped with the rest)
         /// and the difficulty last picked (no longer kept).</summary>
@@ -180,7 +181,7 @@ namespace GameOff.Game.Core
                     s.DeleteKey(k + suffix);
                 for (char c = 'A'; c <= 'Z'; c++) s.DeleteKey(Prefix + "endless.wave." + c + suffix);
             }
-            for (char c = 'A'; c <= 'Z'; c++) s.DeleteKey(SigmaWinsBy + c);
+            for (char c = 'A'; c <= 'Z'; c++) { s.DeleteKey(SigmaWinsBy + c); s.DeleteKey(PlayedAs + c); }
         }
 
         /// <summary>Forget every record, the wins over Σ (and so what they unlocked) included (OPTIONS ▸ RESET RECORDS, tests).</summary>
@@ -229,6 +230,18 @@ namespace GameOff.Game.Core
         /// <summary>Wins over Σ as <paramref name="letter"/> (counted since milestone 24: older saves didn't keep the letter).</summary>
         public static int SigmaWins(char letter) => letter == '\0' ? 0 : Store.GetInt(SigmaWinsBy + char.ToUpperInvariant(letter), 0);
 
+        /// <summary>A run that counts has been started as <paramref name="letter"/> (what opens the other letters).</summary>
+        public static bool HasPlayed(char letter) => letter != '\0' && Store.GetInt(PlayedAs + char.ToUpperInvariant(letter), 0) > 0;
+
+        /// <summary>Note a run as <paramref name="letter"/> (once: later runs change nothing).</summary>
+        public static void MarkPlayed(char letter)
+        {
+            if (letter == '\0' || HasPlayed(letter)) return;
+            Store.SetInt(PlayedAs + char.ToUpperInvariant(letter), 1);
+            Store.Save();
+            Changed?.Invoke();
+        }
+
         /// <summary>Mark Σ as beaten by <paramref name="letter"/> without a run (tests and debug).</summary>
         public static void MarkSigmaBeaten(char letter = '\0')
         {
@@ -242,6 +255,7 @@ namespace GameOff.Game.Core
         public static RecordResult Submit(in RunSummary run)
         {
             IRecordStore s = Store;
+            if (run.Letter != '\0' && !HasPlayed(run.Letter)) s.SetInt(PlayedAs + char.ToUpperInvariant(run.Letter), 1);
             Difficulty d = run.Difficulty;
             int prevWave = BestWave(d), prevScore = BestScore(run.Mode, d);
             float prevClear = FastestClear(d);

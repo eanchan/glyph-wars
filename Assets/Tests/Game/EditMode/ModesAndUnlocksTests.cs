@@ -197,17 +197,16 @@ namespace GameOff.Game.Tests
         [Test]
         public void Unlocks_TheRules_TheAFirst_AWinOpensTheOAndHard_AWinAsTheOOpensTheT()
         {
-            Assert.IsTrue(Unlocks.LetterOpen('A', false, false), "everyone starts with the A");
-            Assert.IsTrue(Unlocks.LetterOpen('a', false, false));
-            Assert.IsFalse(Unlocks.LetterOpen('O', false, false));
-            Assert.IsFalse(Unlocks.LetterOpen('T', false, false));
+            Assert.IsTrue(Unlocks.LetterOpen('A', false), "everyone starts with the A");
+            Assert.IsTrue(Unlocks.LetterOpen('a', false));
+            Assert.IsFalse(Unlocks.LetterOpen('O', false));
+            Assert.IsFalse(Unlocks.LetterOpen('T', false));
             Assert.IsFalse(Unlocks.HardOpen(false));
-            Assert.IsTrue(Unlocks.LetterOpen('O', true, false), "the first win over Σ opens the O");
-            Assert.IsTrue(Unlocks.HardOpen(true), "and HARD");
-            Assert.IsFalse(Unlocks.LetterOpen('T', true, false), "the T wants a win as the O");
-            Assert.IsTrue(Unlocks.LetterOpen('T', true, true));
-            Assert.IsFalse(Unlocks.LetterOpen('Z', true, true), "a letter with no rule stays shut");
-            foreach (char c in "AOTZ") Assert.IsTrue(Unlocks.LetterOpen(c, false, false, all: true), "UNLOCK ALL opens everything");
+            Assert.IsTrue(Unlocks.LetterOpen('O', true), "one run as the A opens the O");
+            Assert.IsTrue(Unlocks.LetterOpen('T', true), "and the T");
+            Assert.IsTrue(Unlocks.HardOpen(true), "a win over Σ opens HARD");
+            Assert.IsFalse(Unlocks.LetterOpen('Z', true), "a letter with no rule stays shut");
+            foreach (char c in "AOTZ") Assert.IsTrue(Unlocks.LetterOpen(c, false, all: true), "UNLOCK ALL opens everything");
             Assert.IsTrue(Unlocks.HardOpen(false, all: true));
         }
 
@@ -250,14 +249,12 @@ namespace GameOff.Game.Tests
                 Assert.IsTrue(Unlocks.Letter('A'));
                 Assert.IsFalse(Unlocks.Letter('O') || Unlocks.Letter('T') || Unlocks.Hard || Unlocks.EndlessOnTitle, "a new player: the A only");
                 Records.Submit(new RunSummary(RunMode.Story, 'A', 9, 400f, 5000, false));
-                Assert.IsFalse(Unlocks.Letter('O') || Unlocks.Hard, "a loss opens nothing");
+                Assert.IsTrue(Unlocks.Letter('O') && Unlocks.Letter('T'), "one run as the A, lost or won: every letter");
+                Assert.IsFalse(Unlocks.Hard, "HARD still wants a win");
                 Records.Submit(new RunSummary(RunMode.Story, 'A', 10, 600f, 9000, true));
-                Assert.IsTrue(Unlocks.Letter('O'), "beat Σ: the O");
-                Assert.IsTrue(Unlocks.Hard, "and HARD");
-                Assert.IsFalse(Unlocks.Letter('T'), "not the T yet");
+                Assert.IsTrue(Unlocks.Hard, "beat Σ: HARD");
                 Assert.IsFalse(Unlocks.EndlessOnTitle, "endless is the win screen's button, not the title's");
                 Records.Submit(new RunSummary(RunMode.Story, 'O', 10, 700f, 9500, true, Difficulty.Hard));
-                Assert.IsTrue(Unlocks.Letter('T'), "beat Σ as the O (in any mode): the T");
                 Assert.AreEqual(1, Records.SigmaWins('O'));
                 Assert.AreEqual(1, Records.SigmaWins('A'));
                 Records.ResetAll();
@@ -272,7 +269,7 @@ namespace GameOff.Game.Tests
             OnAFreshSave(_ =>
             {
                 Records.Submit(new RunSummary(RunMode.Endless, 'A', 31, 2000f, 90000, false));
-                Assert.IsFalse(Unlocks.Letter('O') || Unlocks.Hard, "endless has no win");
+                Assert.IsFalse(Unlocks.Hard, "endless has no win");
             });
         }
 
@@ -296,7 +293,7 @@ namespace GameOff.Game.Tests
                     Assert.IsTrue(Records.SigmaBeaten(), key);
                     Assert.IsTrue(Unlocks.Letter('O'), key);
                     Assert.IsTrue(Unlocks.Hard, key);
-                    Assert.IsFalse(Unlocks.Letter('T'), "old saves never kept the winning letter");
+                    Assert.IsTrue(Unlocks.Letter('T'), key);
                     Assert.AreEqual(Difficulty.Regular, DifficultyRules.Default, "and nothing remembers HARD");
                     Records.ResetAll();
                     Assert.IsFalse(store.HasKey(key), "a reset clears the old keys too");

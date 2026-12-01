@@ -180,7 +180,7 @@ namespace GameOff.Game.Tests
             yield return ClearWaveIntoDraft();
             Assert.AreEqual(hp + GameLoop.HealBetweenWaves + PlayerHp.RegenStep, Player.Damageable.Health.Current);
             int before = Loop.Wallet.Money - Loop.LastInterest;
-            Assert.AreEqual(Mathf.Min(15, Mathf.FloorToInt(before * 0.1f)), Loop.LastInterest);
+            Assert.AreEqual(Mathf.Min(30, Mathf.FloorToInt(before * 0.1f)), Loop.LastInterest);
         }
 
         [UnityTest]
@@ -262,7 +262,7 @@ namespace GameOff.Game.Tests
             Loop.GrantUpgrade("ctrl_c"); // a fan, for Italic to tighten
             yield return FireOnce(Vector2.up);
             ShotStats s = Player.Weapon.LastShot;
-            Assert.AreEqual(pellet.fireInterval / 1.3f, s.FireInterval, 1e-4f, "milestone 27: level 2 adds half of level 1 (+20%, +10%)");
+            Assert.AreEqual(pellet.fireInterval / 1.45f, s.FireInterval, 1e-4f, "milestone 27: level 2 adds half of level 1 (+20%, +10%), and Italic +15%");
             Assert.AreEqual(pellet.projectileSpeed * 1.3f, Player.Weapon.LastProjectile.Speed, 1e-3f, "faster shots go further too");
             Assert.AreEqual(pellet.lifetime * 1.15f, Player.Weapon.LastProjectile.Lifetime, 1e-3f);
             Assert.AreEqual((pellet.spreadDegrees + ShotStats.FanPerExtraProjectile) * 0.75f, s.SpreadDegrees, 1e-3f, "Italic tightens the fan");

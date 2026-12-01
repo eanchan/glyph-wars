@@ -15,7 +15,7 @@ namespace GameOff.Game.Core
         private static readonly Dictionary<string, string> Lines = new Dictionary<string, string>
         {
             ["tracking"] = "+2 shots in a wide fan, -20% range",
-            ["italic"] = "Shots 30% faster, spread 25% tighter",
+            ["italic"] = "Shots 30% faster, +15% fire rate, tighter",
             ["slab_serif"] = "Armor: hits deal 4 less",
             ["all_caps"] = "SHIFT and CAPS LOCK last longer",
             ["num_lock"] = "New SHIFT keys are safe from numbers for 4 s",

@@ -266,6 +266,8 @@ namespace GameOff.Game.Core
         {
             if (def == null || ctx.Innate.Contains(def.Id)) return false;
             if (UpgradeCatalog.IsRetired(def)) return false;
+            // On a touch screen the dash is never dealt (playtest: one button too many), nor the styles built on it.
+            if (ControlWords.Touch && def.HasTag(UpgradeTag.Dash)) return false;
             if (!FitsCharacter(def, ctx.Character)) return false;
             // Milestone 27: a card you own never comes back (its levels are bought in the shop: UpgradeLevels, ShopLevels).
             if (ctx.StackOf(def.Id) > 0) return false;

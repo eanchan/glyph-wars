@@ -137,8 +137,7 @@ namespace GameOff.Game.Tests
             CharacterSelectView view = Select;
             Assert.IsTrue(view.CardOpen(1), "the O is open");
             Assert.AreEqual("oO", view.CardGlyph(1));
-            Assert.IsFalse(view.CardOpen(2), "the T isn't");
-            Assert.AreEqual(Unlocks.Hint('T'), view.CardLabel(2));
+            Assert.IsTrue(view.CardOpen(2), "and the T");
             Assert.IsTrue(view.HardShown, "HARD shows");
             CollectionAssert.AreEqual(new[] { "NORMAL", "HARD" }, view.DifficultyLabels.ToArray());
             Assert.AreEqual(Difficulty.Regular, view.SelectedDifficulty, "it opens on the regular mode");
@@ -157,8 +156,6 @@ namespace GameOff.Game.Tests
             Assert.AreEqual(Difficulty.Regular, view.SelectedDifficulty, "the menu comes back on the regular mode");
             Assert.IsTrue(view.HardShown);
 
-            // A win as the O: the T.
-            Records.MarkSigmaBeaten('O');
             view.Refresh();
             Assert.IsTrue(view.CardOpen(2), "the T is open");
             Assert.AreEqual("tT", view.CardGlyph(2));

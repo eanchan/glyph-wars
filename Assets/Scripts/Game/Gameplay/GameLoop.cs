@@ -453,6 +453,7 @@ namespace GameOff.Game.Gameplay
             _countsForRecords = spawnRoster && !IsTestMode;
             NewFastestBoss = false;
             _recorded = false;
+            if (_countsForRecords && player.Character != null) Records.MarkPlayed(player.Character.letter);
             RunTime = 0f;
             player.ControlsEnabled = true;
             AudioService.Play(SfxId.UiClick);

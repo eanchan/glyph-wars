@@ -101,7 +101,7 @@ namespace GameOff.Game.Tests
             Assert.AreEqual("damage +25% → +38%", UpgradeRetake.Line(UpgradeCatalog.Get("bold"), 1));
             Assert.AreEqual("max HP +20 → +30", UpgradeRetake.Line(UpgradeCatalog.Get("leading"), 1));
             string italic = UpgradeRetake.Line(UpgradeCatalog.Get("italic"), 1);
-            StringAssert.Contains("shot speed +30% → +45%", italic);
+            StringAssert.Contains("fire rate +15% → +23%", italic);
             StringAssert.Contains("spread -25% → -38%", italic, "half the first level's step");
             Assert.AreEqual("", UpgradeRetake.Line(UpgradeCatalog.Get("bold"), 0), "a new card keeps its own line");
         }

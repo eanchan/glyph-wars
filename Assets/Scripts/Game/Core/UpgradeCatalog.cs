@@ -24,8 +24,8 @@ namespace GameOff.Game.Core
                 (s, _) => s.ExtraProjectiles += 1),
             T1("tracking", "Tracking", "+2 projectiles in a wide fan, but -20% range.", UpgradeTag.Multishot | UpgradeTag.Shot, 2,
                 UpgradeFor.Shots, "<>", (s, _) => { s.ExtraProjectiles += 2; s.SpreadAdd += 24f; s.RangeMul -= 0.2f; }, "ctrl_c"),
-            T1("italic", "Italic", "Shots 30% faster (and further), spread 25% tighter.", UpgradeTag.Shot, 3, UpgradeFor.Shots, "/",
-                (s, _) => { s.ShotSpeedMul += 0.3f; s.SpreadMul *= 0.75f; }),
+            T1("italic", "Italic", "Shots 30% faster (and further), +15% fire rate, spread 25% tighter.", UpgradeTag.Shot, 3, UpgradeFor.Shots, "/",
+                (s, _) => { s.ShotSpeedMul += 0.3f; s.FireRateMul += 0.15f; s.SpreadMul *= 0.75f; }),
             T1("point_72", "72 Point", "Shots 35% bigger: easier to land.", UpgradeTag.Shot | UpgradeTag.Size, 3, UpgradeFor.Shots, "Aa",
                 (s, _) => s.ShotSizeMul += 0.35f, "italic"),
 
@@ -64,8 +64,8 @@ namespace GameOff.Game.Core
             // Money
             T1("royalties", "Royalties", "+25% $ from kills and leftover SHIFT.", UpgradeTag.Gold, 4, UpgradeFor.Any, "$+",
                 (s, _) => s.GoldMul += 0.25f),
-            T1("compound", "Compound", "After each wave, +10% interest on your $ (max 15).", UpgradeTag.Gold, 3, UpgradeFor.Any, "$%",
-                (s, _) => { s.InterestRate += 0.1f; s.InterestCap += 15; }),
+            T1("compound", "Compound", "After each wave, +10% interest on your $ (max 30). Levels raise both.", UpgradeTag.Gold, 3, UpgradeFor.Any, "$%",
+                (s, _) => { s.InterestRate += 0.1f; s.InterestCap += 30; }),
 
             // Shields, bombs and the shop
             T1("outline", "Outline", "Start each wave with a shield: it blocks one whole hit.", UpgradeTag.Shield | UpgradeTag.Defense, 2,

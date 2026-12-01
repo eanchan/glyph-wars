@@ -379,6 +379,11 @@ namespace GameOff.Game.Gameplay
             if (_layer == null) return;
             PaintStick(_left, _left.Rest, Palette.Text);
             PaintStick(_right, _right.Rest, Palette.PowerUp);
+            // SHIFT turns gold when CAPS LOCK is ready (as the bar does).
+            bool caps = _loop != null && _loop.Player != null && _loop.State == RunState.Running && _loop.Player.CapsLockReady;
+            Color shift = caps ? Palette.Accent : Palette.PowerUp;
+            _shift.Disc.color = UiKit.WithAlpha(shift, _shift.Disc.color.a);
+            if (_shift.Label != null) _shift.Label.color = shift;
             foreach (Pad p in _pads)
             {
                 p.Disc.enabled = p.Shown;
