@@ -25,7 +25,8 @@ rules (unit-tested), `Gameplay` the MonoBehaviours, `Editor/GameContentBuilder.c
 
 ## Credits
 
-- Game design and coding: Ean (an AI-powered coding tool was also used for development)
+- Game design: Ean
+- Coding: Ean (an AI-powered coding tool was also used for development)
 - Music: Andrew Koh and Roger
 
 ## Tell us how it went
