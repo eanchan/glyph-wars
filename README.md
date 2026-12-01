@@ -28,6 +28,8 @@ rules (unit-tested), `Gameplay` the MonoBehaviours, `Editor/GameContentBuilder.c
 - Game design: Ean
 - Coding: Ean (an AI-powered coding tool was also used for development)
 - Music: Andrew Koh and Roger
+- Fonts: Space Mono, Chakra Petch and Poppins, each by its project authors under the SIL Open Font License
+  (much of the art is just text, with some effects added through code)
 
 ## Tell us how it went
 
