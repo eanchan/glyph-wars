@@ -106,7 +106,7 @@ namespace GameOff.Game.Core
                 case ShopItem.Bomb when s != null && !s.BombsUnlocked:
                     return new ShopVerdict(item, price, ShopBlock.Closed, "LOCKED");
                 case ShopItem.Reroll when !ctx.HasCards:
-                    return new ShopVerdict(item, price, ShopBlock.NoCards, "NO CARDS");
+                    return new ShopVerdict(item, price, ShopBlock.NoCards, "NO STYLES");
             }
             if (ctx.Money < price) return new ShopVerdict(item, price, ShopBlock.CantAfford, $"${price - ctx.Money} SHORT");
             return new ShopVerdict(item, price, ShopBlock.None, "");

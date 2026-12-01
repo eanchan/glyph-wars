@@ -336,6 +336,7 @@ namespace GameOff.Game.Tests
             DraftSimulator.ProbeResult r = DraftSimulator.Probe(letter, 300, 9, DraftSimulator.Policy.Random, 7);
             foreach (DraftSimulator.CardStats c in r.Cards.Values)
             {
+                if (UpgradeCatalog.IsRetired(c.Def)) continue; // 2026-12-01: defined, never dealt
                 Assert.That(c.RunsEligible, Is.GreaterThan(0), $"{c.Def.Id} can never be dealt to {letter}");
                 // Endless-only counters (milestone 11: armour and healing turn up past the story) wait for the last draft or later.
                 // Milestone 14: cards deeper in the tech tree wait for their roots, so only the roots must turn up often.

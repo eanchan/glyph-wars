@@ -476,6 +476,8 @@ namespace GameOff.Game.UI
 
         private void Update()
         {
+            // The title's line of controls follows the device (a finger can touch after the title is up).
+            if (hint != null && loop.State == RunState.Title && hint.text != ControlWords.TitleHint) hint.text = ControlWords.TitleHint;
             Damageable d = loop.Player.Damageable;
             int hp = d.Health != null ? d.Health.Current : 0;
             int max = d.Health != null ? d.Health.Max : 0;
@@ -947,7 +949,7 @@ namespace GameOff.Game.UI
             {
                 case RunState.Title:
                     Show(gameTitle, "", Palette.Accent);
-                    hint.text = "WASD move  ·  mouse aim  ·  click attack  ·  SHIFT";
+                    hint.text = ControlWords.TitleHint;
                     break;
                 case RunState.Select:
                     Show("PICK A LETTER", "", Palette.Accent);

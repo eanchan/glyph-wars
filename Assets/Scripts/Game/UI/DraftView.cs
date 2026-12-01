@@ -146,13 +146,16 @@ namespace GameOff.Game.UI
 
         // ---------- Open ----------
 
+        public const string FontLine = "THE FONT OF POWER  \u00b7  pick a style";
+
         protected override void OnShow()
         {
             if (_reroll == null) BuildReroll();
             LayOutCards(popIn: true);
-            title.text = loop.DraftWave > 0 ? $"WAVE {loop.DraftWave} CLEAR" : "PICK A CARD";
+            title.text = loop.DraftWave > 0 ? $"WAVE {loop.DraftWave} CLEAR" : "THE FONT OF POWER";
             subtitle.text = Earnings();
-            hint.text = ""; // milestone 24: no line of key hints (the keys are on the cards and the button)
+            // 2026-12-01 (playtest: not "cards": you pick from the "Font of power"). No key hints here (milestone 24).
+            hint.text = loop.DraftWave > 0 ? FontLine : "pick a style";
             _row = 0;
             _index = 0;
             _keyboardFocus = false;

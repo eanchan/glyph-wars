@@ -26,8 +26,6 @@ MonoBehaviour:
   - headline
   - slab_serif
   - sharp_serifs
-  - oblique
-  - roman
   - sticky_keys
   - autocomplete
   - all_caps
@@ -177,8 +175,6 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 51e07708d4b4d4268a164e822c9d05bd, type: 3}
   - {fileID: 21300000, guid: cf7f0fd2c29324bd087364e569b91ed1, type: 3}
   - {fileID: 21300000, guid: 20a3a78d4e1df4a5abe8f60d0a9a39c6, type: 3}
-  - {fileID: 21300000, guid: 18482b7beeece41b58607077b3d59345, type: 3}
-  - {fileID: 21300000, guid: 4d98b8aa11f174135a8b03a5ed13a0e9, type: 3}
   - {fileID: 21300000, guid: c15d53d1152e84a5fa1b5b200f8e0c17, type: 3}
   - {fileID: 21300000, guid: 40e027b4b9058462fb547d6948945a7b, type: 3}
   - {fileID: 21300000, guid: 11bb022bdf0e142b7a3cbd70edff256b, type: 3}

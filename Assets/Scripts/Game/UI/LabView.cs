@@ -18,7 +18,7 @@ namespace GameOff.Game.UI
     /// <item>the card list on the left: every card and combo for your letter, grouped by family, scrolled with the wheel; a
     /// click switches a card on or off, − / + change its stacks, and it applies at once (<see cref="RunUpgrades.SetStacks"/>
     /// rebuilds the stats). Clicks over the list don't fire (<see cref="PlayerInputReader.PointerOverUi"/>);</item>
-    /// <item>fast cycling keys that keep WASD free: [ ] a card on its own, , . a combo with the cards that make it, - = presets
+    /// <item>fast cycling keys that keep WASD free: [ ] a card on its own, , . a combo with the styles that make it, - = presets
     /// (empty, the bench builds, random 4/8/12 picks, a whole family), Backspace clears;</item>
     /// <item>targets on demand (T): a ring of dummies, one sturdy dummy, a moving crowd, a live wave of real digits at the
     /// chosen wave (I / O), THE SUM (milestone 15: the boss fight with your build, starting in the phase I / O pick), or none;</item>
@@ -35,8 +35,8 @@ namespace GameOff.Game.UI
 
         public const string Help =
             "THE LAB  ·  power-up sandbox\n" +
-            "mouse on the list   click a card: on / off    - +  stacks    wheel  scroll\n" +
-            "[  ]   previous / next card on its own\n" +
+            "mouse on the list   click a style: on / off    - +  stacks    wheel  scroll\n" +
+            "[  ]   previous / next style on its own\n" +
             ",  .   previous / next combo, with the cards that make it\n" +
             "-  =   previous / next preset: empty, bench builds, random 4 / 8 / 12, a whole family\n" +
             "Backspace   clear the build\n" +
@@ -764,7 +764,7 @@ namespace GameOff.Game.UI
             _content.sizeDelta = new Vector2(ListWidth - 24f, y);
             _maxScroll = Mathf.Max(0f, y - _viewport.rect.height);
             SetListScroll(_scroll);
-            _listHead.text = $"CARDS  <alpha=#88>·  {CardRows}</color>";
+            _listHead.text = $"STYLES  <alpha=#88>·  {CardRows}</color>";
             RefreshRows();
             if (_presets.Count > 0) BuildPresets();
         }

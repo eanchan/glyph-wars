@@ -44,11 +44,6 @@ namespace GameOff.Game.Core
             T1("sharp_serifs", "Sharp Serifs", "Numbers that touch you take 6 damage.", UpgradeTag.Defense | UpgradeTag.Thorns, 3,
                 UpgradeFor.Any, "/|\\", (s, _) => s.Thorns += 6),
 
-            // 2026-12-01 (playtest: "some boring cards should be in there too, maybe just increasing speed of movement").
-            T1("oblique", "Oblique", "+8% move speed, +8% damage.", UpgradeTag.Mobility | UpgradeTag.Damage, 3, UpgradeFor.Any, "//",
-                (s, _) => { s.MoveSpeedMul += 0.08f; s.DamageMul += 0.08f; }),
-            T1("roman", "Roman", "+15 max HP, +6% move speed.", UpgradeTag.Health | UpgradeTag.Mobility, 3, UpgradeFor.Any, "Rr",
-                (s, _) => { s.MaxHpAdd += 15; s.MoveSpeedMul += 0.06f; }),
 
             // SHIFT and keys
             T1("sticky_keys", "Sticky Keys", "+30% SHIFT from each key.", UpgradeTag.Shift, 3, UpgradeFor.Any, "+S",
@@ -445,6 +440,14 @@ namespace GameOff.Game.Core
 
         /// <summary>The spare cards (repeatable +$25, +10 max HP, +5% damage) that top up an offer when the pool runs dry.</summary>
         public static IReadOnlyList<UpgradeDef> Fallbacks => Spares;
+
+        /// <summary>
+        /// 2026-12-01 (playtest: "remove ones that overlap a lot or aren't novel"): still defined (saves, tests, the LAB), never
+        /// dealt. Extra Bold is Bold again; Master Key is Sticky Keys again; Bulletproof is
+        /// Leading and Slab Serif in one.
+        /// </summary>
+        public static readonly HashSet<string> Retired = new HashSet<string> { "extra_bold", "master_key", "bulletproof" };
+        public static bool IsRetired(UpgradeDef def) => def != null && Retired.Contains(def.Id);
 
         public static UpgradeDef Get(string id) =>
             id != null && ById.TryGetValue(id, out UpgradeDef d) ? d : throw new KeyNotFoundException($"No upgrade '{id}'");

@@ -265,6 +265,7 @@ namespace GameOff.Game.Core
         public static bool IsEligible(UpgradeDef def, DraftContext ctx, IReadOnlyList<UpgradeDef> pool)
         {
             if (def == null || ctx.Innate.Contains(def.Id)) return false;
+            if (UpgradeCatalog.IsRetired(def)) return false;
             if (!FitsCharacter(def, ctx.Character)) return false;
             // Milestone 27: a card you own never comes back (its levels are bought in the shop: UpgradeLevels, ShopLevels).
             if (ctx.StackOf(def.Id) > 0) return false;

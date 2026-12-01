@@ -289,7 +289,7 @@ namespace GameOff.Game.UI
         private void FillCardsPage(UpgradeFor letter, RunUpgrades run, string pages)
         {
             var sb = new StringBuilder();
-            sb.Append(Col(Palette.Text, 0.55f)).Append("CARDS").Append("</color>\n<size=50%> </size>\n");
+            sb.Append(Col(Palette.Text, 0.55f)).Append("STYLES").Append("</color>\n<size=50%> </size>\n");
             CardsListed = CardsFound = 0;
             foreach ((UpgradeFamily family, List<UpgradeDef> cards) in LabRules.Grouped(letter))
             {

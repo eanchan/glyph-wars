@@ -13,6 +13,31 @@ namespace GameOff.Game.UI
     public sealed class ControlsHint : MonoBehaviour
     {
         public const string MoveWord = "MOVE", AimWord = "AIM  +  LEFT CLICK";
+        /// <summary>On a phone: two sticks drawn instead of the keys and the mouse.</summary>
+        public const string TouchMoveWord = "LEFT STICK: MOVE", TouchAimWord = "RIGHT STICK: AIM + FIRE";
+        private GameObject _keys, _mouse, _touchLeft, _touchRight;
+        public bool ShowsTouch => _touchLeft != null && _touchLeft.activeSelf;
+
+        private void Update()
+        {
+            bool touch = GameOff.Game.Gameplay.TouchControls.Touchy;
+            if (_touchLeft == null || _touchLeft.activeSelf == touch) return;
+            _keys.SetActive(!touch);
+            _mouse.SetActive(!touch);
+            _touchLeft.SetActive(touch);
+            _touchRight.SetActive(touch);
+        }
+
+        private static GameObject StickPicture(RectTransform root, TMP_FontAsset font, string name, float x, string words, Color c, Vector2 tilt)
+        {
+            RectTransform r = UiKit.Rect(root, name, new Vector2(x, 0f), new Vector2(360f, 150f));
+            Vector2 at = new Vector2(0f, 42f);
+            UiKit.Image(r, "Ring", at, new Vector2(104f, 104f), c, GameOff.Game.Feel.FeelService.RingSprite).raycastTarget = false;
+            UiKit.Image(r, "Knob", at + tilt, new Vector2(60f, 60f), c, GameOff.Game.Feel.FeelService.GlowSprite).raycastTarget = false;
+            Caption(r, font, words, c);
+            r.gameObject.SetActive(false);
+            return r.gameObject;
+        }
         private const float Key = 50f, KeyGap = 6f;
 
         public int KeyCount { get; private set; }
@@ -63,6 +88,10 @@ namespace GameOff.Game.UI
             UiKit.Image(mouse, "ButtonLine", at + new Vector2(0f, body.y / 2f - buttonH), new Vector2(body.x, 3f), c).raycastTarget = false;
             Caption(mouse, font, AimWord, c);
             hint.AimText = AimWord;
+            hint._keys = keys.gameObject;
+            hint._mouse = mouse.gameObject;
+            hint._touchLeft = StickPicture(root, font, "TouchMove", -side, TouchMoveWord, c, new Vector2(-14f, 10f));
+            hint._touchRight = StickPicture(root, font, "TouchAim", side, TouchAimWord, UiKit.WithAlpha(Palette.PowerUp, 0.9f), new Vector2(14f, 10f));
             return hint;
         }
 

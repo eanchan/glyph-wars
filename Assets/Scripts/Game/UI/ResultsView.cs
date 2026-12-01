@@ -879,7 +879,7 @@ namespace GameOff.Game.UI
             if (order.Count == 0)
             {
                 TMP_Text none = Text("NoBuild", _content, new Vector2(0f, -y), new Vector2(ListWidth, 34f), 24f, new Color(Palette.Text.r, Palette.Text.g, Palette.Text.b, 0.5f));
-                none.text = "no cards";
+                none.text = "no styles";
                 return y + 40f;
             }
             const float chipH = 46f, gapX = 12f, gapY = 12f;

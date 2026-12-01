@@ -112,7 +112,7 @@ namespace GameOff.Game.Core
             MoneySource.Midas => "MIDAS TOUCH",
             MoneySource.CashBomb => "SHIFT+4 BOMBS",
             MoneySource.KeyGold => "MASTER KEY",
-            MoneySource.Cards => "CARDS",
+            MoneySource.Cards => "STYLES",
             _ => "OTHER",
         };
 

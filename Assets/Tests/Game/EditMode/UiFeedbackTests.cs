@@ -70,7 +70,7 @@ namespace GameOff.Game.Tests
             Assert.AreEqual("Hot Type + ? → Firestorm", fire.Line("→"));
             Assert.AreEqual("hot_type", fire.Piece.Id);
             CollectionAssert.AreEqual(new[] { "Explosive" }, fire.Missing);
-            StringAssert.StartsWith("? = any Explosive card: ", fire.Need);
+            StringAssert.StartsWith("? = any Explosive style: ", fire.Need);
             StringAssert.Contains(fire.Pair[0].Name, fire.Need);
             Assert.AreEqual(fire.Combo, ComboReminderRules.Completes(UpgradeCatalog.Get("page_break"), pending), "Page Break finishes it");
             Assert.IsNull(ComboReminderRules.Completes(UpgradeCatalog.Get("leading"), pending), "Leading has nothing to do with it");

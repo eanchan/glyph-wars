@@ -102,7 +102,7 @@ namespace GameOff.Game.Core
         {
             Id = id ?? throw new ArgumentNullException(nameof(id));
             Name = name ?? throw new ArgumentNullException(nameof(name));
-            Description = description ?? "";
+            _description = description ?? "";
             Tier = tier;
             Tags = tags;
             Apply = apply ?? throw new ArgumentNullException(nameof(apply));
@@ -117,7 +117,8 @@ namespace GameOff.Game.Core
         /// <summary>Unique display name, in the game's voice (typography / keyboard puns).</summary>
         public string Name { get; }
         /// <summary>Short and concrete: "+25% damage".</summary>
-        public string Description { get; }
+        public string Description => ControlWords.Fix(_description);
+        private readonly string _description;
         public int Tier { get; }
         public UpgradeTag Tags { get; }
         /// <summary>The card's levels as designed (its old top level): the shop's prices are gentle up to here.</summary>

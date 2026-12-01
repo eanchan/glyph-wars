@@ -98,7 +98,11 @@ namespace GameOff.Game.UI
 
         protected virtual void LateUpdate()
         {
-            if (_tab == null || !Visible) return;
+            if (_tab == null) return;
+            // 2026-12-01: nothing to show before the first pick (the letter screen, wave 1's START WAVE).
+            bool any = loop != null && loop.Upgrades != null && loop.Upgrades.Picks > 0 && loop.State != RunState.Select && loop.State != RunState.Title;
+            if (_tab.gameObject.activeSelf != any) _tab.gameObject.SetActive(any);
+            if (!any || !Visible) return;
             bool over = UiKit.Over(_tab, MousePosition);
             Color c = over ? Palette.Flash : Palette.Accent;
             _tabEdge.color = c;

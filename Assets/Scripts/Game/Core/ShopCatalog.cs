@@ -74,9 +74,9 @@ namespace GameOff.Game.Core
                 ShopItem.Patch => $"Heals {PatchHeal} HP now. It doesn't raise your max HP.",
                 ShopItem.MaxHp => $"+{MaxHpGain} max HP for the rest of the run, and heals {MaxHpGain}. Sold {MaxHpPurchases} times a run.",
                 ShopItem.Shield => $"Blocks one whole hit, then nothing can hurt you for {DefenseRules.ShieldGrace(s):0.#} s. Kept until it's used. You can hold {Loadout.ShieldCap(s)}.",
-                ShopItem.Bomb => $"Q or right click: erases every enemy shot and blasts what's near for {Loadout.BombDamageFor(s)} damage. You can hold {Loadout.BombCap(s)}.",
+                ShopItem.Bomb => $"{ControlWords.Bomb}: erases every enemy shot and blasts what's near for {Loadout.BombDamageFor(s)} damage. You can hold {Loadout.BombCap(s)}.",
                 ShopItem.HeadStart => $"The next wave starts with {HeadStartMeter * 100f:0}% of the SHIFT meter already filled.",
-                ShopItem.Reroll => "Deals three new cards.",
+                ShopItem.Reroll => "Draws three new styles from the font.",
                 _ => d.Effect,
             };
             string price = d.PriceStep > 0
@@ -93,7 +93,7 @@ namespace GameOff.Game.Core
             new ShopItemDef(ShopItem.Shield, "SHIELD", $"blocks a hit, {DefenseRules.ShieldGraceSeconds:0.#} s safe", "( )", 40, 15, 85),
             // Milestone 17 ("rerolls should go up in price a bit faster"): +$10 a reroll on the same screen, up to $60 (was +$6, up to
             // $36): 12, 22, 32, 42, 52, 60 (was 12, 18, 24, 30, 36).
-            new ShopItemDef(ShopItem.Reroll, "REROLL", "3 new cards", "[?]", 12, 10, 60),
+            new ShopItemDef(ShopItem.Reroll, "REROLL", "3 new styles", "[?]", 12, 10, 60),
             new ShopItemDef(ShopItem.Bomb, "BOMB", "clears shots, 8 dmg", "o~*", 35, 15, 75),
             new ShopItemDef(ShopItem.HeadStart, "HEAD START", "next wave: 40% SHIFT", "40%", 30, 10, 60),
         };

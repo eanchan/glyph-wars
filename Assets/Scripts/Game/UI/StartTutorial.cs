@@ -144,7 +144,7 @@ namespace GameOff.Game.UI
             public ShootScene(StartTutorial t)
             {
                 _t = t;
-                t.Frame(this, "Shoot", "SHOOT NUMBERS TO DELETE THEM", "aim with the mouse, click to fire");
+                t.Frame(this, "Shoot", "SHOOT NUMBERS TO DELETE THEM", ControlWords.Touch ? "aim with the right stick: it fires as you aim" : "aim with the mouse, click to fire");
                 for (int i = 0; i < _shots.Length; i++) _shots[i] = t.Dot(this, $"Shot{i}", Palette.PlayerUpper, 12f);
                 _target = t.Glyph(this, "Two", t._look.Glyphs != null ? t._look.Glyphs.GetDigit(2) : null, Palette.ForDigit(2), 62f);
                 _hpBack = t.Bar(this, "HpBack", UiKit.WithAlpha(Palette.Grid, 0.8f), new Vector2(86f, -40f), new Vector2(50f, 5f));
@@ -202,7 +202,7 @@ namespace GameOff.Game.UI
             public RamScene(StartTutorial t)
             {
                 _t = t;
-                t.Frame(this, "Ram", "RAM NUMBERS TO DELETE THEM", "hold click to charge, let go to launch");
+                t.Frame(this, "Ram", "RAM NUMBERS TO DELETE THEM", ControlWords.Touch ? "hold the right stick to charge, let go to launch" : "hold click to charge, let go to launch");
                 _target = t.Glyph(this, "Two", t._look.Glyphs != null ? t._look.Glyphs.GetDigit(2) : null, Palette.ForDigit(2), 62f);
                 for (int i = 0; i < 7; i++) _bits.Add(t.Dot(this, $"Bit{i}", Palette.ForDigit(2), 9f));
                 _halo = UiKit.Image(Stage, "Charge", Vector2.zero, new Vector2(70f, 70f), Color.clear, t._look.Ring);
@@ -409,7 +409,7 @@ namespace GameOff.Game.UI
             public CapsScene(StartTutorial t)
             {
                 _t = t;
-                t.Frame(this, "Caps", "GRAB SHIFT KEYS YOURSELF", "fill the bar, press SHIFT: a full bar is CAPS LOCK");
+                t.Frame(this, "Caps", "GRAB SHIFT KEYS YOURSELF", ControlWords.Touch ? "fill the bar, tap SHIFT: a full bar is CAPS LOCK" : "fill the bar, press SHIFT: a full bar is CAPS LOCK");
                 for (int i = 0; i < 3; i++)
                 {
                     _keys[i] = t.Glyph(this, $"Key{i}", t._look.Glyphs != null ? t._look.Glyphs.shiftKey : null, Palette.PowerUp, 38f);

@@ -39,10 +39,18 @@ namespace GameOff.Game.Gameplay
         /// <summary>How far (as a share of the screen's height) a stick travels to full tilt; the dead middle.</summary>
         public const float StickTravel = 0.11f, DeadZone = 0.18f, AimDeadZone = 0.3f;
 
+        /// <summary>Where the two sticks sit (parts of the screen).</summary>
+        public static readonly Vector2 LeftRest = new Vector2(0.14f, 0.24f), RightRest = new Vector2(0.80f, 0.26f);
+
+        /// <summary>Show touch words and pictures instead of keys and a mouse: a phone or tablet, or a finger has touched.</summary>
+        public static bool Touchy => Active || Application.isMobilePlatform;
+
         private sealed class Stick
         {
             public int Finger = -1;
             public Vector2 Origin, Value;
+            /// <summary>Where the stick sits, as a part of the screen (it never moves: 2026-12-01 playtest).</summary>
+            public Vector2 Rest;
             public Image Base, Knob;
             /// <summary>The circle drawn where the stick is: its edge is as far as the knob travels.</summary>
             public Image Ring;
@@ -123,6 +131,7 @@ namespace GameOff.Game.Gameplay
         private void Update()
         {
             var touches = Touch.activeTouches;
+            ControlWords.Touch = Touchy;
             if (!Active)
             {
                 if (touches.Count == 0) return;
@@ -171,8 +180,8 @@ namespace GameOff.Game.Gameplay
                         pad.Finger = id;
                         if (pad == _pause) _loop.Pause();
                     }
-                    else if (at.x < w * 0.5f && _left.Finger < 0) Grab(_left, id, at);
-                    else if (at.x >= w * 0.5f && _right.Finger < 0) Grab(_right, id, at);
+                    else if (at.x < w * 0.5f && _left.Finger < 0) Grab(_left, id, new Vector2(_left.Rest.x * w, _left.Rest.y * h));
+                    else if (at.x >= w * 0.5f && _right.Finger < 0) Grab(_right, id, new Vector2(_right.Rest.x * w, _right.Rest.y * h));
                 }
                 if (id == _left.Finger) Tilt(_left, at, h);
                 if (id == _right.Finger) Tilt(_right, at, h);
@@ -219,9 +228,7 @@ namespace GameOff.Game.Gameplay
         private static void Tilt(Stick s, Vector2 at, float screenHeight)
         {
             float travel = StickTravel * screenHeight;
-            Vector2 d = at - s.Origin;
-            // The base follows a finger that goes past the rim, so a long drag never loses the stick.
-            if (d.magnitude > travel) s.Origin = at - d.normalized * travel;
+            // The base stays put: a finger past the rim just holds the knob on the rim, full tilt.
             s.Value = Vector2.ClampMagnitude((at - s.Origin) / travel, 1f);
         }
 
@@ -330,6 +337,8 @@ namespace GameOff.Game.Gameplay
             _group.interactable = false;
             _group.blocksRaycasts = false;
             Sprite glow = FeelService.GlowSprite;
+            _left.Rest = LeftRest;
+            _right.Rest = RightRest;
             foreach (Stick s in new[] { _left, _right })
             {
                 s.Base = UiKit.Image(_layer, "StickBase", Vector2.zero, new Vector2(300f, 300f), Color.clear, glow);
@@ -364,9 +373,10 @@ namespace GameOff.Game.Gameplay
 
         private void Paint()
         {
+            ControlWords.Touch = Touchy;
             if (_layer == null) return;
-            PaintStick(_left, new Vector2(0.14f, 0.24f), Palette.Text);
-            PaintStick(_right, new Vector2(0.80f, 0.26f), Palette.PowerUp);
+            PaintStick(_left, _left.Rest, Palette.Text);
+            PaintStick(_right, _right.Rest, Palette.PowerUp);
             foreach (Pad p in _pads)
             {
                 p.Disc.enabled = p.Shown;
@@ -380,7 +390,7 @@ namespace GameOff.Game.Gameplay
         private void PaintStick(Stick s, Vector2 rest, Color c)
         {
             bool held = s.Finger >= 0;
-            Vector2 screen = held ? s.Origin : new Vector2(rest.x * Screen.width, rest.y * Screen.height);
+            Vector2 screen = new Vector2(rest.x * Screen.width, rest.y * Screen.height);
             RectTransformUtility.ScreenPointToLocalPointInRectangle(_layer, screen, null, out Vector2 local);
             float travel = StickTravel * _layer.rect.height;
             s.Base.rectTransform.anchoredPosition = local;

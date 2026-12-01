@@ -47,7 +47,7 @@ namespace GameOff.Game.Core
                     for (int i = 0; i < Pair.Count && i < 2; i++) names.Add(Pair[i].Name);
                     string kind = Missing.Count > 0 ? Missing[0] : "matching";
                     string more = Pair.Count > 2 ? ", ..." : "";
-                    return $"? = any {kind} card: {string.Join(", ", names)}{more}";
+                    return $"? = any {kind} style: {string.Join(", ", names)}{more}";
                 }
             }
         }
