@@ -1,0 +1,492 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>GLYPH WAR music editor</title>
+<style>
+  :root { color-scheme: dark; --bg:#0d0f14; --panel:#161a22; --line:#2a3040; --text:#dfe4ee; --dim:#8791a5; --acc:#4de3c1; --warn:#ffb454; --sel:#213b46; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:14px/1.4 system-ui, sans-serif; background:var(--bg); color:var(--text); display:grid; grid-template-columns:330px 1fr; height:100vh; }
+  #slots { overflow-y:auto; border-right:1px solid var(--line); padding:10px; }
+  #main { overflow-y:auto; padding:14px 18px; }
+  h1 { font-size:16px; margin:0 0 8px; } h2 { font-size:12px; text-transform:uppercase; letter-spacing:.08em; color:var(--dim); margin:14px 0 4px; }
+  .slot > div { min-width:0; } button.go kbd { background:#0a5c4c; color:#dff; }
+  .slot { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:6px; align-items:center; padding:6px 8px; border-radius:6px; cursor:pointer; border:1px solid transparent; }
+  .slot:hover { background:var(--panel); } .slot.cur { background:var(--sel); border-color:var(--acc); }
+  .slot .n { font-weight:600; } .slot .d { color:var(--dim); font-size:12px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .slot.empty .d { font-style:italic; }
+  button, select, input { font:inherit; color:var(--text); background:var(--panel); border:1px solid var(--line); border-radius:6px; padding:5px 9px; }
+  button { cursor:pointer; } button:hover { border-color:var(--acc); } button.big { padding:8px 14px; font-weight:600; }
+  button.go { background:var(--acc); color:#04201a; border-color:var(--acc); } button.mini { padding:1px 7px; font-size:12px; }
+  input[type=number] { width:86px; } .row { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin:8px 0; }
+  .grp { display:flex; gap:3px; align-items:center; padding:4px 8px; background:var(--panel); border-radius:8px; border:1px solid var(--line); }
+  .grp b { color:var(--dim); font-weight:500; margin-right:4px; font-size:12px; }
+  canvas { width:100%; height:200px; display:block; background:#0a0c10; border:1px solid var(--line); border-radius:8px; cursor:crosshair; }
+  #over { height:44px; margin-top:6px; cursor:pointer; }
+  .chip { background:#1b2230; border:1px solid var(--line); border-radius:14px; padding:3px 10px; cursor:pointer; font-size:12px; }
+  .chip:hover { border-color:var(--acc); } .chip.loud { border-left:3px solid var(--warn); } .chip.quiet { border-left:3px solid #6fa8ff; } .chip.mid { border-left:3px solid var(--acc); }
+  #log { white-space:pre-wrap; background:#0a0c10; border:1px solid var(--line); border-radius:8px; padding:10px; font:12px ui-monospace, monospace; color:var(--dim); min-height:40px; }
+  .help { color:var(--dim); font-size:12px; } kbd { background:#222938; border-radius:4px; padding:0 5px; font:12px ui-monospace, monospace; }
+  #status { color:var(--warn); margin-left:8px; }
+</style>
+
+<div id="slots">
+  <h1>GLYPH WAR music</h1>
+  <div class="help">Pick a slot, then drag on the waveform to choose what plays there. Saved as you go.</div>
+  <div id="slotlist"></div>
+  <div class="row" style="margin-top:16px"><button class="big go" id="apply">APPLY TO GAME</button><span id="saved" class="help"></span></div>
+  <div id="log">Not applied yet. APPLY cuts the files and rebuilds the game's content.</div>
+</div>
+
+<div id="main">
+  <div class="row">
+    <h1 id="slotname" style="margin:0"></h1>
+    <span class="help" id="slothelp"></span>
+  </div>
+  <div class="row">
+    <div class="grp"><b>Beat</b><select id="track"></select></div>
+    <button class="big go" id="playloop">▶ Play selection <kbd>Space</kbd></button>
+    <button class="big" id="playlead">▶ Lead-in → loop <kbd>L</kbd></button>
+    <button class="big" id="playwrap">↻ Hear the wrap <kbd>W</kbd></button>
+    <button class="big" id="playfrom">▶ From cursor <kbd>C</kbd></button>
+    <button class="big" id="stop">■ Stop <kbd>Esc</kbd></button>
+    <span id="status"></span>
+  </div>
+  <canvas id="wave"></canvas>
+  <canvas id="over"></canvas>
+  <div class="help">Drag = select (snaps to the grid) · drag an edge to move it · click = set cursor · scroll = zoom · shift+scroll or middle-button drag = pan · <kbd>[</kbd> <kbd>]</kbd> set start / end at cursor</div>
+
+  <h2>Suggested loops in this beat <span class="help">(parts the beat itself repeats, so they wrap clean)</span></h2>
+  <div class="row" id="sugs"></div>
+
+  <h2>Selection</h2>
+  <div class="row">
+    <div class="grp"><b>Snap</b><select id="snap"><option value="bar">bar</option><option value="beat">beat</option><option value="off">off</option></select></div>
+    <div class="grp"><b>Start</b><input type="number" id="start" step="0.001"><button class="mini" data-n="start,-bar">◀ bar</button><button class="mini" data-n="start,bar">bar ▶</button><button class="mini" data-n="start,-beat">◀ beat</button><button class="mini" data-n="start,beat">beat ▶</button><button class="mini" data-n="start,-ms">−5 ms</button><button class="mini" data-n="start,ms">+5 ms</button></div>
+    <div class="grp"><b>End</b><input type="number" id="end" step="0.001"><button class="mini" data-n="end,-bar">◀ bar</button><button class="mini" data-n="end,bar">bar ▶</button><button class="mini" data-n="end,-beat">◀ beat</button><button class="mini" data-n="end,beat">beat ▶</button><button class="mini" data-n="end,-ms">−5 ms</button><button class="mini" data-n="end,ms">+5 ms</button></div>
+  </div>
+  <div class="row">
+    <div class="grp"><b>Length</b><span id="len"></span></div>
+    <div class="grp"><b>Set length</b><button class="mini" data-l="4">4</button><button class="mini" data-l="8">8</button><button class="mini" data-l="12">12</button><button class="mini" data-l="16">16</button><button class="mini" data-l="24">24</button><button class="mini" data-l="32">32</button> bars</div>
+    <div class="grp"><b>Slide whole selection</b><button class="mini" data-n="both,-bar">◀ bar</button><button class="mini" data-n="both,bar">bar ▶</button></div>
+    <button id="revert" title="Put this slot back to what the game has now (the last APPLY)">↺ Undo: back to what's in the game</button>
+    <button id="clear">✕ Clear this slot</button>
+  </div>
+  <div class="row" id="g-lead">
+    <div class="grp"><b style="color:#ff7ad9">Lead-in</b><span id="leadlen"></span></div>
+    <div class="grp"><b>Starts at</b><input type="number" id="lead" step="0.001"> s <button class="mini" data-lead="n-1">◀ bar</button><button class="mini" data-lead="n1">bar ▶</button></div>
+    <div class="grp"><b>Set</b><button class="mini" data-lead="1">1</button><button class="mini" data-lead="2">2</button><button class="mini" data-lead="4">4</button><button class="mini" data-lead="8">8</button> bars before the loop <button class="mini" data-lead="top">from the very start</button><button class="mini" data-lead="cursor">= cursor</button><button class="mini" data-lead="none">none</button></div>
+    <span class="help">or drag the pink edge on the waveform</span>
+  </div>
+  <div class="row">
+    <div class="grp"><b>Plays</b><select id="mode"><option value="loop">round and round (loop)</option><option value="once">once</option></select></div>
+    <div class="grp" id="g-xfade"><b>Seam blend</b><input type="number" id="xfade" min="0" max="500" step="1"> ms</div>
+    <div class="grp" id="g-fades"><b>Fade in</b><input type="number" id="fadeIn" min="0" step="5"> ms <b style="margin-left:8px">out</b><input type="number" id="fadeOut" min="0" step="50"> ms</div>
+    <div class="grp"><b>Volume</b><input type="number" id="gain" step="0.5"> dB</div>
+    <div class="grp"><label><input type="checkbox" id="level"> match loudness to the other tracks</label></div>
+  </div>
+
+  <h2>Hear it in context</h2>
+  <div class="row" id="ctx"></div>
+
+  <h2>Grid for this beat <span class="help">(if the bar lines don't sit on the beat)</span></h2>
+  <div class="row">
+    <div class="grp"><b>BPM</b><input type="number" id="bpm" step="0.005"></div>
+    <div class="grp"><b>Bar 1 at</b><input type="number" id="phase" step="0.001"> s <button class="mini" id="phasecur">= cursor</button></div>
+    <div class="grp"><label><input type="checkbox" id="click"> click on each beat while playing</label></div>
+  </div>
+</div>
+
+<script>
+const SR = 44100, TARGET = Math.pow(10, -11.47 / 20);
+const $ = id => document.getElementById(id);
+let tracks = [], sel = { grid: {}, slots: {} }, cur = 'wave_01', curTrack = null;
+const buffers = {}, loading = {}, peaks = {};
+let applied = { grid: {}, slots: {} };
+let ctx = null, playing = null, cursor = 0, view = [0, 60];
+
+const WAVES = 9;
+const SLOTS = [
+  ['Menus', [['title', 'Title / letter select', 'Loops on the title screen.']]],
+  ['Levels', [].concat(...Array.from({ length: WAVES }, (_, i) => {
+    const n = String(i + 1).padStart(2, '0'), w = i + 1;
+    const where = `Wave ${w}`;
+    return [[`wave_${n}`, where, 'Loops for the whole level. Optional lead-in: plays once as the level starts, then the loop. Endless (11 on) plays 6 7 8 9 5 6 7 8 9, then the boss.'],
+            [`shop_${n}`, `↳ its shop part`, 'Optional. Plays between waves after this level (cards / shop). Empty = the general shop music, or this loop turned down.']];
+  }))],
+  ['Shop', [['shop', 'General shop music', 'Optional. Plays between waves when a level has no shop part of its own. Empty = the level loop turned down.']]],
+  ['Death', [['death', 'Death music (every death)', 'Optional. One piece for every death: after the cut it plays muffled and slowed. Empty = the loop of the level you died on, muffled and slowed.']]],
+  ['Boss (Σ and the mini-boss)', [
+    ['miniboss', 'Mini-boss (wave 5): opening + loop', 'Optional. The music changes to this when the mini-boss arrives on wave 5: the lead-in (pink) once, then the loop. Empty = the boss music below.'],
+    ['boss_loop', 'Boss: opening + loop', 'The lead-in (pink) plays once when the boss arrives, then the loop goes round until the boss is beaten.'],
+    ['boss_end', 'Boss: beaten', 'Optional. Plays once the moment the boss is deleted, as the loop fades. Empty = the loop just fades.']]],
+];
+const SLOTINFO = {}; SLOTS.forEach(g => g[1].forEach(s => SLOTINFO[s[0]] = { name: s[1], help: s[2] }));
+const ONCE = new Set(['boss_end']);
+const canLead = id => /^wave_/.test(id) || id === 'boss_loop' || id === 'miniboss';
+const hasLead = s => s && s.end != null && s.lead != null && s.lead < s.start - 0.01;
+const defaults = id => ({ mode: ONCE.has(id) ? 'once' : 'loop', xfade: 12, gain: 0, fadeIn: ONCE.has(id) ? 0 : 5, fadeOut: id === 'boss_end' ? 400 : 200, level: !id.startsWith('boss') });
+
+// ---------- grid ----------
+const trackOf = id => tracks.find(t => t.id === id);
+function grid(tid) { const t = trackOf(tid), g = sel.grid[tid] || {}; const bpm = g.bpm || t.bpm, bar = 240 / bpm; let ph = g.phase ?? t.phase; return { bpm, bar, beat: bar / 4, phase: ph }; }
+function snapT(t, tid, force) {
+  const m = force || $('snap').value; if (m === 'off') return t;
+  const g = grid(tid), u = m === 'bar' ? g.bar : g.beat;
+  return Math.max(0, g.phase + Math.round((t - g.phase) / u) * u);
+}
+
+// ---------- audio ----------
+function ac() { if (!ctx) ctx = new AudioContext({ sampleRate: SR }); if (ctx.state === 'suspended') ctx.resume(); return ctx; }
+async function load(tid) {
+  if (buffers[tid]) return buffers[tid];
+  if (!loading[tid]) loading[tid] = (async () => {
+    setStatus('loading ' + trackOf(tid).title + '…');
+    const ab = await (await fetch('/audio/' + tid)).arrayBuffer();
+    const b = await ac().decodeAudioData(ab);
+    buffers[tid] = b;
+    const L = b.getChannelData(0), R = b.numberOfChannels > 1 ? b.getChannelData(1) : L, B = 256, n = Math.floor(L.length / B);
+    const mn = new Float32Array(n), mx = new Float32Array(n);
+    for (let i = 0; i < n; i++) { let a = 1, z = -1; for (let j = i * B, e = j + B; j < e; j++) { const v = (L[j] + R[j]) * 0.5; if (v < a) a = v; if (v > z) z = v; } mn[i] = a; mx[i] = z; }
+    peaks[tid] = { mn, mx, B };
+    setStatus('');
+    return b;
+  })();
+  return loading[tid];
+}
+// The clip exactly as APPLY will cut it (seam blend, fades, level), so what you hear is what the game gets.
+function makeClip(s, id) {
+  const src = buffers[s.track]; if (!src) return null;
+  const a = Math.round(s.start * SR), b = Math.min(Math.round(s.end * SR), src.length), n = b - a; if (n < 100) return null;
+  const out = ac().createBuffer(2, n, SR); let sum = 0, peak = 0;
+  for (let c = 0; c < 2; c++) {
+    const x = src.getChannelData(Math.min(c, src.numberOfChannels - 1)), y = out.getChannelData(c);
+    y.set(x.subarray(a, b));
+    if (s.mode === 'loop') {
+      const k = Math.min(Math.floor(s.xfade / 1000 * SR), a, n >> 1);
+      for (let i = 0; i < k; i++) { const f = i / (k - 1 || 1); y[n - k + i] = y[n - k + i] * (1 - f) + x[a - k + i] * f; }
+    } else {
+      let k = Math.min(Math.floor(s.fadeIn / 1000 * SR), n); for (let i = 0; i < k; i++) y[i] *= i / k;
+      k = Math.min(Math.floor(s.fadeOut / 1000 * SR), n); for (let i = 0; i < k; i++) y[n - k + i] *= 1 - i / k;
+    }
+    for (let i = 0; i < n; i++) { sum += y[i] * y[i]; const v = Math.abs(y[i]); if (v > peak) peak = v; }
+  }
+  let g = Math.pow(10, (s.gain || 0) / 20); if (s.level) g *= TARGET / (Math.sqrt(sum / (2 * n)) + 1e-9);
+  if (g !== 1) g = Math.min(g, 0.98 / (peak + 1e-9));
+  for (let c = 0; c < 2; c++) { const y = out.getChannelData(c); for (let i = 0; i < n; i++) y[i] *= g; }
+  out.gainUsed = g; return out;
+}
+// The lead-in exactly as APPLY cuts it: everything from the lead-in point up to the loop's start, at the loop's own level.
+function makeLead(s, loopBuf) {
+  const src = buffers[s.track], a = Math.max(0, Math.round(s.lead * SR)), b = Math.round(s.start * SR), n = b - a; if (n < 100) return null;
+  const out = ac().createBuffer(2, n, SR), k = a > 0 ? Math.min(220, n) : 0;
+  for (let c = 0; c < 2; c++) { const x = src.getChannelData(Math.min(c, src.numberOfChannels - 1)), y = out.getChannelData(c); for (let i = 0; i < n; i++) y[i] = x[a + i] * loopBuf.gainUsed * (i < k ? i / k : 1); }
+  return out;
+}
+async function playLead(id, tail) {
+  const s = sel.slots[id]; if (!s || s.end == null) return; if (!hasLead(s)) return playSlot(id);
+  await load(s.track); stop(); const loop = makeClip(s, id), lead = makeLead(s, loop); if (!lead) return playSlot(id);
+  const c = ac(), t0 = c.currentTime + 0.05, off = tail ? Math.max(0, lead.duration - tail) : 0, ll = lead.duration - off;
+  const a = voice(lead, false, t0, off), b = voice(loop, true, t0 + ll, 0);
+  playing = { nodes: [a.s, b.s], tid: s.track, pos: () => { const e = c.currentTime - t0; return e < ll ? s.lead + off + e : s.start + ((e - ll) % loop.duration); } };
+}
+function stop() { if (playing) { playing.nodes.forEach(n => { try { n.stop(); } catch (e) {} }); clearTimeout(playing.timer); playing = null; } setStatus(''); }
+function voice(buf, loop, when, offset, vol) {
+  const c = ac(), s = c.createBufferSource(), g = c.createGain(); s.buffer = buf; s.loop = loop; g.gain.value = vol ?? 0.6;
+  s.connect(g).connect(c.destination); s.start(when, offset || 0); return { s, g };
+}
+function clicks(tid, fromT, dur, t0) {
+  if (!$('click').checked) return [];
+  const g = grid(tid), c = ac(), out = []; let k = Math.ceil((fromT - g.phase) / g.beat - 1e-6);
+  for (; g.phase + k * g.beat < fromT + dur && out.length < 600; k++) {
+    const o = c.createOscillator(), e = c.createGain(), t = t0 + g.phase + k * g.beat - fromT;
+    o.frequency.value = ((k % 4) + 4) % 4 === 0 ? 1760 : 1100; e.gain.setValueAtTime(0.25, t); e.gain.exponentialRampToValueAtTime(0.001, t + 0.05);
+    o.connect(e).connect(c.destination); o.start(t); o.stop(t + 0.06); out.push(o);
+  }
+  return out;
+}
+async function playSlot(id, wrap) {
+  const s = sel.slots[id]; if (!s || s.end == null) return; await load(s.track); stop();
+  const buf = makeClip(s, id); if (!buf) return;
+  const len = buf.duration, off = wrap ? Math.max(0, len - Math.min(4, len / 2)) : 0, c = ac(), t0 = c.currentTime + 0.05, loop = s.mode === 'loop';
+  const v = voice(buf, loop, t0, off);
+  const ck = loop ? loopClicks(s, off, t0, len) : clicks(s.track, s.start + off, len - off, t0);
+  playing = { nodes: [v.s, ...ck], pos: () => { const e = c.currentTime - t0 + off; return s.start + (loop ? e % len : Math.min(e, len)); }, tid: s.track };
+  if (!loop) playing.timer = setTimeout(stop, (len - off) * 1000 + 200);
+}
+function loopClicks(s, off, t0, len) {
+  if (!$('click').checked) return []; const out = [];
+  for (let r = 0; r < 4; r++) out.push(...clicks(s.track, s.start + (r === 0 ? off : 0), len - (r === 0 ? off : 0), t0 + (r === 0 ? 0 : r * len - off)));
+  return out;
+}
+async function playFrom() {
+  await load(curTrack); stop(); const c = ac(), t0 = c.currentTime + 0.05, b = buffers[curTrack], from = Math.min(cursor, b.duration - 0.1);
+  const v = voice(b, false, t0, from, 0.5), ck = clicks(curTrack, from, 60, t0);
+  playing = { nodes: [v.s, ...ck], pos: () => from + c.currentTime - t0, tid: curTrack, timer: setTimeout(stop, (b.duration - from) * 1000) };
+}
+// A scripted run of clips the way the game moves between them: [{id, at, fade, loop from end?}]
+async function playScene(steps, label) {
+  for (const st of steps) { const s = sel.slots[st.id]; if (!s || s.end == null) { setStatus(SLOTINFO[st.id].name + ' is empty'); return; } await load(s.track); }
+  stop(); const c = ac(), t0 = c.currentTime + 0.1, nodes = []; let prev = null;
+  for (const st of steps) {
+    const s = sel.slots[st.id], buf = makeClip(s, st.id), at = t0 + st.at, loop = s.mode === 'loop';
+    const off = st.tail ? Math.max(0, buf.duration - st.tail) : 0;
+    const lead = !st.tail && canLead(st.id) && hasLead(s) ? makeLead(s, buf) : null;
+    if (lead) { const lv = voice(lead, false, at, 0, 0.6); nodes.push(lv.s); }
+    const v = voice(buf, loop, at + (lead ? lead.duration : 0), off, st.fade && !lead ? 0 : (st.vol ?? 0.6));
+    if (st.fade && !lead) { v.g.gain.setValueAtTime(0, at); v.g.gain.linearRampToValueAtTime(st.vol ?? 0.6, at + st.fade); }
+    if (prev && st.out !== false) { prev.g.gain.setValueAtTime(prev.vol, at); prev.g.gain.linearRampToValueAtTime(0, at + (st.xf ?? st.fade ?? 0.6)); prev.s.stop(at + (st.xf ?? st.fade ?? 0.6) + 0.05); }
+    if (st.duckPrev != null && prev) { prev.g.gain.setValueAtTime(prev.vol, at); prev.g.gain.linearRampToValueAtTime(st.duckPrev, at + 0.6); }
+    v.vol = st.vol ?? 0.6; prev = v; nodes.push(v.s);
+  }
+  const total = steps[steps.length - 1].at + (steps[steps.length - 1].hold || 10);
+  playing = { nodes, pos: () => -1, tid: null, timer: setTimeout(stop, total * 1000) };
+  setStatus('▶ ' + label);
+}
+
+// ---------- drawing ----------
+const wv = $('wave'), ov = $('over');
+function fit(cv) { const r = cv.getBoundingClientRect(), d = devicePixelRatio || 1; if (cv.width !== Math.round(r.width * d)) { cv.width = Math.round(r.width * d); cv.height = Math.round(r.height * d); } return d; }
+const t2x = (t, cv) => (t - view[0]) / (view[1] - view[0]) * cv.width, x2t = (x, cv) => view[0] + x / cv.width * (view[1] - view[0]);
+function drawPeaks(g, cv, a, b, color) {
+  const p = peaks[curTrack]; if (!p) return; const h = cv.height, mid = h / 2; g.fillStyle = color;
+  for (let x = 0; x < cv.width; x++) {
+    const i0 = Math.floor((a + (b - a) * x / cv.width) * SR / p.B), i1 = Math.max(i0 + 1, Math.floor((a + (b - a) * (x + 1) / cv.width) * SR / p.B));
+    let lo = 1, hi = -1; for (let i = Math.max(0, i0); i < i1 && i < p.mn.length; i++) { if (p.mn[i] < lo) lo = p.mn[i]; if (p.mx[i] > hi) hi = p.mx[i]; }
+    if (hi < lo) continue; g.fillRect(x, mid - hi * mid * 0.95, 1, Math.max(1, (hi - lo) * mid * 0.95));
+  }
+}
+function draw() {
+  const d = fit(wv), g = wv.getContext('2d'), W = wv.width, H = wv.height; g.clearRect(0, 0, W, H);
+  if (!curTrack) return;
+  const s = sel.slots[cur], has = s && s.track === curTrack && s.end != null, gr = grid(curTrack);
+  if (has) { g.fillStyle = '#17323a'; g.fillRect(t2x(s.start, wv), 0, t2x(s.end, wv) - t2x(s.start, wv), H); }
+  if (has && hasLead(s)) { g.fillStyle = '#3a1d33'; g.fillRect(t2x(s.lead, wv), 0, t2x(s.start, wv) - t2x(s.lead, wv), H); }
+  // other slots that use this beat, as thin strips along the top
+  let lane = 0; for (const [id, o] of Object.entries(sel.slots)) if (o && o.track === curTrack && o.end != null && id !== cur) { g.fillStyle = '#5a6b8c'; g.fillRect(t2x(o.start, wv), 2 + (lane % 3) * 5 * d, Math.max(2, t2x(o.end, wv) - t2x(o.start, wv)), 3 * d); lane++; }
+  const px = gr.bar / (view[1] - view[0]) * W, every = px > 14 * d ? 1 : px > 4 * d ? 4 : 16;
+  g.font = `${10 * d}px system-ui`; g.textBaseline = 'bottom';
+  for (let k = Math.ceil((view[0] - gr.phase) / gr.bar); gr.phase + k * gr.bar < view[1]; k++) {
+    if (k % every) continue; const x = Math.round(t2x(gr.phase + k * gr.bar, wv)); const major = k % (every * 4) === 0;
+    g.fillStyle = major ? '#3a4660' : '#222a3a'; g.fillRect(x, 0, 1, H);
+    if (major || px > 40 * d) { g.fillStyle = '#6c7890'; g.fillText(String(k + 1), x + 3, H - 2); }
+  }
+  if (px / 4 > 18 * d) { g.fillStyle = '#1a2030'; for (let k = Math.ceil((view[0] - gr.phase) / gr.beat); gr.phase + k * gr.beat < view[1]; k++) if (k % 4) g.fillRect(Math.round(t2x(gr.phase + k * gr.beat, wv)), 0, 1, H); }
+  drawPeaks(g, wv, view[0], view[1], '#7f8aa3');
+  if (has) {
+    g.save(); g.beginPath(); g.rect(t2x(s.start, wv), 0, t2x(s.end, wv) - t2x(s.start, wv), H); g.clip(); drawPeaks(g, wv, view[0], view[1], '#4de3c1'); g.restore();
+    if (hasLead(s)) { g.save(); g.beginPath(); g.rect(t2x(s.lead, wv), 0, t2x(s.start, wv) - t2x(s.lead, wv), H); g.clip(); drawPeaks(g, wv, view[0], view[1], '#ff7ad9'); g.restore(); g.fillStyle = '#ff7ad9'; g.fillRect(t2x(s.lead, wv) - d, 0, 2 * d, H); g.fillText('lead-in', t2x(s.lead, wv) + 4, 14 * d); }
+    g.fillStyle = '#4de3c1'; g.fillRect(t2x(s.start, wv) - d, 0, 2 * d, H); g.fillRect(t2x(s.end, wv) - d, 0, 2 * d, H);
+  }
+  g.fillStyle = '#ffb454'; g.fillRect(t2x(cursor, wv), 0, d, H);
+  if (playing && playing.tid === curTrack) { const p = playing.pos(); g.fillStyle = '#fff'; g.fillRect(t2x(p, wv), 0, 2 * d, H); }
+  // overview
+  fit(ov); const o = ov.getContext('2d'), b = buffers[curTrack]; o.clearRect(0, 0, ov.width, ov.height);
+  if (b) {
+    const dur = b.duration, keep = view; view = [0, dur];
+    if (has) { o.fillStyle = '#17323a'; o.fillRect(t2x(s.start, ov), 0, t2x(s.end, ov) - t2x(s.start, ov), ov.height); }
+    drawPeaks(o, ov, 0, dur, '#5d6880');
+    o.strokeStyle = '#ffb454'; o.lineWidth = d; o.strokeRect(t2x(keep[0], ov), 1, t2x(keep[1], ov) - t2x(keep[0], ov), ov.height - 2);
+    if (playing && playing.tid === curTrack) { o.fillStyle = '#fff'; o.fillRect(t2x(playing.pos(), ov), 0, d, ov.height); }
+    view = keep;
+  }
+}
+(function tick() { draw(); requestAnimationFrame(tick); })();
+
+// ---------- UI ----------
+function setStatus(t) { $('status').textContent = t; }
+const fmt = t => t.toFixed(2) + ' s';
+function describe(id) { const s = sel.slots[id]; if (!s || s.end == null) return null; const g = grid(s.track); return `${trackOf(s.track).title} · ${fmt(s.start)} → ${fmt(s.end)} · ${((s.end - s.start) / g.bar).toFixed(2).replace(/\.00$/, '')} bars` + (canLead(id) && hasLead(s) ? ` · lead-in ${((s.start - s.lead) / g.bar).toFixed(1)} bars` : ''); }
+function renderSlots() {
+  const el = $('slotlist'); el.innerHTML = '';
+  for (const [group, list] of SLOTS) {
+    el.insertAdjacentHTML('beforeend', `<h2>${group}</h2>`);
+    for (const [id, name] of list) {
+      const d = describe(id), div = document.createElement('div');
+      div.className = 'slot' + (id === cur ? ' cur' : '') + (d ? '' : ' empty');
+      div.innerHTML = `<div><div class="n">${name}</div><div class="d">${d || 'empty'}</div></div>` + (d ? `<button class="mini" title="Play">▶</button>` : '<span></span>');
+      div.onclick = e => { if (e.target.tagName === 'BUTTON') { select(id).then(() => playSlot(id)); } else select(id); };
+      el.appendChild(div);
+    }
+  }
+}
+async function select(id) {
+  cur = id; const s = sel.slots[id];
+  await showTrack(s && s.track ? s.track : curTrack || tracks[0].id, !!(s && s.end != null));
+  renderSlots(); renderEditor();
+}
+async function showTrack(tid, focus) {
+  curTrack = tid; $('track').value = tid; await load(tid);
+  const dur = buffers[tid].duration, s = sel.slots[cur];
+  if (focus && s) { focusRegion(); cursor = s.start; }
+  else { view = [0, dur]; cursor = 0; }
+  renderEditor();
+}
+function renderEditor() {
+  const info = SLOTINFO[cur], s = sel.slots[cur], has = s && s.end != null && s.track === curTrack, g = curTrack ? grid(curTrack) : null;
+  $('slotname').textContent = info.name.replace('↳ its', 'Shop part of ' + (SLOTINFO[cur.replace('shop_', 'wave_')] || {}).name + ':'); $('slothelp').textContent = info.help;
+  const v = has ? s : defaults(cur);
+  $('start').value = has ? s.start.toFixed(3) : ''; $('end').value = has ? s.end.toFixed(3) : '';
+  $('len').textContent = has ? `${fmt(s.end - s.start)} = ${((s.end - s.start) / g.bar).toFixed(3)} bars` : 'nothing selected: drag on the waveform, or pick a suggestion';
+  $('mode').value = v.mode; $('xfade').value = v.xfade; $('fadeIn').value = v.fadeIn; $('fadeOut').value = v.fadeOut; $('gain').value = v.gain; $('level').checked = v.level ?? !cur.startsWith('boss');
+  $('g-xfade').style.display = v.mode === 'loop' ? '' : 'none'; $('g-fades').style.display = v.mode === 'once' ? '' : 'none';
+  { const a = applied.slots[cur], b = sel.slots[cur], key = o => o && o.end != null ? JSON.stringify([o.track, o.start, o.end, o.lead ?? null, o.mode, o.xfade, o.gain, o.fadeIn, o.fadeOut, o.level]) : 'none';
+    $('revert').disabled = key(a) === key(b); $('revert').style.opacity = $('revert').disabled ? 0.4 : 1; }
+  $('g-lead').style.display = $('playlead').style.display = canLead(cur) ? '' : 'none';
+  $('lead').value = has && hasLead(s) ? s.lead.toFixed(3) : ''; $('leadlen').textContent = has && hasLead(s) ? `${fmt(s.start - s.lead)} = ${((s.start - s.lead) / g.bar).toFixed(2)} bars, plays once` : 'none';
+  if (g) { $('bpm').value = g.bpm; $('phase').value = g.phase.toFixed(3); }
+  const sg = $('sugs'); sg.innerHTML = '';
+  for (const u of (curTrack ? trackOf(curTrack).suggestions : [])) {
+    const c = document.createElement('span'); c.className = 'chip ' + (['loud', 'quiet', 'mid'].includes(u.label) ? u.label : 'mid');
+    c.textContent = `${u.bars} bars @ ${u.start.toFixed(1)} s · ${u.label}` + (u.repeat < 1 ? ` · repeats ${Math.round(u.repeat * 100)}%` : '');
+    c.onclick = () => { setRegion(u.start, u.end, true); focusRegion(); playSlot(cur); }; sg.appendChild(c);
+  }
+  if (!sg.children.length) sg.innerHTML = '<span class="help">none found: select by hand</span>';
+  renderContext();
+}
+function renderContext() {
+  const el = $('ctx'); el.innerHTML = ''; const add = (label, fn) => { const b = document.createElement('button'); b.textContent = label; b.onclick = fn; el.appendChild(b); };
+  const m = cur.match(/^(wave|shop)_(\d\d)$/);
+  if (m) {
+    const w = 'wave_' + m[2], own = sel.slots['shop_' + m[2]], sh = own && own.end != null ? 'shop_' + m[2] : (sel.slots.shop && sel.slots.shop.end != null ? 'shop' : null);
+    if (sh) add('▶ Level → shop → level', () => playScene([{ id: w, at: 0, tail: 6 }, { id: sh, at: 5, fade: 0.6 }, { id: w, at: 15, fade: 0.6, hold: 8 }], 'level, then the shop at 5 s, back to the level at 15 s'));
+    else add('▶ Level → shop (turned down) → level', () => { const s = sel.slots[w]; if (!s) return; load(s.track).then(() => { stop(); const c = ac(), t0 = c.currentTime + 0.1, v = voice(makeClip(s, w), true, t0, 0); v.g.gain.setValueAtTime(0.6, t0 + 5); v.g.gain.linearRampToValueAtTime(0.24, t0 + 5.6); v.g.gain.setValueAtTime(0.24, t0 + 13); v.g.gain.linearRampToValueAtTime(0.6, t0 + 13.6); playing = { nodes: [v.s], pos: () => -1, timer: setTimeout(stop, 20000) }; setStatus('▶ level, shop level at 5 s, back at 13 s'); }); });
+    const n = +m[2], nx = 'wave_' + String(n % WAVES + 1).padStart(2, '0');
+    add('▶ This level → next level', () => playScene([{ id: w, at: 0, tail: 6 }, { id: nx, at: 6, fade: 0.35, xf: 0.35, hold: 10 }], 'end of this level, then the next from its top'));
+    add('▶ Level → death', () => playDeath(w));
+  }
+  if (cur === 'miniboss') {
+    add('▶ Wave 5 → mini-boss arrives', () => playScene([{ id: 'wave_05', at: 0, tail: 6 }, { id: 'miniboss', at: 6, xf: 1.1, hold: 20 }], 'wave 5, then the mini-boss at 6 s'));
+    add('▶ Mini-boss beaten → back to wave 5', () => playScene([{ id: 'miniboss', at: 0, tail: 6 }, { id: 'wave_05', at: 6.8, fade: 1.1, xf: 0.8, hold: 10 }], 'the mini-boss loop fades at 6 s, wave 5 comes back'));
+    add('▶ Loop → death', () => playDeath('miniboss'));
+  }
+  if (cur.startsWith('boss')) {
+    add('▶ Opening → loop (last 8 s of the opening)', () => playLead('boss_loop', 8));
+    add('▶ Loop → boss beaten', () => sel.slots.boss_end && sel.slots.boss_end.end != null
+      ? playScene([{ id: 'boss_loop', at: 0, tail: 6 }, { id: 'boss_end', at: 6, xf: 0.8, hold: clipLen('boss_end') + 1 }], 'the loop, then the boss is beaten at 6 s')
+      : playScene([{ id: 'boss_loop', at: 0, tail: 6 }, { id: 'boss_loop', at: 6, vol: 0, xf: 0.8, hold: 2 }], 'the loop fades when the boss is beaten (no "beaten" clip chosen)'));
+    add('▶ Loop → death', () => playDeath('boss_loop'));
+  }
+  if (cur === 'death') add('▶ Wave 1 → death', () => playDeath('wave_01'));
+  if (cur === 'title') add('▶ Title → wave 1', () => playScene([{ id: 'title', at: 0, tail: 6 }, { id: 'wave_01', at: 6, fade: 0.35, xf: 0.35, hold: 10 }], 'title, then wave 1 from its top'));
+  if (cur === 'shop') add('▶ Wave 1 → shop → wave 2', () => playScene([{ id: 'wave_01', at: 0, tail: 6 }, { id: 'shop', at: 5, fade: 0.6 }, { id: 'wave_02', at: 15, fade: 0.6, hold: 8 }], 'level, the shop at 5 s, the next level at 15 s'));
+}
+const clipLen = id => { const s = sel.slots[id]; return s && s.end != null ? s.end - s.start : 0; };
+// The death cut as the game does it: stop dead, 0.7 s of nothing, then the loop muffled, sagging from 92% to 66% speed.
+async function playDeath(id) {
+  const s = sel.slots[id]; if (!s || s.end == null) return; await load(s.track); stop();
+  const buf = makeClip(s, id), c = ac(), t0 = c.currentTime + 0.1, a = voice(buf, true, t0, Math.max(0, buf.duration - 5));
+  a.s.stop(t0 + 5);
+  const d = c.createBufferSource(), lp = c.createBiquadFilter(), lp2 = c.createBiquadFilter(), g = c.createGain();
+  const ds = sel.slots.death; if (ds && ds.end != null) { await load(ds.track); d.buffer = makeClip(ds, 'death'); } else d.buffer = buf;
+  d.loop = true; lp.type = lp2.type = 'lowpass'; lp.frequency.value = lp2.frequency.value = 650; g.gain.value = 0.9;
+  d.playbackRate.setValueAtTime(0.92, t0 + 5.7); d.playbackRate.linearRampToValueAtTime(0.66, t0 + 8.2);
+  d.connect(lp).connect(lp2).connect(g).connect(c.destination); d.start(t0 + 5.7);
+  playing = { nodes: [a.s, d], pos: () => -1, timer: setTimeout(stop, 20000) }; setStatus('▶ 5 s of the level, the cut, then the death music');
+}
+
+function ensureSlot() { let s = sel.slots[cur]; if (!s || s.track !== curTrack) s = sel.slots[cur] = { track: curTrack, start: null, end: null, ...defaults(cur) }; return s; }
+function setRegion(a, b, exact) {
+  const dur = buffers[curTrack].duration, s = ensureSlot();
+  if (!exact) { a = snapT(a, curTrack); b = snapT(b, curTrack); }
+  a = Math.max(0, Math.min(a, dur)); b = Math.max(0, Math.min(b, dur)); if (b < a) [a, b] = [b, a];
+  s.start = a; s.end = b; if (s.lead != null && s.lead >= a) s.lead = null; changed();
+}
+function setLead(t, exact) {
+  const s = sel.slots[cur]; if (!s || s.end == null || s.track !== curTrack || !canLead(cur)) return;
+  if (t == null) s.lead = null; else { if (!exact) t = snapT(t, curTrack); t = Math.max(0, t); s.lead = t < s.start - 0.01 ? t : null; }
+  changed();
+}
+function focusRegion() { const s = sel.slots[cur], dur = buffers[curTrack].duration, lo = canLead(cur) && hasLead(s) ? s.lead : s.start, pad = Math.max(4, (s.end - lo) * 0.2); view = [Math.max(0, lo - pad), Math.min(dur, s.end + pad)]; }
+function link() {}
+let saveTimer = null;
+function changed() { link(); renderSlots(); renderEditor(); clearTimeout(saveTimer); $('saved').textContent = 'saving…'; saveTimer = setTimeout(save, 400); }
+async function save() { await fetch('/api/save', { method: 'POST', body: JSON.stringify(sel) }); $('saved').textContent = 'saved (not yet in the game)'; }
+
+// waveform mouse
+let drag = null;
+const mx = e => (e.clientX - wv.getBoundingClientRect().left) * (devicePixelRatio || 1);
+wv.addEventListener('auxclick', e => e.preventDefault());
+wv.onmousedown = e => {
+  if (!curTrack || !buffers[curTrack]) return;
+  if (e.button === 1) { e.preventDefault(); drag = { kind: 'pan', x0: mx(e), v0: [...view] }; wv.style.cursor = 'grabbing'; return; }
+  if (e.button !== 0) return; const x = mx(e), s = sel.slots[cur], has = s && s.track === curTrack && s.end != null, tol = 7 * (devicePixelRatio || 1);
+  if (has && canLead(cur) && hasLead(s) && Math.abs(x - t2x(s.lead, wv)) < tol) drag = { kind: 'lead' };
+  else if (has && Math.abs(x - t2x(s.start, wv)) < tol) drag = { kind: 'start' };
+  else if (has && Math.abs(x - t2x(s.end, wv)) < tol) drag = { kind: 'end' };
+  else drag = { kind: 'new', x0: x, t0: x2t(x, wv), moved: false };
+};
+window.onmousemove = e => {
+  if (!drag) { if (curTrack && e.target === wv) { const x = mx(e), s = sel.slots[cur], has = s && s.track === curTrack && s.end != null, tol = 7 * (devicePixelRatio || 1); wv.style.cursor = has && (Math.abs(x - t2x(s.start, wv)) < tol || Math.abs(x - t2x(s.end, wv)) < tol || (hasLead(s) && Math.abs(x - t2x(s.lead, wv)) < tol)) ? 'ew-resize' : 'crosshair'; } return; }
+  if (drag.kind === 'pan') {
+    const dur = buffers[curTrack].duration, span = drag.v0[1] - drag.v0[0];
+    let a = drag.v0[0] - (mx(e) - drag.x0) / wv.width * span; a = Math.max(0, Math.min(dur - span, a)); view = [a, a + span]; return;
+  }
+  const x = mx(e), t = x2t(x, wv), free = e.altKey, s = sel.slots[cur];
+  if (drag.kind === 'new') { if (Math.abs(x - drag.x0) > 4) drag.moved = true; if (drag.moved) setRegion(drag.t0, t, free); }
+  else if (drag.kind === 'lead') setLead(Math.min(t, s.start - 0.02), free);
+  else if (drag.kind === 'start') setRegion(free ? t : snapT(t, curTrack), s.end, true);
+  else setRegion(s.start, free ? t : snapT(t, curTrack), true);
+};
+window.onmouseup = e => { if (drag && drag.kind === 'pan') wv.style.cursor = 'crosshair'; if (drag && drag.kind === 'new' && !drag.moved) cursor = x2t(drag.x0, wv); drag = null; };
+wv.onwheel = e => {
+  e.preventDefault(); if (!buffers[curTrack]) return; const dur = buffers[curTrack].duration, span = view[1] - view[0];
+  if (e.shiftKey || Math.abs(e.deltaX) > Math.abs(e.deltaY)) { const d = (e.deltaX || e.deltaY) / wv.clientWidth * span, m = Math.max(-view[0], Math.min(dur - view[1], d)); view = [view[0] + m, view[1] + m]; return; }
+  const t = x2t(mx(e), wv), k = Math.exp(e.deltaY * 0.002), ns = Math.max(0.2, Math.min(dur, span * k)), f = (t - view[0]) / span;
+  let a = t - f * ns; a = Math.max(0, Math.min(dur - ns, a)); view = [a, a + ns];
+};
+ov.onmousedown = e => { const b = buffers[curTrack]; if (!b) return; const f = (e.clientX - ov.getBoundingClientRect().left) / ov.clientWidth, span = view[1] - view[0]; let a = Math.max(0, Math.min(b.duration - span, f * b.duration - span / 2)); view = [a, a + span]; };
+
+// controls
+$('track').onchange = async () => { await showTrack($('track').value, false); const s = sel.slots[cur]; if (s && s.track === curTrack && s.end != null) focusRegion(); };
+$('playloop').onclick = () => playSlot(cur); $('playwrap').onclick = () => playSlot(cur, true); $('playfrom').onclick = playFrom; $('stop').onclick = stop;
+document.querySelectorAll('[data-n]').forEach(b => b.onclick = () => {
+  const s = sel.slots[cur]; if (!s || s.end == null || s.track !== curTrack) return; const [which, u] = b.dataset.n.split(','), g = grid(curTrack), sign = u[0] === '-' ? -1 : 1, unit = u.replace('-', '');
+  const d = sign * (unit === 'bar' ? g.bar : unit === 'beat' ? g.beat : 0.005);
+  setRegion(s.start + (which !== 'end' ? d : 0), s.end + (which !== 'start' ? d : 0), true);
+});
+document.querySelectorAll('[data-l]').forEach(b => b.onclick = () => { const s = sel.slots[cur]; if (!s || s.start == null || s.track !== curTrack) return; setRegion(s.start, s.start + +b.dataset.l * grid(curTrack).bar, true); });
+for (const id of ['start', 'end']) $(id).onchange = () => { const s = sel.slots[cur]; if (!s || s.track !== curTrack) return; const v = parseFloat($(id).value); if (isNaN(v)) return; setRegion(id === 'start' ? v : s.start, id === 'end' ? v : s.end, true); };
+for (const id of ['xfade', 'fadeIn', 'fadeOut', 'gain']) $(id).onchange = () => { const s = sel.slots[cur]; if (!s) return; s[id] = parseFloat($(id).value) || 0; changed(); };
+$('mode').onchange = () => { const s = sel.slots[cur]; if (!s) return; s.mode = $('mode').value; changed(); };
+$('level').onchange = () => { const s = sel.slots[cur]; if (!s) return; s.level = $('level').checked; changed(); };
+$('playlead').onclick = () => playLead(cur);
+$('lead').onchange = () => { const v = parseFloat($('lead').value); setLead(isNaN(v) ? null : v, true); };
+document.querySelectorAll('[data-lead]').forEach(b => b.onclick = () => {
+  const s = sel.slots[cur]; if (!s || s.end == null || s.track !== curTrack) return; const g = grid(curTrack), k = b.dataset.lead;
+  if (k === 'none') setLead(null); else if (k === 'cursor') setLead(cursor, false); else if (k === 'top') setLead(0, true);
+  else if (k[0] === 'n') setLead((hasLead(s) ? s.lead : s.start) + parseFloat(k.slice(1)) * g.bar, true); else setLead(s.start - parseFloat(k) * g.bar, true);
+});
+$('revert').onclick = async () => {
+  const was = applied.slots[cur]; stop();
+  if (was && was.end != null) sel.slots[cur] = { ...defaults(cur), ...JSON.parse(JSON.stringify(was)) }; else delete sel.slots[cur];
+  changed(); await select(cur);
+};
+$('clear').onclick = () => { delete sel.slots[cur]; stop(); changed(); };
+$('bpm').onchange = () => { (sel.grid[curTrack] ??= {}).bpm = parseFloat($('bpm').value) || trackOf(curTrack).bpm; changed(); };
+$('phase').onchange = () => { (sel.grid[curTrack] ??= {}).phase = parseFloat($('phase').value) || 0; changed(); };
+$('phasecur').onclick = () => { const g = grid(curTrack); (sel.grid[curTrack] ??= {}).phase = cursor % g.bar; changed(); };
+$('apply').onclick = async () => {
+  $('log').textContent = 'Cutting the files and rebuilding the game content… (up to a minute)'; $('apply').disabled = true;
+  try { const r = await (await fetch('/api/apply', { method: 'POST', body: JSON.stringify(sel) })).json(); $('log').textContent = r.log || ('Error: ' + r.error + '\n' + (r.trace || '')); if (r.log) { $('saved').textContent = 'applied'; applied = JSON.parse(JSON.stringify(sel)); renderEditor(); } }
+  catch (e) { $('log').textContent = 'Error: ' + e; }
+  $('apply').disabled = false;
+};
+window.onkeydown = e => {
+  if (['INPUT', 'SELECT'].includes(e.target.tagName)) return;
+  const s = sel.slots[cur];
+  if (e.code === 'Space') { e.preventDefault(); playing ? stop() : playSlot(cur); }
+  else if (e.key === 'l') playLead(cur); else if (e.key === 'w') playSlot(cur, true); else if (e.key === 'c') playFrom(); else if (e.key === 'Escape') stop();
+  else if (e.key === '[') setRegion(cursor, s && s.end != null && s.track === curTrack ? s.end : cursor + grid(curTrack).bar * 8, false);
+  else if (e.key === ']' && s && s.start != null) setRegion(s.start, cursor, false);
+};
+
+(async () => {
+  const st = await (await fetch('/api/state')).json(); tracks = st.tracks; sel = st.sel; applied = JSON.parse(JSON.stringify(st.applied || st.sel)); applied.slots ??= {};
+  { const bi = applied.slots.boss_intro, bl = applied.slots.boss_loop; if (bi && bl && bl.track === bi.track && bl.lead == null) bl.lead = bi.start; } sel.grid ??= {}; sel.slots ??= {};
+  const bi = sel.slots.boss_intro, bl = sel.slots.boss_loop;   // older selections: the boss opening was its own slot
+  if (bi) { if (bl && bl.track === bi.track && bl.lead == null) bl.lead = bi.start; delete sel.slots.boss_intro; }
+  for (const id of Object.keys(sel.slots)) if (!SLOTINFO[id]) delete sel.slots[id];
+  for (const [id, s] of Object.entries(sel.slots)) if (s) sel.slots[id] = { ...defaults(id), ...s };
+  $('track').innerHTML = tracks.map(t => `<option value="${t.id}">${t.title}</option>`).join('');
+  renderSlots(); await select('wave_01');
+})();
+</script>

@@ -1,0 +1,988 @@
+fileFormatVersion: 2
+guid: dc7a844eef0bc43528881fbe50dab1ea
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -1529625520165481686
+    second: card_footnote_0
+  - first:
+      213: 4368517134999899181
+    second: card_footnote_1
+  - first:
+      213: -6928930295189068590
+    second: card_footnote_2
+  - first:
+      213: -1637819653507317594
+    second: card_footnote_3
+  - first:
+      213: 9083934787795021508
+    second: card_footnote_4
+  - first:
+      213: 306381906891870732
+    second: card_footnote_5
+  - first:
+      213: -4343046111678152449
+    second: card_footnote_6
+  - first:
+      213: -2989974045194599179
+    second: card_footnote_7
+  - first:
+      213: -3942368366743502769
+    second: card_footnote_8
+  - first:
+      213: -6383296935252725730
+    second: card_footnote_9
+  - first:
+      213: -6396703254500929507
+    second: card_footnote_10
+  - first:
+      213: 6663920277841008626
+    second: card_footnote_11
+  - first:
+      213: -4861962146822707204
+    second: card_footnote_12
+  - first:
+      213: 3805220349995034102
+    second: card_footnote_13
+  - first:
+      213: 4770423722739266391
+    second: card_footnote_14
+  - first:
+      213: -5253990474749954949
+    second: card_footnote_15
+  - first:
+      213: 7835898595895915326
+    second: card_footnote_16
+  - first:
+      213: -2779839616032486538
+    second: card_footnote_17
+  - first:
+      213: 1442778679006542488
+    second: card_footnote_18
+  - first:
+      213: 4941326838714419826
+    second: card_footnote_19
+  - first:
+      213: 5387531369593180217
+    second: card_footnote_20
+  - first:
+      213: -88614926777017602
+    second: card_footnote_21
+  - first:
+      213: 2356691547437732957
+    second: card_footnote_22
+  - first:
+      213: -4427063521878600810
+    second: card_footnote_23
+  - first:
+      213: 6786047160962697204
+    second: card_footnote_24
+  - first:
+      213: -5776502986758942599
+    second: card_footnote_25
+  - first:
+      213: -3161897071042560770
+    second: card_footnote_26
+  - first:
+      213: 7244273390595223703
+    second: card_footnote_27
+  - first:
+      213: -3446621605746004784
+    second: card_footnote_28
+  - first:
+      213: 1039741073666325639
+    second: card_footnote_29
+  - first:
+      213: -2153537402191936552
+    second: card_footnote_30
+  - first:
+      213: -1893418851327161559
+    second: card_footnote_31
+  - first:
+      213: -99390714948660514
+    second: card_footnote_32
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 1
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 2
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: card_footnote_0
+      rect:
+        serializedVersion: 2
+        x: 162
+        y: 282
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a231a2791bda5cae0800000000000000
+      internalID: -1529625520165481686
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: card_footnote_1
+      rect:
+        serializedVersion: 2
+        x: 187
+        y: 289
+        width: 19
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d2c40ea503710ac30800000000000000
+      internalID: 4368517134999899181
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: card_footnote_2
+      rect:
+        serializedVersion: 2
+        x: 105
+        y: 259
+        width: 20
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2d420d98b9e77df90800000000000000
+      internalID: -6928930295189068590
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: card_footnote_3
+      rect:
+        serializedVersion: 2
+        x: 136
+        y: 274
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6a00b82e3bb4549e0800000000000000
+      internalID: -1637819653507317594
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: card_footnote_4
+      rect:
+        serializedVersion: 2
+        x: 241
+        y: 267
+        width: 14
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4cee55d8f8e901e70800000000000000
+      internalID: 9083934787795021508
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: card_footnote_5
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 253
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c0295e598bc704400800000000000000
+      internalID: 306381906891870732
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: card_footnote_6
+      rect:
+        serializedVersion: 2
+        x: 182
+        y: 245
+        width: 23
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ff0484662966ab3c0800000000000000
+      internalID: -4343046111678152449
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: card_footnote_7
+      rect:
+        serializedVersion: 2
+        x: 215
+        y: 260
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5f4c98c827a7186d0800000000000000
+      internalID: -2989974045194599179
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: card_footnote_8
+      rect:
+        serializedVersion: 2
+        x: 55
+        y: 246
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f404486abd4e949c0800000000000000
+      internalID: -3942368366743502769
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: card_footnote_9
+      rect:
+        serializedVersion: 2
+        x: 157
+        y: 237
+        width: 19
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e10fb6ee149f967a0800000000000000
+      internalID: -6383296935252725730
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: card_footnote_10
+      rect:
+        serializedVersion: 2
+        x: 264
+        y: 233
+        width: 15
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d1013edf7485a37a0800000000000000
+      internalID: -6396703254500929507
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: card_footnote_11
+      rect:
+        serializedVersion: 2
+        x: 101
+        y: 218
+        width: 22
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2f75c3c8f200b7c50800000000000000
+      internalID: 6663920277841008626
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: card_footnote_12
+      rect:
+        serializedVersion: 2
+        x: 132
+        y: 229
+        width: 15
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cf7ac3fef27d68cb0800000000000000
+      internalID: -4861962146822707204
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: card_footnote_13
+      rect:
+        serializedVersion: 2
+        x: 207
+        y: 212
+        width: 21
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6f5aa855fbbdec430800000000000000
+      internalID: 3805220349995034102
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: card_footnote_14
+      rect:
+        serializedVersion: 2
+        x: 237
+        y: 224
+        width: 14
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 75378fdd913f33240800000000000000
+      internalID: 4770423722739266391
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: card_footnote_15
+      rect:
+        serializedVersion: 2
+        x: 17
+        y: 90
+        width: 302
+        height: 135
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b743e3300831617b0800000000000000
+      internalID: -5253990474749954949
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: card_footnote_16
+      rect:
+        serializedVersion: 2
+        x: 76
+        y: 209
+        width: 18
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e33bb50b144bebc60800000000000000
+      internalID: 7835898595895915326
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: card_footnote_17
+      rect:
+        serializedVersion: 2
+        x: 41
+        y: 71
+        width: 15
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 67b43d1f8960c69d0800000000000000
+      internalID: -2779839616032486538
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: card_footnote_18
+      rect:
+        serializedVersion: 2
+        x: 65
+        y: 78
+        width: 22
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 89a31bb7097c50410800000000000000
+      internalID: 1442778679006542488
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: card_footnote_19
+      rect:
+        serializedVersion: 2
+        x: 142
+        y: 62
+        width: 23
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 27a4dac549e139440800000000000000
+      internalID: 4941326838714419826
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: card_footnote_20
+      rect:
+        serializedVersion: 2
+        x: 173
+        y: 76
+        width: 15
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 93010ec7c3b54ca40800000000000000
+      internalID: 5387531369593180217
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: card_footnote_21
+      rect:
+        serializedVersion: 2
+        x: 199
+        y: 83
+        width: 18
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: efa98af813d25cef0800000000000000
+      internalID: -88614926777017602
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: card_footnote_22
+      rect:
+        serializedVersion: 2
+        x: 281
+        y: 72
+        width: 11
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d541132e976a4b020800000000000000
+      internalID: 2356691547437732957
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: card_footnote_23
+      rect:
+        serializedVersion: 2
+        x: 93
+        y: 48
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6931654be29ef82c0800000000000000
+      internalID: -4427063521878600810
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: card_footnote_24
+      rect:
+        serializedVersion: 2
+        x: 117
+        y: 55
+        width: 19
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4f7ca3a50f1ec2e50800000000000000
+      internalID: 6786047160962697204
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: card_footnote_25
+      rect:
+        serializedVersion: 2
+        x: 224
+        y: 51
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9701046832db5dfa0800000000000000
+      internalID: -5776502986758942599
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: card_footnote_26
+      rect:
+        serializedVersion: 2
+        x: 249
+        y: 59
+        width: 20
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: efcf828cd5fae14d0800000000000000
+      internalID: -3161897071042560770
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: card_footnote_27
+      rect:
+        serializedVersion: 2
+        x: 63
+        y: 36
+        width: 18
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7903e365444d88460800000000000000
+      internalID: 7244273390595223703
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: card_footnote_28
+      rect:
+        serializedVersion: 2
+        x: 168
+        y: 30
+        width: 19
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0dca25a19e32b20d0800000000000000
+      internalID: -3446621605746004784
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: card_footnote_29
+      rect:
+        serializedVersion: 2
+        x: 199
+        y: 43
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 78cb34a6ff6ed6e00800000000000000
+      internalID: 1039741073666325639
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: card_footnote_30
+      rect:
+        serializedVersion: 2
+        x: 118
+        y: 15
+        width: 11
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8d305d384291d12e0800000000000000
+      internalID: -2153537402191936552
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: card_footnote_31
+      rect:
+        serializedVersion: 2
+        x: 142
+        y: 22
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 92bcd93269939b5e0800000000000000
+      internalID: -1893418851327161559
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: card_footnote_32
+      rect:
+        serializedVersion: 2
+        x: 93
+        y: 14
+        width: 10
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ed2538ddba4ee9ef0800000000000000
+      internalID: -99390714948660514
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      card_footnote_0: -1529625520165481686
+      card_footnote_1: 4368517134999899181
+      card_footnote_10: -6396703254500929507
+      card_footnote_11: 6663920277841008626
+      card_footnote_12: -4861962146822707204
+      card_footnote_13: 3805220349995034102
+      card_footnote_14: 4770423722739266391
+      card_footnote_15: -5253990474749954949
+      card_footnote_16: 7835898595895915326
+      card_footnote_17: -2779839616032486538
+      card_footnote_18: 1442778679006542488
+      card_footnote_19: 4941326838714419826
+      card_footnote_2: -6928930295189068590
+      card_footnote_20: 5387531369593180217
+      card_footnote_21: -88614926777017602
+      card_footnote_22: 2356691547437732957
+      card_footnote_23: -4427063521878600810
+      card_footnote_24: 6786047160962697204
+      card_footnote_25: -5776502986758942599
+      card_footnote_26: -3161897071042560770
+      card_footnote_27: 7244273390595223703
+      card_footnote_28: -3446621605746004784
+      card_footnote_29: 1039741073666325639
+      card_footnote_3: -1637819653507317594
+      card_footnote_30: -2153537402191936552
+      card_footnote_31: -1893418851327161559
+      card_footnote_32: -99390714948660514
+      card_footnote_4: 9083934787795021508
+      card_footnote_5: 306381906891870732
+      card_footnote_6: -4343046111678152449
+      card_footnote_7: -2989974045194599179
+      card_footnote_8: -3942368366743502769
+      card_footnote_9: -6383296935252725730
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

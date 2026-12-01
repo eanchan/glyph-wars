@@ -1,0 +1,962 @@
+fileFormatVersion: 2
+guid: a4d65c094c5104d4c967fbac6ce02103
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 4960435661197274766
+    second: card_ellipsis_0
+  - first:
+      213: -1555491310058235371
+    second: card_ellipsis_1
+  - first:
+      213: -7460264070111435120
+    second: card_ellipsis_2
+  - first:
+      213: -7666491294358983275
+    second: card_ellipsis_3
+  - first:
+      213: 5128758506623908216
+    second: card_ellipsis_4
+  - first:
+      213: -1605413970935800387
+    second: card_ellipsis_5
+  - first:
+      213: 895147374145666038
+    second: card_ellipsis_6
+  - first:
+      213: -6663741063780746281
+    second: card_ellipsis_7
+  - first:
+      213: 5953442079710039047
+    second: card_ellipsis_8
+  - first:
+      213: 3229407879930177881
+    second: card_ellipsis_9
+  - first:
+      213: 6869240084590007208
+    second: card_ellipsis_10
+  - first:
+      213: 4980160447802314941
+    second: card_ellipsis_11
+  - first:
+      213: -2678939534665596530
+    second: card_ellipsis_12
+  - first:
+      213: -5338650078034158949
+    second: card_ellipsis_13
+  - first:
+      213: -4887492245591580687
+    second: card_ellipsis_14
+  - first:
+      213: 418266422418590151
+    second: card_ellipsis_15
+  - first:
+      213: 7349052213970418141
+    second: card_ellipsis_16
+  - first:
+      213: 6159320576118954331
+    second: card_ellipsis_17
+  - first:
+      213: -2106114599489874682
+    second: card_ellipsis_18
+  - first:
+      213: -2314814456800750678
+    second: card_ellipsis_19
+  - first:
+      213: 5293427707768047783
+    second: card_ellipsis_20
+  - first:
+      213: 1378391007350185175
+    second: card_ellipsis_21
+  - first:
+      213: 632004949111063591
+    second: card_ellipsis_22
+  - first:
+      213: 733491806732935867
+    second: card_ellipsis_23
+  - first:
+      213: -5676570954070198083
+    second: card_ellipsis_24
+  - first:
+      213: -5236671938992196435
+    second: card_ellipsis_25
+  - first:
+      213: -4978198533384143490
+    second: card_ellipsis_26
+  - first:
+      213: 6002780306970211965
+    second: card_ellipsis_27
+  - first:
+      213: 7992972794772219068
+    second: card_ellipsis_28
+  - first:
+      213: 1144322123071853117
+    second: card_ellipsis_29
+  - first:
+      213: 7208785714279844485
+    second: card_ellipsis_30
+  - first:
+      213: 8323082471394496425
+    second: card_ellipsis_31
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 1
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 2
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: card_ellipsis_0
+      rect:
+        serializedVersion: 2
+        x: 162
+        y: 282
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e8ee7dcc3f107d440800000000000000
+      internalID: 4960435661197274766
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: card_ellipsis_1
+      rect:
+        serializedVersion: 2
+        x: 187
+        y: 289
+        width: 19
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 51a95c415e8c96ae0800000000000000
+      internalID: -1555491310058235371
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: card_ellipsis_2
+      rect:
+        serializedVersion: 2
+        x: 105
+        y: 259
+        width: 20
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 096e56aba51d77890800000000000000
+      internalID: -7460264070111435120
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: card_ellipsis_3
+      rect:
+        serializedVersion: 2
+        x: 136
+        y: 274
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 59dab1e59c62b9590800000000000000
+      internalID: -7666491294358983275
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: card_ellipsis_4
+      rect:
+        serializedVersion: 2
+        x: 241
+        y: 267
+        width: 14
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 879b41e30b20d2740800000000000000
+      internalID: 5128758506623908216
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: card_ellipsis_5
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 253
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dbd1ce0df7c68b9e0800000000000000
+      internalID: -1605413970935800387
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: card_ellipsis_6
+      rect:
+        serializedVersion: 2
+        x: 182
+        y: 245
+        width: 23
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6fb73994bc33c6c00800000000000000
+      internalID: 895147374145666038
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: card_ellipsis_7
+      rect:
+        serializedVersion: 2
+        x: 215
+        y: 260
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7db3a2afec2a583a0800000000000000
+      internalID: -6663741063780746281
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: card_ellipsis_8
+      rect:
+        serializedVersion: 2
+        x: 55
+        y: 246
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 70ccaff5700ee9250800000000000000
+      internalID: 5953442079710039047
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: card_ellipsis_9
+      rect:
+        serializedVersion: 2
+        x: 157
+        y: 237
+        width: 19
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 959e51e4b5921dc20800000000000000
+      internalID: 3229407879930177881
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: card_ellipsis_10
+      rect:
+        serializedVersion: 2
+        x: 264
+        y: 233
+        width: 15
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8a39cde4671745f50800000000000000
+      internalID: 6869240084590007208
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: card_ellipsis_11
+      rect:
+        serializedVersion: 2
+        x: 101
+        y: 218
+        width: 22
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: db015bf8a851d1540800000000000000
+      internalID: 4980160447802314941
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: card_ellipsis_12
+      rect:
+        serializedVersion: 2
+        x: 132
+        y: 229
+        width: 15
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e81c185dfae72dad0800000000000000
+      internalID: -2678939534665596530
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: card_ellipsis_13
+      rect:
+        serializedVersion: 2
+        x: 207
+        y: 212
+        width: 21
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b9a99a61a0e49e5b0800000000000000
+      internalID: -5338650078034158949
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: card_ellipsis_14
+      rect:
+        serializedVersion: 2
+        x: 237
+        y: 226
+        width: 14
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1ff990b92b32c2cb0800000000000000
+      internalID: -4887492245591580687
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: card_ellipsis_15
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 90
+        width: 314
+        height: 137
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7c9cbb9581bfdc500800000000000000
+      internalID: 418266422418590151
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: card_ellipsis_16
+      rect:
+        serializedVersion: 2
+        x: 65
+        y: 78
+        width: 22
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dd931893d041df560800000000000000
+      internalID: 7349052213970418141
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: card_ellipsis_17
+      rect:
+        serializedVersion: 2
+        x: 173
+        y: 76
+        width: 15
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b5913553e6d4a7550800000000000000
+      internalID: 6159320576118954331
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: card_ellipsis_18
+      rect:
+        serializedVersion: 2
+        x: 199
+        y: 83
+        width: 18
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 60554213ee395c2e0800000000000000
+      internalID: -2106114599489874682
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: card_ellipsis_19
+      rect:
+        serializedVersion: 2
+        x: 41
+        y: 71
+        width: 15
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aa3d375148020efd0800000000000000
+      internalID: -2314814456800750678
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: card_ellipsis_20
+      rect:
+        serializedVersion: 2
+        x: 117
+        y: 55
+        width: 19
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7a889b55478067940800000000000000
+      internalID: 5293427707768047783
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: card_ellipsis_21
+      rect:
+        serializedVersion: 2
+        x: 142
+        y: 62
+        width: 23
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7dc53b27157012310800000000000000
+      internalID: 1378391007350185175
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: card_ellipsis_22
+      rect:
+        serializedVersion: 2
+        x: 249
+        y: 59
+        width: 20
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 724cd08172555c800800000000000000
+      internalID: 632004949111063591
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: card_ellipsis_23
+      rect:
+        serializedVersion: 2
+        x: 281
+        y: 72
+        width: 11
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bb2e9f979e2ed2a00800000000000000
+      internalID: 733491806732935867
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: card_ellipsis_24
+      rect:
+        serializedVersion: 2
+        x: 63
+        y: 36
+        width: 18
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: db878540bc4c831b0800000000000000
+      internalID: -5676570954070198083
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: card_ellipsis_25
+      rect:
+        serializedVersion: 2
+        x: 93
+        y: 48
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: da43d17dd9a9357b0800000000000000
+      internalID: -5236671938992196435
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: card_ellipsis_26
+      rect:
+        serializedVersion: 2
+        x: 199
+        y: 43
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e7d744c3fc2e9eab0800000000000000
+      internalID: -4978198533384143490
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: card_ellipsis_27
+      rect:
+        serializedVersion: 2
+        x: 224
+        y: 51
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d767ba592e82e4350800000000000000
+      internalID: 6002780306970211965
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: card_ellipsis_28
+      rect:
+        serializedVersion: 2
+        x: 142
+        y: 22
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cb462c3886ebcee60800000000000000
+      internalID: 7992972794772219068
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: card_ellipsis_29
+      rect:
+        serializedVersion: 2
+        x: 168
+        y: 30
+        width: 19
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d32915678e271ef00800000000000000
+      internalID: 1144322123071853117
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: card_ellipsis_30
+      rect:
+        serializedVersion: 2
+        x: 93
+        y: 14
+        width: 10
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 58a8f81d960ca0460800000000000000
+      internalID: 7208785714279844485
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: card_ellipsis_31
+      rect:
+        serializedVersion: 2
+        x: 118
+        y: 15
+        width: 11
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9afcfbff867818370800000000000000
+      internalID: 8323082471394496425
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      card_ellipsis_0: 4960435661197274766
+      card_ellipsis_1: -1555491310058235371
+      card_ellipsis_10: 6869240084590007208
+      card_ellipsis_11: 4980160447802314941
+      card_ellipsis_12: -2678939534665596530
+      card_ellipsis_13: -5338650078034158949
+      card_ellipsis_14: -4887492245591580687
+      card_ellipsis_15: 418266422418590151
+      card_ellipsis_16: 7349052213970418141
+      card_ellipsis_17: 6159320576118954331
+      card_ellipsis_18: -2106114599489874682
+      card_ellipsis_19: -2314814456800750678
+      card_ellipsis_2: -7460264070111435120
+      card_ellipsis_20: 5293427707768047783
+      card_ellipsis_21: 1378391007350185175
+      card_ellipsis_22: 632004949111063591
+      card_ellipsis_23: 733491806732935867
+      card_ellipsis_24: -5676570954070198083
+      card_ellipsis_25: -5236671938992196435
+      card_ellipsis_26: -4978198533384143490
+      card_ellipsis_27: 6002780306970211965
+      card_ellipsis_28: 7992972794772219068
+      card_ellipsis_29: 1144322123071853117
+      card_ellipsis_3: -7666491294358983275
+      card_ellipsis_30: 7208785714279844485
+      card_ellipsis_31: 8323082471394496425
+      card_ellipsis_4: 5128758506623908216
+      card_ellipsis_5: -1605413970935800387
+      card_ellipsis_6: 895147374145666038
+      card_ellipsis_7: -6663741063780746281
+      card_ellipsis_8: 5953442079710039047
+      card_ellipsis_9: 3229407879930177881
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

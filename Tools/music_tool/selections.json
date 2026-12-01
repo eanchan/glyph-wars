@@ -1,0 +1,131 @@
+{
+ "grid": {
+  "angels_beat": {
+   "phase": 0.13561134593599578
+  }
+ },
+ "slots": {
+  "title": {
+   "mode": "loop",
+   "xfade": 12,
+   "gain": 0,
+   "fadeIn": 5,
+   "fadeOut": 200,
+   "level": true,
+   "track": "angels_beat",
+   "start": 10.060759189284079,
+   "end": 24.160354824035398
+  },
+  "wave_02": {
+   "mode": "loop",
+   "xfade": 12,
+   "gain": 0,
+   "fadeIn": 5,
+   "fadeOut": 200,
+   "level": true,
+   "track": "class_act_2_no_vocals",
+   "start": 29.19962,
+   "end": 57.83638
+  },
+  "wave_03": {
+   "mode": "loop",
+   "xfade": 12,
+   "gain": 0,
+   "fadeIn": 5,
+   "fadeOut": 200,
+   "level": true,
+   "track": "a_cat_party",
+   "start": 15.6887,
+   "end": 38.54584
+  },
+  "wave_04": {
+   "mode": "loop",
+   "xfade": 12,
+   "gain": 0,
+   "fadeIn": 5,
+   "fadeOut": 200,
+   "level": true,
+   "track": "dont_breathe_beat",
+   "start": 119.38111,
+   "end": 133.60333
+  },
+  "wave_05": {
+   "mode": "loop",
+   "xfade": 12,
+   "gain": 0,
+   "fadeIn": 5,
+   "fadeOut": 200,
+   "level": true,
+   "track": "downdowndown_beat",
+   "start": 16.06161,
+   "end": 36.93118
+  },
+  "wave_06": {
+   "mode": "loop",
+   "xfade": 12,
+   "gain": 0,
+   "fadeIn": 5,
+   "fadeOut": 200,
+   "level": true,
+   "track": "god_complex",
+   "start": 54.4826,
+   "end": 74.7643
+  },
+  "wave_07": {
+   "mode": "loop",
+   "xfade": 12,
+   "gain": 0,
+   "fadeIn": 5,
+   "fadeOut": 200,
+   "level": true,
+   "track": "meat_puppet",
+   "start": 4.83837,
+   "end": 23.9112
+  },
+  "wave_08": {
+   "mode": "loop",
+   "xfade": 12,
+   "gain": 0,
+   "fadeIn": 5,
+   "fadeOut": 200,
+   "level": true,
+   "track": "the_kpop_model_no_vocals",
+   "start": 30.01754,
+   "end": 55.06647
+  },
+  "wave_09": {
+   "mode": "loop",
+   "xfade": 12,
+   "gain": 0,
+   "fadeIn": 5,
+   "fadeOut": 200,
+   "level": true,
+   "track": "psylife",
+   "start": 65.25362,
+   "end": 89.40457
+  },
+  "boss_loop": {
+   "mode": "loop",
+   "xfade": 12,
+   "gain": 0,
+   "fadeIn": 5,
+   "fadeOut": 200,
+   "level": false,
+   "track": "roger",
+   "start": 90.87804285714284,
+   "end": 96.0209,
+   "lead": 10.306614285714284
+  },
+  "wave_01": {
+   "mode": "loop",
+   "xfade": 12,
+   "gain": 0,
+   "fadeIn": 5,
+   "fadeOut": 200,
+   "level": true,
+   "track": "woodylite_no_vocals",
+   "start": 2.4809266637155085,
+   "end": 9.563706654862033
+  }
+ }
+}

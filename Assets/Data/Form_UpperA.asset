@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 99d5a9a69c86f49d787e42212166e0e1, type: 3}
+  m_Name: Form_UpperA
+  m_EditorClassIdentifier: GameOff.Game::GameOff.Game.Data.LetterForm
+  displayName: A
+  sprite: {fileID: 21300000, guid: b34179c4f7c47437c83aba64340070ae, type: 3}
+  color: {r: 0.54901963, g: 0.9607843, b: 1, a: 1}
+  moveSpeed: 5.6
+  colliderRadius: 0.42
+  muzzleOffset: 0.48
+  weapon: {fileID: 11400000, guid: 5d34f3c6304cb40258b76505f5c56ed1, type: 2}
+  capsWeapon: {fileID: 11400000, guid: 13f7533c0b27e43c090779a61b106ac2, type: 2}
+  capsColor: {r: 1, g: 0.7882353, b: 0.23529412, a: 1}
+  turretSprite: {fileID: 0}
+  turretScale: 0.6
+  acceleration: 22
+  ramDamage: 3
+  dashSpeed: 15
+  chargeMin: 0.35
+  chargeMax: 1.2
+  launchPowerBonus: 0.8
+  launchSeconds: 0.55
+  passThrough: 0
+  bounciness: 0.85

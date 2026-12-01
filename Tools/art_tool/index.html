@@ -1,0 +1,610 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>GLYPH WAR art desk</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  :root { --ink:#0A0C18; --panel:#12162b; --line:#252E58; --text:#E8ECFF; --dim:#8b93bd; --gold:#FFC93C; --mint:#5CF08A; }
+  @font-face { font-family: "GWUI"; src: url("/font/ui"); }
+  @font-face { font-family: "GWMono"; src: url("/font/mono"); }
+  * { box-sizing: border-box; }
+  input[type=text] { width: 100%; background: #0b0e1d; color: var(--text); border: 1px solid var(--line); border-radius: 6px; padding: 7px 8px; font: 16px "GWUI", sans-serif; }
+  html, body { height: 100%; margin: 0; background: #070912; color: var(--text); font: 13px/1.35 -apple-system, "Helvetica Neue", sans-serif; overflow: hidden; }
+  #app { display: grid; grid-template-columns: 250px 1fr 290px; height: 100vh; }
+  .col { background: var(--panel); overflow-y: auto; padding: 10px; }
+  #left { border-right: 1px solid var(--line); display: flex; flex-direction: column; padding: 0; overflow: hidden; }
+  #right { border-left: 1px solid var(--line); }
+  #lhead { padding: 10px; border-bottom: 1px solid var(--line); }
+  #list { overflow-y: auto; flex: 1; }
+  h1 { font-size: 14px; margin: 0 0 6px; color: var(--gold); letter-spacing: .08em; }
+  h2 { font-size: 11px; margin: 14px 0 6px; color: var(--dim); letter-spacing: .1em; text-transform: uppercase; }
+  input[type=search] { width: 100%; background: #0b0e1d; color: var(--text); border: 1px solid var(--line); border-radius: 6px; padding: 6px 8px; }
+  .seg { display: flex; gap: 4px; margin-top: 6px; }
+  button { background: #1b2140; color: var(--text); border: 1px solid var(--line); border-radius: 6px; padding: 6px 9px; cursor: pointer; font: inherit; }
+  button:hover { border-color: #4a5aa8; }
+  button.on { background: #2b3570; border-color: var(--gold); color: var(--gold); }
+  button.big { padding: 9px 10px; font-weight: 600; }
+  .seg button { flex: 1; }
+  .slot { display: flex; gap: 8px; align-items: center; padding: 5px 10px; cursor: pointer; border-bottom: 1px solid #171c36; }
+  .slot:hover { background: #171c38; }
+  .slot.cur { background: #232b5c; }
+  .slot img { width: 38px; height: 38px; border-radius: 4px; background: var(--ink); object-fit: contain; flex: none; }
+  .slot.todo img { filter: grayscale(1) brightness(.5); }
+  .slot .n { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .slot .t { color: var(--dim); font-size: 11px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .slot .tick { margin-left: auto; color: var(--mint); font-weight: 700; }
+  #mid { display: flex; flex-direction: column; min-width: 0; }
+  #bar { display: flex; gap: 6px; align-items: center; padding: 8px 12px; background: var(--panel); border-bottom: 1px solid var(--line); flex-wrap: wrap; }
+  #bar .sp { flex: 1; }
+  #title { font-size: 16px; font-weight: 700; }
+  #desc { color: var(--dim); }
+  #stage { flex: 1; display: flex; align-items: center; justify-content: center; min-height: 0; position: relative; }
+  canvas#cv { touch-action: none; border-radius: 10px; box-shadow: 0 0 0 1px var(--line), 0 10px 40px #000a; cursor: crosshair; }
+  #status { position: absolute; left: 14px; bottom: 10px; color: var(--dim); font-size: 12px; }
+  #hint { position: absolute; right: 14px; bottom: 10px; color: var(--dim); font-size: 12px; text-align: right; }
+  .sw { display: grid; grid-template-columns: repeat(8, 1fr); gap: 5px; }
+  .sw div { aspect-ratio: 1; border-radius: 50%; cursor: pointer; border: 2px solid transparent; position: relative; }
+  .sw div.on { border-color: #fff; box-shadow: 0 0 10px currentColor; }
+  .sw div span { position: absolute; left: 0; right: 0; bottom: -15px; text-align: center; font-size: 9px; color: var(--dim); }
+  .row { display: flex; gap: 5px; margin-top: 6px; flex-wrap: wrap; }
+  .row button { flex: 1; }
+  label.sl { display: grid; grid-template-columns: 86px 1fr 34px; gap: 6px; align-items: center; margin-top: 4px; color: var(--dim); }
+  input[type=range] { width: 100%; }
+  #card { background: #0d1124; border: 2px solid #7A5CF0; border-radius: 8px; padding: 10px; text-align: center; margin-top: 6px; }
+  #card canvas { width: 150px; height: 150px; }
+  #card .cn { font-weight: 700; font-size: 15px; margin-top: 4px; }
+  #card .cd { color: var(--dim); font-size: 11px; margin-top: 2px; }
+  #set { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; margin-top: 6px; }
+  #set img { width: 100%; aspect-ratio: 1; object-fit: contain; background: var(--ink); border-radius: 4px; cursor: pointer; }
+  kbd { background: #0b0e1d; border: 1px solid var(--line); border-radius: 3px; padding: 0 4px; font: 11px ui-monospace, monospace; color: var(--dim); }
+  details { margin-top: 10px; } summary { cursor: pointer; color: var(--dim); letter-spacing: .1em; font-size: 11px; text-transform: uppercase; }
+  .note { color: var(--dim); font-size: 11px; margin-top: 6px; }
+  input[type=color] { width: 100%; height: 24px; padding: 0; border: 1px solid var(--line); background: none; }
+</style>
+</head>
+<body>
+<div id="app">
+  <div id="left">
+    <div id="lhead">
+      <h1>GLYPH WAR · ART DESK</h1>
+      <input id="q" type="search" placeholder="search pictures…">
+      <div class="seg"><button data-f="all" class="on">All</button><button data-f="todo">To do</button><button data-f="done">Done</button></div>
+      <div class="note" id="progress"></div>
+    </div>
+    <div id="list"></div>
+  </div>
+
+  <div id="mid">
+    <div id="bar">
+      <button id="prev" title="previous picture (,)">◀</button>
+      <button id="next" title="next picture (.)">▶</button>
+      <div><div id="title"></div><div id="desc"></div></div>
+      <div class="sp"></div>
+      <button id="undo" title="⌘Z">↶ Undo</button>
+      <button id="redo" title="⇧⌘Z">↷ Redo</button>
+      <button id="clear">Clear</button>
+      <button id="togame" class="big" title="rebuild the game's content with your pictures">▶ Put into game</button>
+    </div>
+    <div id="stage">
+      <canvas id="cv"></canvas>
+      <div id="status"></div>
+      <div id="hint"></div>
+    </div>
+  </div>
+
+  <div id="right" class="col">
+    <h2 style="margin-top:0">Tool</h2>
+    <div class="row">
+      <button data-tool="draw" class="on">✎ Draw <kbd>P</kbd></button>
+      <button data-tool="erase">⌫ Erase <kbd>E</kbd></button>
+      <button data-tool="select">⬚ Select <kbd>V</kbd></button>
+      <button data-tool="text">A Text <kbd>T</kbd></button>
+    </div>
+    <div id="textbox" style="display:none">
+      <h2>Letters (the game's own fonts)</h2>
+      <input id="txt" type="text" placeholder="type here, then tap the picture" autocomplete="off">
+      <div class="row" id="fonts">
+        <button data-font="ui" class="on" style="font-family:GWUI">MENU FONT</button>
+        <button data-font="mono" style="font-family:GWMono">aA 1 &amp; letters</button>
+      </div>
+      <div class="note">Tap the picture to place it. It takes the colour, line weight and Fill like any line; select it to move, resize or turn it, or to change its words here.</div>
+    </div>
+
+    <h2>Colour <span style="text-transform:none;letter-spacing:0">(keys 1–8)</span></h2>
+    <div class="sw" id="sw"></div>
+
+    <h2 style="margin-top:24px">Line</h2>
+    <div class="row" id="widths">
+      <button data-w="0">Thin</button><button data-w="1" class="on">Medium</button><button data-w="2">Thick</button>
+    </div>
+    <div class="row">
+      <button id="fill" title="fill closed shapes with a soft tint (F)">◐ Fill <kbd>F</kbd></button>
+      <button id="mirror" title="draw both halves at once (M)">⇋ Mirror <kbd>M</kbd></button>
+      <button id="grid" class="on" title="guides (G)"># Guides <kbd>G</kbd></button>
+    </div>
+
+    <h2>Tidy my strokes</h2>
+    <div class="row" id="snap">
+      <button data-s="auto" class="on" title="always turn rough lines, circles and boxes into clean ones">Always</button>
+      <button data-s="hold" title="only when you hold the pen still at the end of a stroke">Hold to snap</button>
+      <button data-s="off" title="only smooth the wobble">Smooth only</button>
+    </div>
+    <label class="sl">Steadiness <input id="smooth" type="range" min="0" max="1" step="0.05" value="0.6"><span id="smoothv"></span></label>
+    <div class="row"><button id="asdrawn" title="the last stroke: put it back the way you drew it (`)">↩ Last stroke as I drew it</button></div>
+
+    <div id="selbox" style="display:none">
+      <h2>Selection</h2>
+      <div class="row">
+        <button data-a="smaller">− Smaller</button><button data-a="bigger">+ Bigger</button>
+        <button data-a="rotl">⟲</button><button data-a="rotr">⟳</button>
+      </div>
+      <div class="row">
+        <button data-a="flip">Flip</button><button data-a="dup">Duplicate <kbd>D</kbd></button>
+        <button data-a="front">To front</button><button data-a="del">Delete</button>
+      </div>
+      <div class="note">Click a colour, line weight or Fill to change the selection. ⌘C / ⌘V copies between pictures.</div>
+    </div>
+
+    <h2>In the game</h2>
+    <div id="card"><canvas id="pv" width="300" height="300"></canvas><div class="cn" id="cn"></div><div class="cd" id="cd"></div></div>
+    <h2>Show behind my drawing</h2>
+    <div class="row" id="refs">
+      <button data-ref="off" class="on">Nothing</button>
+      <button data-ref="placeholder" title="the grey placeholder picture, faintly, to trace over">Placeholder</button>
+      <button data-ref="current" title="the picture that's in the game now, faintly">Current picture</button>
+    </div>
+
+    <h2>Your set so far</h2>
+    <div id="set"></div>
+
+    <details>
+      <summary>House style (changes every picture)</summary>
+      <label class="sl">Glow size <input data-st="glow" type="range" min="0" max="24" step="0.5"><span></span></label>
+      <label class="sl">Glow strength <input data-st="glowStrength" type="range" min="0" max="1" step="0.05"><span></span></label>
+      <label class="sl">Hot centre <input data-st="core" type="range" min="0" max="1" step="0.05"><span></span></label>
+      <label class="sl">Fill tint <input data-st="fillAlpha" type="range" min="0" max="0.8" step="0.02"><span></span></label>
+      <label class="sl">Thin <input data-sw="0" type="range" min="1" max="8" step="0.5"><span></span></label>
+      <label class="sl">Medium <input data-sw="1" type="range" min="2" max="14" step="0.5"><span></span></label>
+      <label class="sl">Thick <input data-sw="2" type="range" min="4" max="24" step="0.5"><span></span></label>
+      <h2>Palette colours</h2>
+      <div class="sw" id="pal" style="gap:4px"></div>
+      <div class="note">Changing anything here re-exports every picture you've drawn, so the whole set stays in one style.</div>
+    </details>
+
+    <details>
+      <summary>Keys</summary>
+      <div class="note">
+        <kbd>P</kbd> draw · <kbd>E</kbd> erase · <kbd>V</kbd> select · <kbd>T</kbd> letters<br>
+        <kbd>1</kbd>–<kbd>8</kbd> colour · <kbd>[</kbd> <kbd>]</kbd> line weight<br>
+        <kbd>F</kbd> fill · <kbd>M</kbd> mirror · <kbd>G</kbd> guides<br>
+        <kbd>⌘Z</kbd> undo · <kbd>⇧⌘Z</kbd> redo · <kbd>`</kbd> as drawn<br>
+        <kbd>,</kbd> <kbd>.</kbd> previous / next picture<br>
+        Pen eraser end or side button: erase.
+      </div>
+    </details>
+  </div>
+</div>
+
+<script>
+'use strict';
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const cv = $('#cv'), ctx = cv.getContext('2d');
+const EXPORT_SCALE = 1.6; // 320 → 512 px
+let S = { slots: [], style: null, drawn: new Set(), cur: null, strokes: [], sel: new Set(), tool: 'draw', c: 1, w: 1,
+  font: 'ui', fill: false, mirror: false, grid: true, snap: 'auto', smooth: 0.6, undo: [], redo: [], filter: 'all', ref: localStorage.getItem('art.ref') || 'off', clip: null };
+let view = { k: 2, dpr: 1 };
+let cache = document.createElement('canvas'), cacheOk = false;
+let live = null, lastRaw = null, penSeen = false, refImg = null, thumbs = {};
+let saveTimer = 0, styleTimer = 0;
+
+// ---------- geometry ----------
+const dist = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]);
+function pathLen(p) { let L = 0; for (let i = 1; i < p.length; i++) L += dist(p[i - 1], p[i]); return L; }
+function bbox(p) { let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9; for (const q of p) { x0 = Math.min(x0, q[0]); y0 = Math.min(y0, q[1]); x1 = Math.max(x1, q[0]); y1 = Math.max(y1, q[1]); } return { x0, y0, x1, y1, w: x1 - x0, h: y1 - y0 }; }
+function segDist(p, a, b) { const dx = b[0] - a[0], dy = b[1] - a[1], l2 = dx * dx + dy * dy; let t = l2 ? ((p[0] - a[0]) * dx + (p[1] - a[1]) * dy) / l2 : 0; t = Math.max(0, Math.min(1, t)); return Math.hypot(p[0] - a[0] - t * dx, p[1] - a[1] - t * dy); }
+function polyDist(p, v, closed) { let d = 1e9; for (let i = 1; i < v.length; i++) d = Math.min(d, segDist(p, v[i - 1], v[i])); if (closed && v.length > 2) d = Math.min(d, segDist(p, v[v.length - 1], v[0])); if (v.length === 1) d = dist(p, v[0]); return d; }
+function rdp(p, eps) { if (p.length < 3) return p.slice(); let m = 0, mi = 0; const a = p[0], b = p[p.length - 1]; for (let i = 1; i < p.length - 1; i++) { const d = segDist(p[i], a, b); if (d > m) { m = d; mi = i; } } if (m <= eps) return [a, b]; const l = rdp(p.slice(0, mi + 1), eps), r = rdp(p.slice(mi), eps); return l.slice(0, -1).concat(r); }
+function rdpClosed(p, eps) {
+  let mi = 0, m = 0; for (let i = 1; i < p.length; i++) { const d = dist(p[0], p[i]); if (d > m) { m = d; mi = i; } }
+  const a = rdp(p.slice(0, mi + 1), eps), b = rdp(p.slice(mi).concat([p[0]]), eps);
+  let v = a.slice(0, -1).concat(b.slice(0, -1));
+  // The start of the stroke is rarely a real corner.
+  if (v.length > 3 && segDist(v[0], v[v.length - 1], v[1]) < eps * 1.4) v = v.slice(1);
+  return v;
+}
+function resample(p, step, closed) {
+  const src = closed ? p.concat([p[0]]) : p; const out = [src[0].slice()]; let need = step;
+  for (let i = 1; i < src.length; i++) { let a = src[i - 1], b = src[i], d = dist(a, b); while (d >= need && d > 0) { const t = need / d; a = [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t]; out.push(a); d = dist(a, b); need = step; } need -= d; }
+  if (!closed) { const e = src[src.length - 1]; if (dist(out[out.length - 1], e) > step * 0.3) out.push(e.slice()); else out[out.length - 1] = e.slice(); }
+  else if (out.length > 3 && dist(out[out.length - 1], out[0]) < step * 0.5) out.pop();
+  return out;
+}
+function relax(p, passes, closed) {
+  let a = p.map(q => q.slice()); const n = a.length;
+  for (let k = 0; k < passes; k++) { const b = a.map(q => q.slice()); for (let i = 0; i < n; i++) { if (!closed && (i === 0 || i === n - 1)) continue; const l = a[(i - 1 + n) % n], r = a[(i + 1) % n]; b[i] = [(l[0] + 2 * a[i][0] + r[0]) / 4, (l[1] + 2 * a[i][1] + r[1]) / 4]; } a = b; }
+  return a;
+}
+function fitEllipse(p) {
+  const n = p.length; let cx = 0, cy = 0; for (const q of p) { cx += q[0]; cy += q[1]; } cx /= n; cy /= n;
+  let sxx = 0, syy = 0, sxy = 0; for (const q of p) { const x = q[0] - cx, y = q[1] - cy; sxx += x * x; syy += y * y; sxy += x * y; } sxx /= n; syy /= n; sxy /= n;
+  const tr = sxx + syy, det = sxx * syy - sxy * sxy, d = Math.sqrt(Math.max(0, tr * tr / 4 - det)), l1 = tr / 2 + d, l2 = Math.max(1e-6, tr / 2 - d);
+  let rot = Math.abs(sxy) < 1e-9 ? (sxx >= syy ? 0 : Math.PI / 2) : Math.atan2(l1 - sxx, sxy);
+  let rx = Math.sqrt(2 * l1), ry = Math.sqrt(2 * l2); const c = Math.cos(rot), s = Math.sin(rot); let err = 0;
+  for (const q of p) { const x = q[0] - cx, y = q[1] - cy, u = (x * c + y * s) / rx, v = (-x * s + y * c) / ry; err += Math.abs(Math.hypot(u, v) - 1); }
+  return { cx, cy, rx, ry, rot, err: err / n };
+}
+const measure = document.createElement('canvas').getContext('2d');
+function fontOf(s) { return `700 ${s.size}px ${s.font === 'mono' ? 'GWMono' : 'GWUI'}, sans-serif`; }
+function textCorners(s) {
+  measure.font = fontOf(s); const w = Math.max(4, measure.measureText(s.text).width) / 2 + 2, h = s.size * 0.42, c = Math.cos(s.rot || 0), n = Math.sin(s.rot || 0);
+  return [[-w, -h], [w, -h], [w, h], [-w, h]].map(q => [s.x + q[0] * c - q[1] * n, s.y + q[0] * n + q[1] * c]);
+}
+function inPoly(p, v) { let inside = false; for (let i = 0, j = v.length - 1; i < v.length; j = i++) { if ((v[i][1] > p[1]) !== (v[j][1] > p[1]) && p[0] < (v[j][0] - v[i][0]) * (p[1] - v[i][1]) / (v[j][1] - v[i][1]) + v[i][0]) inside = !inside; } return inside; }
+function flat(s) {
+  if (s.k === 'text') { const v = textCorners(s); return v.concat([v[0]]); }
+  if (s.k === 'ellipse') { const o = [], c = Math.cos(s.rot || 0), n = Math.sin(s.rot || 0); for (let i = 0; i <= 40; i++) { const a = i / 40 * Math.PI * 2, x = Math.cos(a) * s.rx, y = Math.sin(a) * s.ry; o.push([s.cx + x * c - y * n, s.cy + x * n + y * c]); } return o; }
+  return s.closed && s.pts.length > 2 ? s.pts.concat([s.pts[0]]) : s.pts;
+}
+
+// ---------- tidying a stroke ----------
+function smoothCurve(pts, closed) {
+  const L = pathLen(pts); let p = resample(pts, 2, closed);
+  p = relax(p, Math.round(2 + S.smooth * 10), closed);
+  p = resample(p, Math.max(5, L / 44), closed);
+  return { k: 'curve', pts: p, closed };
+}
+function straighten(v, closed) {
+  const n = v.length, lim = Math.tan(8 * Math.PI / 180);
+  for (let i = 0; i < (closed ? n : n - 1); i++) { const a = v[i], b = v[(i + 1) % n], dx = Math.abs(b[0] - a[0]), dy = Math.abs(b[1] - a[1]);
+    if (dy < lim * dx) { const y = (a[1] + b[1]) / 2; a[1] = b[1] = y; } else if (dx < lim * dy) { const x = (a[0] + b[0]) / 2; a[0] = b[0] = x; } }
+  return v;
+}
+function recognise(raw, snap) {
+  const pts = raw.filter((q, i) => i === 0 || dist(q, raw[i - 1]) > 0.2);
+  const L = pathLen(pts);
+  if (pts.length < 2 || L < 2.5) return { k: 'poly', pts: [pts[0].slice()], closed: false };
+  const bb = bbox(pts), diag = Math.hypot(bb.w, bb.h), gap = dist(pts[0], pts[pts.length - 1]);
+  const closed = L > 36 && gap < Math.max(10, 0.2 * L);
+  if (!snap) return smoothCurve(pts, closed);
+  if (!closed) {
+    let dev = 0; for (const q of pts) dev = Math.max(dev, segDist(q, pts[0], pts[pts.length - 1]));
+    if (dev < Math.max(2.5, 0.07 * gap)) {
+      const a = pts[0].slice(); let b = pts[pts.length - 1].slice();
+      const ang = Math.atan2(b[1] - a[1], b[0] - a[0]), st = Math.PI / 12, near = Math.round(ang / st) * st;
+      if (Math.abs(ang - near) < 5 * Math.PI / 180) b = [a[0] + Math.cos(near) * gap, a[1] + Math.sin(near) * gap];
+      return { k: 'poly', pts: [a, b], closed: false };
+    }
+    const v = rdp(pts, Math.max(4, 0.07 * diag)).map(q => q.slice());
+    if (v.length <= 6) { let e = 0; for (const q of pts) e += polyDist(q, v, false); e /= pts.length; if (e < Math.max(1.2, 0.011 * diag)) return { k: 'poly', pts: straighten(v, false), closed: false }; }
+    return smoothCurve(pts, false);
+  }
+  const el = fitEllipse(resample(pts, Math.max(2, L / 64), true));
+  let v = rdpClosed(pts, Math.max(5, 0.08 * diag)).map(q => q.slice());
+  let pe = 0; for (const q of pts) pe += polyDist(q, v, true); pe /= pts.length;
+  if (v.length >= 3 && v.length <= 4 && pe < Math.max(2.5, 0.045 * diag)) {
+    if (v.length === 4) {
+      // Close to a box: make it a true rectangle (a square when the sides are nearly equal).
+      const b = bbox(v); let boxy = true; for (const q of v) if (Math.min(Math.abs(q[0] - b.x0), Math.abs(q[0] - b.x1)) > 0.2 * b.w + 3 || Math.min(Math.abs(q[1] - b.y0), Math.abs(q[1] - b.y1)) > 0.2 * b.h + 3) boxy = false;
+      if (boxy) { let w = b.w, h = b.h; if (Math.abs(w - h) < 0.14 * Math.max(w, h)) w = h = (w + h) / 2; const cx = (b.x0 + b.x1) / 2, cy = (b.y0 + b.y1) / 2;
+        return { k: 'poly', pts: [[cx - w / 2, cy - h / 2], [cx + w / 2, cy - h / 2], [cx + w / 2, cy + h / 2], [cx - w / 2, cy + h / 2]], closed: true }; }
+    }
+    return { k: 'poly', pts: straighten(v, true), closed: true };
+  }
+  if (el.err < 0.15) {
+    let { cx, cy, rx, ry, rot } = el;
+    if (Math.abs(rx - ry) < 0.16 * Math.max(rx, ry)) { rx = ry = (rx + ry) / 2; rot = 0; }
+    else { const a = ((rot % Math.PI) + Math.PI) % Math.PI, lim = 12 * Math.PI / 180; if (a < lim || a > Math.PI - lim) rot = 0; else if (Math.abs(a - Math.PI / 2) < lim) { rot = 0; [rx, ry] = [ry, rx]; } }
+    return { k: 'ellipse', cx, cy, rx, ry, rot };
+  }
+  if (v.length <= 12 && pe < Math.max(1.6, 0.02 * diag)) return { k: 'poly', pts: straighten(v, true), closed: true };
+  return smoothCurve(pts, true);
+}
+function snapEnds(s) {
+  if (!s.pts || s.closed || s.pts.length < 2) return;
+  const anchors = []; for (const o of S.strokes) if (o.pts) { if (o.k === 'poly') anchors.push(...o.pts); else anchors.push(o.pts[0], o.pts[o.pts.length - 1]); }
+  for (const i of [0, s.pts.length - 1]) { let best = null, bd = 7; for (const a of anchors) { const d = dist(a, s.pts[i]); if (d < bd) { bd = d; best = a; } } if (best) s.pts[i] = best.slice(); }
+}
+function mirrored(s) {
+  const W = S.cur.w, m = JSON.parse(JSON.stringify(s));
+  if (m.k === 'text') m.x = W - m.x;
+  else if (m.k === 'ellipse') { m.cx = W - m.cx; m.rot = -(m.rot || 0); } else m.pts = m.pts.map(q => [W - q[0], q[1]]);
+  return m;
+}
+
+// ---------- rendering (the house style lives here) ----------
+function mix(hex, t) { const n = parseInt(hex.slice(1), 16), r = n >> 16, g = (n >> 8) & 255, b = n & 255, f = v => Math.round(v + (255 - v) * t); return `rgb(${f(r)},${f(g)},${f(b)})`; }
+function trace(c, s) {
+  c.beginPath();
+  if (s.k === 'ellipse') { c.ellipse(s.cx, s.cy, Math.max(.1, s.rx), Math.max(.1, s.ry), s.rot || 0, 0, Math.PI * 2); return; }
+  const p = s.pts, n = p.length;
+  if (n === 1) { c.moveTo(p[0][0], p[0][1]); c.lineTo(p[0][0] + 0.01, p[0][1]); return; }
+  c.moveTo(p[0][0], p[0][1]);
+  if (s.k === 'poly' || n === 2) { for (let i = 1; i < n; i++) c.lineTo(p[i][0], p[i][1]); if (s.closed) c.closePath(); return; }
+  const get = i => s.closed ? p[(i + n) % n] : p[Math.max(0, Math.min(n - 1, i))], segs = s.closed ? n : n - 1;
+  for (let i = 0; i < segs; i++) { const a = get(i - 1), b = get(i), d = get(i + 1), e = get(i + 2); c.bezierCurveTo(b[0] + (d[0] - a[0]) / 6, b[1] + (d[1] - a[1]) / 6, d[0] - (e[0] - b[0]) / 6, d[1] - (e[1] - b[1]) / 6, d[0], d[1]); }
+  if (s.closed) c.closePath();
+}
+function drawStroke(c, s, st, k) {
+  const col = st.palette[s.c] || '#ffffff', w = st.widths[s.w] || 4;
+  c.lineCap = 'round'; c.lineJoin = 'round';
+  if (s.k === 'text') {
+    // Letters in the game's font, in the same neon: an outline (or solid with Fill), the glow, the hot centre.
+    c.save(); c.translate(s.x, s.y); c.rotate(s.rot || 0); c.font = fontOf(s); c.textAlign = 'center'; c.textBaseline = 'middle';
+    const lw = Math.max(1, w * 0.55);
+    c.save(); c.strokeStyle = col; c.fillStyle = col; c.lineWidth = lw; c.shadowColor = col;
+    c.shadowBlur = st.glow * k * 2.4; c.globalAlpha = st.glowStrength * 0.55; c.strokeText(s.text, 0, 0);
+    c.shadowBlur = st.glow * k; c.globalAlpha = st.glowStrength; c.strokeText(s.text, 0, 0); if (s.fill) c.fillText(s.text, 0, 0);
+    c.restore();
+    c.strokeStyle = col; c.lineWidth = lw; c.strokeText(s.text, 0, 0);
+    if (s.fill) { c.fillStyle = mix(col, st.core * 0.5); c.fillText(s.text, 0, 0); }
+    else { c.strokeStyle = mix(col, st.core); c.lineWidth = Math.max(0.6, lw * 0.42); c.strokeText(s.text, 0, 0); }
+    c.restore(); return;
+  }
+  trace(c, s);
+  if (s.fill && (s.k === 'ellipse' || s.closed)) { c.save(); c.globalAlpha = st.fillAlpha; c.fillStyle = col; c.fill(); c.restore(); }
+  c.save(); c.strokeStyle = col; c.lineWidth = w; c.shadowColor = col;
+  c.shadowBlur = st.glow * k * 2.4; c.globalAlpha = st.glowStrength * 0.55; c.stroke();
+  c.shadowBlur = st.glow * k; c.globalAlpha = st.glowStrength; c.stroke();
+  c.restore();
+  c.strokeStyle = col; c.lineWidth = w; c.stroke();
+  c.strokeStyle = mix(col, st.core); c.lineWidth = Math.max(0.8, w * 0.42); c.stroke();
+}
+function renderTo(canvas, strokes, slot, scale) {
+  canvas.width = Math.round(slot.w * scale); canvas.height = Math.round(slot.h * scale);
+  const c = canvas.getContext('2d'); c.setTransform(scale, 0, 0, scale, 0, 0);
+  for (const s of strokes) drawStroke(c, s, S.style, scale);
+  return canvas;
+}
+
+function layout() {
+  if (!S.cur) return;
+  const st = $('#stage'), pad = 40, k = Math.min((st.clientWidth - pad) / S.cur.w, (st.clientHeight - pad) / S.cur.h);
+  view.k = Math.max(0.5, k); view.dpr = window.devicePixelRatio || 1;
+  cv.style.width = S.cur.w * view.k + 'px'; cv.style.height = S.cur.h * view.k + 'px';
+  cv.width = Math.round(S.cur.w * view.k * view.dpr); cv.height = Math.round(S.cur.h * view.k * view.dpr);
+  cacheOk = false; draw();
+}
+let raf = 0; function draw() { if (!raf) raf = requestAnimationFrame(paint); }
+function paint() {
+  raf = 0; if (!S.cur) return;
+  const K = view.k * view.dpr, W = S.cur.w, H = S.cur.h;
+  if (!cacheOk) { cache.width = cv.width; cache.height = cv.height; const c = cache.getContext('2d'); c.setTransform(K, 0, 0, K, 0, 0); for (const s of S.strokes) drawStroke(c, s, S.style, K); cacheOk = true; }
+  ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.fillStyle = '#0A0C18'; ctx.fillRect(0, 0, cv.width, cv.height);
+  ctx.setTransform(K, 0, 0, K, 0, 0);
+  if (S.ref !== 'off' && refImg && refImg.complete && refImg.naturalWidth) { ctx.globalAlpha = S.ref === 'placeholder' ? 0.3 : 0.22; ctx.drawImage(refImg, 0, 0, W, H); ctx.globalAlpha = 1; }
+  if (S.grid) {
+    ctx.lineWidth = 1 / K; ctx.strokeStyle = '#1b2244'; ctx.beginPath();
+    for (let x = 40; x < W; x += 40) { ctx.moveTo(x, 0); ctx.lineTo(x, H); } for (let y = 40; y < H; y += 40) { ctx.moveTo(0, y); ctx.lineTo(W, y); } ctx.stroke();
+    ctx.strokeStyle = '#2f3a75'; ctx.beginPath(); ctx.moveTo(W / 2, 0); ctx.lineTo(W / 2, H); ctx.moveTo(0, H / 2); ctx.lineTo(W, H / 2); ctx.stroke();
+    ctx.setLineDash([4 / K * 2, 4 / K * 2]); ctx.strokeRect(28, 28, W - 56, H - 56); ctx.setLineDash([]);
+  }
+  ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.drawImage(cache, 0, 0); ctx.setTransform(K, 0, 0, K, 0, 0);
+  if (live && live.pts.length) { const s = { k: 'curve', pts: live.pts, closed: false, c: S.c, w: S.w }; if (live.pts.length < 3) s.k = 'poly'; drawStroke(ctx, s, S.style, K); if (S.mirror) drawStroke(ctx, mirrored(s), S.style, K); }
+  if (S.mirror) { ctx.strokeStyle = '#5CF08A88'; ctx.lineWidth = 1.5 / K; ctx.beginPath(); ctx.moveTo(W / 2, 0); ctx.lineTo(W / 2, H); ctx.stroke(); }
+  if (S.sel.size) { const b = selBox(); ctx.strokeStyle = '#ffffffcc'; ctx.lineWidth = 1 / K; ctx.setLineDash([5 / K, 4 / K]); ctx.strokeRect(b.x0 - 6, b.y0 - 6, b.w + 12, b.h + 12); ctx.setLineDash([]); ctx.fillStyle = '#fff'; ctx.fillRect(b.x1 + 6 - 4, b.y1 + 6 - 4, 8, 8); }
+  if (drag && drag.kind === 'marquee') { ctx.strokeStyle = '#ffffff88'; ctx.lineWidth = 1 / K; ctx.strokeRect(drag.a[0], drag.a[1], drag.b[0] - drag.a[0], drag.b[1] - drag.a[1]); }
+  if (drag && drag.kind === 'erase') { ctx.strokeStyle = '#FF4D6D'; ctx.lineWidth = 1.5 / K; ctx.beginPath(); ctx.arc(drag.b[0], drag.b[1], 7, 0, 7); ctx.stroke(); }
+  paintPreview();
+}
+function paintPreview() {
+  const pv = $('#pv'), c = pv.getContext('2d'); c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, 300, 300);
+  const k = Math.min(300 / S.cur.w, 300 / S.cur.h); c.drawImage(cache, 0, (300 - S.cur.h * k) / 2, S.cur.w * k, S.cur.h * k);
+}
+
+// ---------- editing ----------
+function snapshot() { S.undo.push(JSON.stringify(S.strokes)); if (S.undo.length > 200) S.undo.shift(); S.redo = []; }
+function changed() { cacheOk = false; draw(); clearTimeout(saveTimer); saveTimer = setTimeout(save, 500); status('…'); updateSel(); }
+function undo() { if (!S.undo.length) return; S.redo.push(JSON.stringify(S.strokes)); S.strokes = JSON.parse(S.undo.pop()); S.sel.clear(); changed(); }
+function redo() { if (!S.redo.length) return; S.undo.push(JSON.stringify(S.strokes)); S.strokes = JSON.parse(S.redo.pop()); S.sel.clear(); changed(); }
+function addStroke(raw, held) {
+  const snap = S.snap === 'auto' || (S.snap === 'hold' && held);
+  const s = recognise(raw, snap); s.c = S.c; s.w = S.w; if (S.fill) s.fill = true;
+  snapEnds(s); snapshot(); S.strokes.push(s); if (S.mirror) S.strokes.push(mirrored(s));
+  lastRaw = { raw, n: S.mirror ? 2 : 1 }; changed();
+}
+function asDrawn() {
+  if (!lastRaw || S.strokes.length < lastRaw.n) return;
+  snapshot(); const old = S.strokes[S.strokes.length - lastRaw.n];
+  const s = recognise(lastRaw.raw, false); s.c = old.c; s.w = old.w; if (old.fill) s.fill = true;
+  S.strokes.splice(S.strokes.length - lastRaw.n, lastRaw.n, s, ...(lastRaw.n === 2 ? [mirrored(s)] : [])); lastRaw = null; changed();
+}
+function hit(p, r) { for (let i = S.strokes.length - 1; i >= 0; i--) { const s = S.strokes[i]; if (s.k === 'text' && inPoly(p, textCorners(s))) return i; if (polyDist(p, flat(s), false) < r + (S.style.widths[s.w] || 4) / 2) return i; } return -1; }
+function selBox() { let pts = []; for (const i of S.sel) pts = pts.concat(flat(S.strokes[i])); return bbox(pts); }
+function xform(s, f, sc, rot, flip) {
+  if (s.k === 'text') { [s.x, s.y] = f([s.x, s.y]); s.size *= sc; s.rot = (flip ? -(s.rot || 0) : (s.rot || 0)) + rot; }
+  else if (s.k === 'ellipse') { [s.cx, s.cy] = f([s.cx, s.cy]); s.rx *= sc; s.ry *= sc; s.rot = (flip ? -(s.rot || 0) : (s.rot || 0)) + rot; }
+  else s.pts = s.pts.map(f);
+}
+function selApply(kind, v) {
+  if (!S.sel.size) return; const b = selBox(), cx = (b.x0 + b.x1) / 2, cy = (b.y0 + b.y1) / 2;
+  for (const i of S.sel) { const s = S.strokes[i];
+    if (kind === 'move') xform(s, q => [q[0] + v[0], q[1] + v[1]], 1, 0);
+    if (kind === 'scale') xform(s, q => [cx + (q[0] - cx) * v, cy + (q[1] - cy) * v], v, 0);
+    if (kind === 'rot') { const c = Math.cos(v), n = Math.sin(v); xform(s, q => [cx + (q[0] - cx) * c - (q[1] - cy) * n, cy + (q[0] - cx) * n + (q[1] - cy) * c], 1, v); }
+    if (kind === 'flip') xform(s, q => [2 * cx - q[0], q[1]], 1, 0, true);
+  }
+}
+function selAction(a) {
+  if (!S.sel.size) return; snapshot();
+  if (a === 'smaller') selApply('scale', 0.9); if (a === 'bigger') selApply('scale', 1.1);
+  if (a === 'rotl') selApply('rot', -Math.PI / 12); if (a === 'rotr') selApply('rot', Math.PI / 12); if (a === 'flip') selApply('flip');
+  if (a === 'del') { S.strokes = S.strokes.filter((_, i) => !S.sel.has(i)); S.sel.clear(); }
+  if (a === 'dup') { const n = S.strokes.length, add = [...S.sel].sort((x, y) => x - y).map(i => JSON.parse(JSON.stringify(S.strokes[i]))); S.strokes.push(...add); S.sel = new Set(add.map((_, j) => n + j)); selApply('move', [10, 10]); }
+  if (a === 'front') { const idx = [...S.sel].sort((x, y) => x - y), mv = idx.map(i => S.strokes[i]); S.strokes = S.strokes.filter((_, i) => !S.sel.has(i)).concat(mv); S.sel = new Set(mv.map((_, j) => S.strokes.length - mv.length + j)); }
+  changed();
+}
+function selText() { if (S.sel.size !== 1) return null; const s = S.strokes[[...S.sel][0]]; return s && s.k === 'text' ? s : null; }
+function updateSel() {
+  $('#selbox').style.display = S.sel.size ? '' : 'none';
+  const t = selText(); $('#textbox').style.display = S.tool === 'text' || t ? '' : 'none';
+  if (t && document.activeElement !== $('#txt')) { $('#txt').value = t.text; S.font = t.font || 'ui'; $$('#fonts button').forEach(b => b.classList.toggle('on', b.dataset.font === S.font)); }
+}
+
+// ---------- pen input ----------
+let drag = null;
+function pos(e) { const r = cv.getBoundingClientRect(); return [(e.clientX - r.left) / view.k, (e.clientY - r.top) / view.k]; }
+cv.addEventListener('pointerdown', e => {
+  if (e.pointerType === 'pen') penSeen = true;
+  if (e.pointerType === 'touch' && penSeen) return; // a resting palm
+  if (e.button === 1) return;
+  e.preventDefault(); try { cv.setPointerCapture(e.pointerId); } catch (err) { /* no capture: carry on */ }
+  const p = pos(e), eraser = e.pointerType === 'pen' && (e.buttons & 32 || e.button === 5 || e.button === 2);
+  const tool = eraser ? 'erase' : S.tool;
+  if (tool === 'draw') { live = { pts: [p], stab: p.slice(), still: performance.now(), stillAt: p }; drag = { kind: 'draw', id: e.pointerId }; }
+  else if (tool === 'erase') { drag = { kind: 'erase', id: e.pointerId, b: p, snap: false }; eraseAt(p); }
+  else if (tool === 'text') {
+    const text = $('#txt').value; if (!text) { $('#txt').focus(); status('type the letters first'); return; }
+    snapshot(); const s = { k: 'text', x: p[0], y: p[1], text, size: text.length <= 2 ? 150 : Math.max(36, Math.min(110, 520 / text.length)), rot: 0, font: S.font, c: S.c, w: S.w }; if (S.fill) s.fill = true;
+    S.strokes.push(s); if (S.mirror) S.strokes.push(mirrored(s)); S.sel = new Set([S.strokes.length - 1]); S.tool = 'select'; swUI(); changed();
+  }
+  else {
+    const b = S.sel.size ? selBox() : null;
+    if (b && Math.abs(p[0] - (b.x1 + 6)) < 9 && Math.abs(p[1] - (b.y1 + 6)) < 9) { snapshot(); drag = { kind: 'scale', id: e.pointerId, c: [(b.x0 + b.x1) / 2, (b.y0 + b.y1) / 2], d: Math.max(4, dist(p, [(b.x0 + b.x1) / 2, (b.y0 + b.y1) / 2])) }; }
+    else { const i = hit(p, 6);
+      if (i >= 0) { if (e.shiftKey) { S.sel.has(i) ? S.sel.delete(i) : S.sel.add(i); } else if (!S.sel.has(i)) S.sel = new Set([i]); drag = { kind: 'move', id: e.pointerId, a: p, moved: false }; }
+      else { if (!e.shiftKey) S.sel.clear(); drag = { kind: 'marquee', id: e.pointerId, a: p, b: p }; } }
+    updateSel();
+  }
+  draw();
+});
+cv.addEventListener('pointermove', e => {
+  if (!drag || e.pointerId !== drag.id) return;
+  const evs = e.getCoalescedEvents ? e.getCoalescedEvents() : [e];
+  if (drag.kind === 'draw') {
+    const f = 1 - S.smooth * 0.82, now = performance.now();
+    for (const ev of (evs.length ? evs : [e])) { const p = pos(ev); live.stab = [live.stab[0] + (p[0] - live.stab[0]) * f, live.stab[1] + (p[1] - live.stab[1]) * f];
+      if (dist(live.stab, live.pts[live.pts.length - 1]) > 0.5) live.pts.push(live.stab.slice());
+      if (dist(p, live.stillAt) > 2.5) { live.stillAt = p; live.still = now; } live.last = p; }
+  } else {
+    const p = pos(e);
+    if (drag.kind === 'erase') { drag.b = p; eraseAt(p); }
+    if (drag.kind === 'move') { if (!drag.moved) { snapshot(); drag.moved = true; } selApply('move', [p[0] - drag.a[0], p[1] - drag.a[1]]); drag.a = p; cacheOk = false; }
+    if (drag.kind === 'scale') { const d = Math.max(4, dist(p, drag.c)); selApply('scale', d / drag.d); drag.d = d; cacheOk = false; }
+    if (drag.kind === 'marquee') drag.b = p;
+  }
+  draw();
+});
+function endDrag(e) {
+  if (!drag || e.pointerId !== drag.id) return;
+  const d = drag; drag = null;
+  if (d.kind === 'draw') { const l = live; live = null; if (l.last && dist(l.last, l.pts[l.pts.length - 1]) > 0.5) l.pts.push(l.last); addStroke(l.pts, performance.now() - l.still > 380); }
+  if (d.kind === 'move' && d.moved || d.kind === 'scale') changed();
+  if (d.kind === 'erase' && d.snap) changed();
+  if (d.kind === 'marquee') { const x0 = Math.min(d.a[0], d.b[0]), x1 = Math.max(d.a[0], d.b[0]), y0 = Math.min(d.a[1], d.b[1]), y1 = Math.max(d.a[1], d.b[1]);
+    if (x1 - x0 > 3 || y1 - y0 > 3) S.strokes.forEach((s, i) => { const b = bbox(flat(s)); if (b.x0 >= x0 && b.x1 <= x1 && b.y0 >= y0 && b.y1 <= y1) S.sel.add(i); }); updateSel(); }
+  draw();
+}
+cv.addEventListener('pointerup', endDrag); cv.addEventListener('pointercancel', endDrag);
+cv.addEventListener('contextmenu', e => e.preventDefault());
+function eraseAt(p) { const i = hit(p, 5); if (i < 0) return; if (!drag.snap) { snapshot(); drag.snap = true; } S.strokes.splice(i, 1); S.sel.clear(); cacheOk = false; }
+
+// ---------- saving ----------
+function status(t) { $('#status').textContent = t; }
+async function post(url, body) { const r = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) }); return r.json(); }
+async function save() {
+  const slot = S.cur, strokes = S.strokes; let png = '';
+  if (strokes.length) { png = renderTo(document.createElement('canvas'), strokes, slot, EXPORT_SCALE).toDataURL('image/png'); thumbs[slot.id] = png; S.drawn.add(slot.id); }
+  else { delete thumbs[slot.id]; S.drawn.delete(slot.id); }
+  try { await post('/api/save/' + slot.id, { strokes, png }); status(strokes.length ? 'saved ✓' : 'empty (the old picture stays)'); } catch (err) { status('NOT SAVED: is Tools/art_tool.py still running?'); }
+  listUI();
+}
+async function reexportAll() {
+  let n = 0; for (const id of S.drawn) { const slot = S.slots.find(s => s.id === id); if (!slot) continue;
+    const d = id === S.cur.id ? { strokes: S.strokes } : await (await fetch('/api/drawing/' + id)).json(); if (!d.strokes.length) continue;
+    const png = renderTo(document.createElement('canvas'), d.strokes, slot, EXPORT_SCALE).toDataURL('image/png'); thumbs[id] = png;
+    await post('/api/save/' + id, { strokes: d.strokes, png }); status(`re-exporting ${++n} / ${S.drawn.size}`); }
+  status(`all ${n} pictures re-exported in the new style ✓`); listUI();
+}
+function styleChanged() { cacheOk = false; draw(); swUI(); clearTimeout(styleTimer); styleTimer = setTimeout(async () => { await post('/api/style', S.style); await reexportAll(); }, 900); }
+
+// ---------- UI ----------
+function thumb(id) { return thumbs[id] || (S.drawn.has(id) ? '/img/drawn/' + id : '/img/current/' + id); }
+function listUI() {
+  const q = $('#q').value.trim().toLowerCase(), box = $('#list'); box.innerHTML = '';
+  for (const s of S.slots) {
+    const done = S.drawn.has(s.id);
+    if (S.filter === 'todo' && done || S.filter === 'done' && !done) continue;
+    if (q && !(s.name + ' ' + s.tags + ' ' + s.desc).toLowerCase().includes(q)) continue;
+    const el = document.createElement('div'); el.className = 'slot' + (done ? '' : ' todo') + (S.cur && s.id === S.cur.id ? ' cur' : '');
+    el.innerHTML = `<img loading="lazy" src="${thumb(s.id)}"><div style="min-width:0"><div class="n"></div><div class="t"></div></div>${done ? '<div class="tick">✓</div>' : ''}`;
+    el.querySelector('.n').textContent = s.name; el.querySelector('.t').textContent = s.tags; el.onclick = () => open(s.id); box.appendChild(el);
+  }
+  $('#progress').textContent = `${S.drawn.size} of ${S.slots.length} drawn`;
+  const set = $('#set'); set.innerHTML = '';
+  for (const id of [...S.drawn].slice(-20)) { const im = document.createElement('img'); im.src = thumb(id); im.title = id; im.onclick = () => open(id); set.appendChild(im); }
+}
+function swUI() {
+  const sw = $('#sw'); sw.innerHTML = '';
+  S.style.palette.forEach((c, i) => { const d = document.createElement('div'); d.style.background = c; d.style.color = c; d.className = i === S.c ? 'on' : ''; d.innerHTML = `<span>${i + 1}</span>`; d.title = S.style.names[i] || ''; d.onclick = () => setColor(i); sw.appendChild(d); });
+  const pal = $('#pal'); if (!pal.children.length) S.style.palette.forEach((c, i) => { const inp = document.createElement('input'); inp.type = 'color'; inp.value = c; inp.oninput = () => { S.style.palette[i] = inp.value; styleChanged(); }; pal.appendChild(inp); });
+  $$('#widths button').forEach(b => b.classList.toggle('on', +b.dataset.w === S.w));
+  $$('[data-tool]').forEach(b => b.classList.toggle('on', b.dataset.tool === S.tool));
+  $$('#snap button').forEach(b => b.classList.toggle('on', b.dataset.s === S.snap));
+  $('#fill').classList.toggle('on', S.fill); $('#mirror').classList.toggle('on', S.mirror); $('#grid').classList.toggle('on', S.grid); $$('#refs button').forEach(b => b.classList.toggle('on', b.dataset.ref === S.ref));
+  $$('[data-st]').forEach(i => { i.value = S.style[i.dataset.st]; i.nextElementSibling.textContent = (+i.value).toFixed(2).replace(/\.?0+$/, ''); });
+  $$('[data-sw]').forEach(i => { i.value = S.style.widths[+i.dataset.sw]; i.nextElementSibling.textContent = i.value; });
+  $('#smoothv').textContent = Math.round(S.smooth * 100) + '%';
+  cv.style.cursor = S.tool === 'select' ? 'default' : 'crosshair';
+  $('#hint').textContent = S.tool === 'text' ? 'Type the letters on the right, then tap where they go.' : S.tool === 'draw' ? (S.snap === 'hold' ? 'Hold the pen still at the end of a stroke to snap it clean.' : 'Draw roughly: lines, circles and boxes are cleaned up for you.') : S.tool === 'erase' ? 'Touch a line to remove it.' : 'Tap a line to select it; drag to move; drag the white square to resize.';
+}
+function setColor(i) { S.c = i; if (S.sel.size) { snapshot(); for (const k of S.sel) S.strokes[k].c = i; changed(); } swUI(); draw(); }
+function setWidth(i) { S.w = Math.max(0, Math.min(2, i)); if (S.sel.size) { snapshot(); for (const k of S.sel) S.strokes[k].w = S.w; changed(); } swUI(); }
+function toggleFill() { S.fill = !S.fill; if (S.sel.size) { snapshot(); for (const k of S.sel) S.strokes[k].fill = S.fill; changed(); } swUI(); }
+function setTool(t) { S.tool = t; if (t !== 'select') S.sel.clear(); updateSel(); swUI(); draw(); if (t === 'text') $('#txt').focus(); }
+function loadRef() { refImg = null; if (S.ref === 'off' || !S.cur) return; refImg = new Image(); refImg.onload = draw; refImg.src = '/img/' + S.ref + '/' + S.cur.id; }
+async function open(id) {
+  if (S.cur) { clearTimeout(saveTimer); if ($('#status').textContent === '…') await save(); }
+  const slot = S.slots.find(s => s.id === id); if (!slot) return;
+  const d = await (await fetch('/api/drawing/' + id)).json();
+  S.cur = slot; S.strokes = d.strokes || []; S.sel.clear(); S.undo = []; S.redo = []; lastRaw = null;
+  loadRef();
+  $('#title').textContent = slot.name; $('#desc').textContent = slot.desc; $('#cn').textContent = slot.name; $('#cd').textContent = slot.desc;
+  status(''); localStorage.setItem('art.cur', id); updateSel(); layout(); listUI();
+  const c = $('.slot.cur'); if (c) c.scrollIntoView({ block: 'nearest' });
+}
+function step(d) { const vis = S.slots, i = vis.findIndex(s => s.id === S.cur.id); open(vis[(i + d + vis.length) % vis.length].id); }
+
+$$('[data-tool]').forEach(b => b.onclick = () => setTool(b.dataset.tool));
+$$('#widths button').forEach(b => b.onclick = () => setWidth(+b.dataset.w));
+$$('#snap button').forEach(b => b.onclick = () => { S.snap = b.dataset.s; swUI(); });
+$$('[data-a]').forEach(b => b.onclick = () => selAction(b.dataset.a));
+$$('[data-f]').forEach(b => b.onclick = () => { S.filter = b.dataset.f; $$('[data-f]').forEach(x => x.classList.toggle('on', x === b)); listUI(); });
+$$('[data-st]').forEach(i => i.oninput = () => { S.style[i.dataset.st] = +i.value; styleChanged(); });
+$$('[data-sw]').forEach(i => i.oninput = () => { S.style.widths[+i.dataset.sw] = +i.value; styleChanged(); });
+$('#fill').onclick = toggleFill; $('#mirror').onclick = () => { S.mirror = !S.mirror; swUI(); draw(); };
+$('#grid').onclick = () => { S.grid = !S.grid; swUI(); draw(); }; $$('#refs button').forEach(b => b.onclick = () => { S.ref = b.dataset.ref; localStorage.setItem('art.ref', S.ref); loadRef(); swUI(); draw(); });
+$('#txt').oninput = () => { const t = selText(); if (t && $('#txt').value) { t.text = $('#txt').value; changed(); } };
+$$('#fonts button').forEach(b => b.onclick = () => { S.font = b.dataset.font; $$('#fonts button').forEach(x => x.classList.toggle('on', x === b)); const t = selText(); if (t) { snapshot(); t.font = S.font; changed(); } });
+$('#smooth').oninput = e => { S.smooth = +e.target.value; swUI(); };
+$('#undo').onclick = undo; $('#redo').onclick = redo; $('#asdrawn').onclick = asDrawn;
+$('#clear').onclick = () => { if (!S.strokes.length) return; snapshot(); S.strokes = []; S.sel.clear(); changed(); };
+$('#prev').onclick = () => step(-1); $('#next').onclick = () => step(1);
+$('#q').oninput = listUI;
+$('#togame').onclick = async () => { status('putting your pictures into the game…'); const r = await post('/api/rebuild', {}); status(r.message || (r.ok ? 'done' : 'failed')); };
+window.addEventListener('resize', layout);
+window.addEventListener('keydown', e => {
+  if (e.target.tagName === 'INPUT' && e.target.type !== 'range') return;
+  const k = e.key.toLowerCase(), meta = e.metaKey || e.ctrlKey;
+  if (meta && k === 'z') { e.preventDefault(); e.shiftKey ? redo() : undo(); return; }
+  if (meta && k === 'c') { if (S.sel.size) S.clip = JSON.stringify([...S.sel].sort((a, b) => a - b).map(i => S.strokes[i])); return; }
+  if (meta && k === 'v') { if (S.clip) { snapshot(); const add = JSON.parse(S.clip), n = S.strokes.length; S.strokes.push(...add); S.sel = new Set(add.map((_, j) => n + j)); S.tool = 'select'; swUI(); changed(); } return; }
+  if (meta) return;
+  if (k === 'p' || k === 'b') setTool('draw'); else if (k === 'e') setTool('erase'); else if (k === 'v') setTool('select'); else if (k === 't') { e.preventDefault(); setTool('text'); }
+  else if (k >= '1' && k <= '8') setColor(+k - 1); else if (k === '[') setWidth(S.w - 1); else if (k === ']') setWidth(S.w + 1);
+  else if (k === 'f') toggleFill(); else if (k === 'm') $('#mirror').onclick(); else if (k === 'g') $('#grid').onclick();
+  else if (k === '`') asDrawn(); else if (k === ',') step(-1); else if (k === '.') step(1);
+  else if (k === 'd') selAction('dup'); else if (k === 'backspace' || k === 'delete') selAction('del');
+  else if (k.startsWith('arrow') && S.sel.size) { e.preventDefault(); snapshot(); const n = e.shiftKey ? 8 : 1; selApply('move', k === 'arrowleft' ? [-n, 0] : k === 'arrowright' ? [n, 0] : k === 'arrowup' ? [0, -n] : [0, n]); changed(); }
+});
+
+(async function init() {
+  const st = await (await fetch('/api/state')).json();
+  S.slots = st.slots; S.style = st.style; S.drawn = new Set(st.drawn);
+  try { await Promise.all([document.fonts.load('700 40px GWUI'), document.fonts.load('700 40px GWMono')]); } catch (err) { /* falls back to a system font */ }
+  swUI(); const last = localStorage.getItem('art.cur');
+  await open(S.slots.some(s => s.id === last) ? last : (S.slots.find(s => s.id === 'bold') || S.slots[0]).id);
+})();
+</script>
+</body>
+</html>

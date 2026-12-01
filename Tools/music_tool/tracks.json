@@ -1,0 +1,1117 @@
+[
+ {
+  "id": "roger",
+  "title": "Roger: GLYPH WAR",
+  "file": "roger cheng - glyph war.wav",
+  "bpm": 140.0,
+  "phase": 0.0209,
+  "suggestions": [
+   {
+    "start": 0,
+    "end": 6.878,
+    "bars": 4,
+    "label": "intro",
+    "repeat": 1
+   },
+   {
+    "start": 6.878,
+    "end": 34.3066,
+    "bars": 16,
+    "label": "section A",
+    "repeat": 1
+   },
+   {
+    "start": 34.3066,
+    "end": 61.7351,
+    "bars": 16,
+    "label": "section B",
+    "repeat": 1
+   },
+   {
+    "start": 61.7351,
+    "end": 75.4494,
+    "bars": 8,
+    "label": "breakdown",
+    "repeat": 1
+   },
+   {
+    "start": 75.4494,
+    "end": 102.878,
+    "bars": 16,
+    "label": "section C (the boss loop)",
+    "repeat": 1
+   },
+   {
+    "start": 34.3066,
+    "end": 102.878,
+    "bars": 40,
+    "label": "B + breakdown + C",
+    "repeat": 1
+   }
+  ]
+ },
+ {
+  "id": "a_cat_party",
+  "title": "a cat party",
+  "file": "a cat party.wav",
+  "bpm": 125.995,
+  "phase": 0.45,
+  "suggestions": [
+   {
+    "start": 17.5935,
+    "end": 40.4507,
+    "bars": 12,
+    "label": "loud",
+    "repeat": 0.97
+   },
+   {
+    "start": 19.4984,
+    "end": 27.1175,
+    "bars": 4,
+    "label": "loud",
+    "repeat": 1.0
+   },
+   {
+    "start": 19.4984,
+    "end": 34.7365,
+    "bars": 8,
+    "label": "loud",
+    "repeat": 0.97
+   },
+   {
+    "start": 29.0226,
+    "end": 59.4987,
+    "bars": 16,
+    "label": "loud",
+    "repeat": 0.98
+   },
+   {
+    "start": 29.0226,
+    "end": 36.6416,
+    "bars": 4,
+    "label": "loud",
+    "repeat": 0.98
+   },
+   {
+    "start": 32.8322,
+    "end": 55.6894,
+    "bars": 12,
+    "label": "loud",
+    "repeat": 0.79
+   },
+   {
+    "start": 36.6419,
+    "end": 67.1181,
+    "bars": 16,
+    "label": "loud",
+    "repeat": 0.64
+   },
+   {
+    "start": 40.4516,
+    "end": 63.3087,
+    "bars": 12,
+    "label": "loud",
+    "repeat": 1.0
+   },
+   {
+    "start": 40.4516,
+    "end": 55.6897,
+    "bars": 8,
+    "label": "mid",
+    "repeat": 0.98
+   },
+   {
+    "start": 55.6903,
+    "end": 63.3093,
+    "bars": 4,
+    "label": "loud",
+    "repeat": 0.99
+   }
+  ]
+ },
+ {
+  "id": "angels_beat",
+  "title": "angels beat",
+  "file": "angels beat.wav",
+  "bpm": 120.905,
+  "phase": 0.34,
+  "suggestions": [
+   {
+    "start": 18.2053,
+    "end": 49.9644,
+    "bars": 16,
+    "label": "loud",
+    "repeat": 0.91
+   },
+   {
+    "start": 34.0855,
+    "end": 65.8448,
+    "bars": 16,
+    "label": "mid",
+    "repeat": 0.72
+   },
+   {
+    "start": 51.9508,
+    "end": 59.8905,
+    "bars": 4,
+    "label": "mid",
+    "repeat": 0.92
+   },
+   {
+    "start": 53.9358,
+    "end": 77.7552,
+    "bars": 12,
+    "label": "loud",
+    "repeat": 0.63
+   },
+   {
+    "start": 59.8909,
+    "end": 75.7705,
+    "bars": 8,
+    "label": "loud",
+    "repeat": 0.63
+   },
+   {
+    "start": 65.846,
+    "end": 73.7857,
+    "bars": 4,
+    "label": "loud",
+    "repeat": 0.78
+   },
+   {
+    "start": 73.7861,
+    "end": 105.5453,
+    "bars": 16,
+    "label": "loud",
+    "repeat": 0.87
+   },
+   {
+    "start": 83.7112,
+    "end": 91.651,
+    "bars": 4,
+    "label": "mid",
+    "repeat": 0.99
+   },
+   {
+    "start": 101.5765,
+    "end": 125.3959,
+    "bars": 12,
+    "label": "loud",
+    "repeat": 0.63
+   },
+   {
+    "start": 105.5466,
+    "end": 121.4261,
+    "bars": 8,
+    "label": "loud",
+    "repeat": 0.9
+   }
+  ]
+ },
+ {
+  "id": "back2gether",
+  "title": "back2gether",
+  "file": "back2gether.wav",
+  "bpm": 172.0,
+  "phase": 0.06,
+  "suggestions": [
+   {
+    "start": 11.2228,
+    "end": 22.3855,
+    "bars": 8,
+    "label": "loud",
+    "repeat": 0.8
+   },
+   {
+    "start": 40.5251,
+    "end": 46.1065,
+    "bars": 4,
+    "label": "loud",
+    "repeat": 0.96
+   },
+   {
+    "start": 43.3158,
+    "end": 60.06,
+    "bars": 12,
+    "label": "loud",
+    "repeat": 0.77
+   },
+   {
+    "start": 51.6879,
+    "end": 57.2693,
+    "bars": 4,
+    "label": "loud",
+    "repeat": 0.98
+   },
+   {
+    "start": 51.6879,
+    "end": 68.4321,
+    "bars": 12,
+    "label": "loud",
+    "repeat": 0.84
+   },
+   {
+    "start": 51.6879,
+    "end": 62.8507,
+    "bars": 8,
+    "label": "loud",
+    "repeat": 0.82
+   },
+   {
+    "start": 57.2693,
+    "end": 68.4321,
+    "bars": 8,
+    "label": "loud",
+    "repeat": 0.83
+   },
+   {
+    "start": 118.6647,
+    "end": 124.246,
+    "bars": 4,
+    "label": "loud",
+    "repeat": 0.97
+   },
+   {
+    "start": 122.8507,
+    "end": 139.5948,
+    "bars": 12,
+    "label": "loud",
+    "repeat": 0.77
+   },
+   {
+    "start": 122.8507,
+    "end": 145.1763,
+    "bars": 16,
+    "label": "loud",
+    "repeat": 0.71
+   }
+  ]
+ },
+ {
+  "id": "bignsu_w_vocals",
+  "title": "bignsu w vocals",
+  "file": "bignsu w vocals.wav",
+  "bpm": 94.12,
+  "phase": 0.29,
+  "suggestions": [
+   {
+    "start": 15.5896,
+    "end": 46.1889,
+    "bars": 12,
+    "label": "loud",
+    "repeat": 0.74
+   },
+   {
+    "start": 25.7894,
+    "end": 46.1889,
+    "bars": 8,
+    "label": "loud",
+    "repeat": 0.75
+   },
+   {
+    "start": 41.089,
+    "end": 51.2887,
+    "bars": 4,
+    "label": "loud",
+    "repeat": 0.95
+   },
+   {
+    "start": 46.1889,
+    "end": 76.7881,
+    "bars": 12,
+    "label": "loud",
+    "repeat": 0.9
+   },
+   {
+    "start": 46.1889,
+    "end": 86.9879,
+    "bars": 16,
+    "label": "loud",
+    "repeat": 0.89
+   },
+   {
+    "start": 53.8387,
+    "end": 74.2382,
+    "bars": 8,
+    "label": "loud",
+    "repeat": 0.88
+   },
+   {
+    "start": 58.9385,
+    "end": 69.1382,
+    "bars": 4,
+    "label": "loud",
+    "repeat": 0.83
+   },
+   {
+    "start": 66.5883,
+    "end": 86.9878,
+    "bars": 8,
+    "label": "loud",
+    "repeat": 0.91
+   },
+   {
+    "start": 71.6882,
+    "end": 81.888,
+    "bars": 4,
+    "label": "loud",
+    "repeat": 0.99
+   },
+   {
+    "start": 79.338,
+    "end": 109.9373,
+    "bars": 12,
+    "label": "loud",
+    "repeat": 0.79
+   }
+  ]
+ },
+ {
+  "id": "blood",
+  "title": "BLOOD",
+  "file": "BLOOD.wav",
+  "bpm": 84.5,
+  "phase": 0.68,
+  "suggestions": [
+   {
+    "start": 0.68,
+    "end": 23.4019,
+    "bars": 8,
+    "label": "loud",
+    "repeat": 0.78
+   },
+   {
+    "start": 9.2007,
+    "end": 54.6445,
+    "bars": 16,
+    "label": "loud",
+    "repeat": 0.73
+   },
+   {
+    "start": 9.2007,
+    "end": 20.5617,
+    "bars": 4,
+    "label": "loud",
+    "repeat": 0.7
+   },
+   {
+    "start": 20.5617,
+    "end": 66.0054,
+    "bars": 16,
+    "label": "loud",
+    "repeat": 0.83
+   },
+   {
+    "start": 20.5617,
+    "end": 54.6445,
+    "bars": 12,
+    "label": "loud",
+    "repeat": 0.84
+   },
+   {
+    "start": 20.5617,
+    "end": 43.2836,
+    "bars": 8,
+    "label": "loud",
+    "repeat": 0.74
+   },
+   {
+    "start": 46.1238,
+    "end": 68.8457,
+    "bars": 8,
+    "label": "loud",
+    "repeat": 0.79
+   },
+   {
+    "start": 54.6445,
+    "end": 66.0054,
+    "bars": 4,
+    "label": "loud",
+    "repeat": 0.86
+   },
+   {
+    "start": 57.4847,
+    "end": 102.9286,
+    "bars": 16,
+    "label": "loud",
+    "repeat": 0.74
+   },
+   {
+    "start": 68.8457,
+    "end": 102.9286,
+    "bars": 12,
+    "label": "loud",
+    "repeat": 0.64
+   }
+  ]
+ },
+ {
+  "id": "class_act_2_no_vocals",
+  "title": "class act 2 no vocals",
+  "file": "class act 2 no vocals.wav",
+  "bpm": 100.56,
+  "phase": 0.56,
+  "suggestions": [
+   {
+    "start": 12.4932,
+    "end": 22.0388,
+    "bars": 4,
+    "label": "mid",
+    "repeat": 0.99
+   },
+   {
+    "start": 29.1996,
+    "end": 38.7452,
+    "bars": 4,
+    "label": "loud",
+    "repeat": 0.98
+   },
+   {
+    "start": 29.1996,
+    "end": 57.8364,
+    "bars": 12,
+    "label": "loud",
+    "repeat": 0.87
+   },
+   {
+    "start": 29.1996,
+    "end": 48.2908,
+    "bars": 8,
+    "label": "loud",
+    "repeat": 0.86
+   },
+   {
+    "start": 38.7462,
+    "end": 57.8373,
+    "bars": 8,
+    "label": "loud",
+    "repeat": 0.86
+   },
+   {
+    "start": 48.2927,
+    "end": 86.475,
+    "bars": 16,
+    "label": "loud",
+    "repeat": 0.62
+   },
+   {
+    "start": 86.4789,
+    "end": 115.1156,
+    "bars": 12,
+    "label": "loud",
+    "repeat": 0.61
+   },
+   {
+    "start": 96.0254,
+    "end": 105.5709,
+    "bars": 4,
+    "label": "loud",
+    "repeat": 0.87
+   }
+  ]
+ },
+ {
+  "id": "dont_breathe_beat",
+  "title": "dont breathe beat",
+  "file": "dont breathe beat.wav",
+  "bpm": 135.0,
+  "phase": 0.27,
+  "suggestions": [
+   {
+    "start": 60.7144,
+    "end": 67.8256,
+    "bars": 4,
+    "label": "loud",
+    "repeat": 0.76
+   },
+   {
+    "start": 119.3811,
+    "end": 140.7144,
+    "bars": 12,
+    "label": "loud",
+    "repeat": 0.77
+   },
+   {
+    "start": 121.1589,
+    "end": 128.27,
+    "bars": 4,
+    "label": "loud",
+    "repeat": 0.87
+   },
+   {
+    "start": 121.1589,
+    "end": 135.3811,
+    "bars": 8,
+    "label": "loud",
+    "repeat": 0.81
+   },
+   {
+    "start": 130.0478,
+    "end": 144.27,
+    "bars": 8,
+    "label": "loud",
+    "repeat": 0.68
+   },
+   {
+    "start": 135.3811,
+    "end": 142.4922,
+    "bars": 4,
+    "label": "loud",
+    "repeat": 0.8
+   }
+  ]
+ },
+ {
+  "id": "downdowndown_beat",
+  "title": "downdowndown beat",
+  "file": "downdowndown beat.wav",
+  "bpm": 138.005,
+  "phase": 0.41,
+  "suggestions": [
+   {
+    "start": 2.1491,
+    "end": 23.0186,
+    "bars": 12,
+    "label": "loud",
+    "repeat": 0.89
+   },
+   {
+    "start": 2.1491,
+    "end": 29.9751,
+    "bars": 16,
+    "label": "loud",
+    "repeat": 0.88
+   },
+   {
+    "start": 9.1053,
+    "end": 29.9749,
+    "bars": 12,
+    "label": "loud",
+    "repeat": 0.87
+   },
+   {
+    "start": 9.1053,
+    "end": 23.0184,
+    "bars": 8,
+    "label": "loud",
+    "repeat": 0.86
+   },
+   {
+    "start": 14.3225,
+    "end": 42.1486,
+    "bars": 16,
+    "label": "loud",
+    "repeat": 0.88
+   },
+   {
+    "start": 17.8007,
+    "end": 38.6702,
+    "bars": 12,
+    "label": "loud",
+    "repeat": 0.95
+   },
+   {
+    "start": 21.2788,
+    "end": 35.1918,
+    "bars": 8,
+    "label": "loud",
+    "repeat": 0.95
+   },
+   {
+    "start": 21.2788,
+    "end": 28.2353,
+    "bars": 4,
+    "label": "loud",
+    "repeat": 0.95
+   },
+   {
+    "start": 29.9741,
+    "end": 36.9306,
+    "bars": 4,
+    "label": "loud",
+    "repeat": 0.95
+   },
+   {
+    "start": 78.668,
+    "end": 85.6246,
+    "bars": 4,
+    "label": "loud",
+    "repeat": 0.95
+   }
+  ]
+ },
+ {
+  "id": "drniks_and_famebot_beat",
+  "title": "drniks and famebot beat",
+  "file": "drniks and famebot beat.wav",
+  "bpm": 157.585,
+  "phase": 0.16,
+  "suggestions": [
+   {
+    "start": 16.9129,
+    "end": 35.1881,
+    "bars": 12,
+    "label": "loud",
+    "repeat": 0.98
+   },
+   {
+    "start": 19.9588,
+    "end": 32.1423,
+    "bars": 8,
+    "label": "loud",
+    "repeat": 0.98
+   },
+   {
+    "start": 32.1427,
+    "end": 56.5098,
+    "bars": 16,
+    "label": "mid",
+    "repeat": 0.99
+   },
+   {
+    "start": 53.4646,
+    "end": 59.5563,
+    "bars": 4,
+    "label": "loud",
+    "repeat": 1.0
+   },
+   {
+    "start": 54.9876,
+    "end": 73.2628,
+    "bars": 12,
+    "label": "loud",
+    "repeat": 0.98
+   },
+   {
+    "start": 56.5105,
+    "end": 68.6941,
+    "bars": 8,
+    "label": "loud",
+    "repeat": 0.98
+   },
+   {
+    "start": 65.6485,
+    "end": 71.7402,
+    "bars": 4,
+    "label": "loud",
+    "repeat": 1.0
+   },
+   {
+    "start": 70.2174,
+    "end": 94.5845,
+    "bars": 16,
+    "label": "loud",
+    "repeat": 0.96
+   },
+   {
+    "start": 96.1082,
+    "end": 108.2917,
+    "bars": 8,
+    "label": "loud",
+    "repeat": 0.96
+   },
+   {
+    "start": 103.7232,
+    "end": 109.8149,
+    "bars": 4,
+    "label": "loud",
+    "repeat": 1.0
+   }
+  ]
+ },
+ {
+  "id": "god_complex",
+  "title": "GOD COMPLEX",
+  "file": "GOD COMPLEX.wav",
+  "bpm": 142.005,
+  "phase": 0.4,
+  "suggestions": [
+   {
+    "start": 56.1727,
+    "end": 69.6938,
+    "bars": 8,
+    "label": "loud",
+    "repeat": 0.89
+   },
+   {
+    "start": 56.1727,
+    "end": 76.4543,
+    "bars": 12,
+    "label": "loud",
+    "repeat": 0.88
+   },
+   {
+    "start": 56.1727,
+    "end": 62.9332,
+    "bars": 4,
+    "label": "loud",
+    "repeat": 0.88
+   },
+   {
+    "start": 62.933,
+    "end": 76.4541,
+    "bars": 8,
+    "label": "loud",
+    "repeat": 0.89
+   },
+   {
+    "start": 69.6933,
+    "end": 76.4539,
+    "bars": 4,
+    "label": "loud",
+    "repeat": 0.88
+   },
+   {
+    "start": 83.214,
+    "end": 110.2562,
+    "bars": 16,
+    "label": "loud",
+    "repeat": 0.72
+   },
+   {
+    "start": 89.9743,
+    "end": 117.0166,
+    "bars": 16,
+    "label": "loud",
+    "repeat": 0.72
+   },
+   {
+    "start": 96.7346,
+    "end": 110.2557,
+    "bars": 8,
+    "label": "loud",
+    "repeat": 0.77
+   },
+   {
+    "start": 96.7346,
+    "end": 117.0163,
+    "bars": 12,
+    "label": "loud",
+    "repeat": 0.76
+   },
+   {
+    "start": 111.9454,
+    "end": 118.7059,
+    "bars": 4,
+    "label": "loud",
+    "repeat": 0.86
+   }
+  ]
+ },
+ {
+  "id": "meat_puppet",
+  "title": "MEAT PUPPET",
+  "file": "MEAT PUPPET.wav",
+  "bpm": 150.995,
+  "phase": 0.07,
+  "suggestions": [
+   {
+    "start": 4.8384,
+    "end": 11.196,
+    "bars": 4,
+    "label": "loud",
+    "repeat": 0.88
+   },
+   {
+    "start": 6.4278,
+    "end": 25.5007,
+    "bars": 12,
+    "label": "loud",
+    "repeat": 0.85
+   },
+   {
+    "start": 6.4278,
+    "end": 31.8583,
+    "bars": 16,
+    "label": "loud",
+    "repeat": 0.83
+   },
+   {
+    "start": 46.1642,
+    "end": 58.8795,
+    "bars": 8,
+    "label": "loud",
+    "repeat": 0.87
+   },
+   {
+    "start": 68.4166,
+    "end": 87.4895,
+    "bars": 12,
+    "label": "loud",
+    "repeat": 0.92
+   },
+   {
+    "start": 70.0061,
+    "end": 76.3637,
+    "bars": 4,
+    "label": "loud",
+    "repeat": 0.93
+   },
+   {
+    "start": 71.5955,
+    "end": 84.3108,
+    "bars": 8,
+    "label": "loud",
+    "repeat": 0.93
+   },
+   {
+    "start": 77.9534,
+    "end": 84.311,
+    "bars": 4,
+    "label": "loud",
+    "repeat": 0.92
+   },
+   {
+    "start": 116.1003,
+    "end": 135.1732,
+    "bars": 12,
+    "label": "loud",
+    "repeat": 0.8
+   },
+   {
+    "start": 122.4582,
+    "end": 135.1734,
+    "bars": 8,
+    "label": "loud",
+    "repeat": 0.87
+   }
+  ]
+ },
+ {
+  "id": "psylife",
+  "title": "PSYLIFE",
+  "file": "PSYLIFE.wav",
+  "bpm": 159.005,
+  "phase": 0.35,
+  "suggestions": [
+   {
+    "start": 0.35,
+    "end": 18.4632,
+    "bars": 12,
+    "label": "loud",
+    "repeat": 0.97
+   },
+   {
+    "start": 1.8594,
+    "end": 7.8971,
+    "bars": 4,
+    "label": "loud",
+    "repeat": 1.0
+   },
+   {
+    "start": 6.3875,
+    "end": 18.463,
+    "bars": 8,
+    "label": "loud",
+    "repeat": 0.97
+   },
+   {
+    "start": 7.8969,
+    "end": 32.0479,
+    "bars": 16,
+    "label": "loud",
+    "repeat": 0.96
+   },
+   {
+    "start": 68.2724,
+    "end": 80.3478,
+    "bars": 8,
+    "label": "loud",
+    "repeat": 0.99
+   },
+   {
+    "start": 74.3099,
+    "end": 98.4609,
+    "bars": 16,
+    "label": "loud",
+    "repeat": 0.96
+   },
+   {
+    "start": 74.3099,
+    "end": 80.3477,
+    "bars": 4,
+    "label": "loud",
+    "repeat": 0.99
+   },
+   {
+    "start": 80.3475,
+    "end": 104.4984,
+    "bars": 16,
+    "label": "loud",
+    "repeat": 0.96
+   },
+   {
+    "start": 81.8569,
+    "end": 99.9701,
+    "bars": 12,
+    "label": "loud",
+    "repeat": 0.96
+   },
+   {
+    "start": 83.3663,
+    "end": 95.4417,
+    "bars": 8,
+    "label": "loud",
+    "repeat": 0.97
+   }
+  ]
+ },
+ {
+  "id": "the_kpop_model_no_vocals",
+  "title": "the kpop model no vocals",
+  "file": "the kpop model no vocals.wav",
+  "bpm": 153.29,
+  "phase": 0.27,
+  "suggestions": [
+   {
+    "start": 26.8862,
+    "end": 51.9352,
+    "bars": 16,
+    "label": "loud",
+    "repeat": 0.9
+   },
+   {
+    "start": 26.8862,
+    "end": 45.673,
+    "bars": 12,
+    "label": "loud",
+    "repeat": 0.81
+   },
+   {
+    "start": 33.1489,
+    "end": 45.6733,
+    "bars": 8,
+    "label": "loud",
+    "repeat": 0.95
+   },
+   {
+    "start": 33.1489,
+    "end": 58.1978,
+    "bars": 16,
+    "label": "loud",
+    "repeat": 0.95
+   },
+   {
+    "start": 39.4115,
+    "end": 58.1981,
+    "bars": 12,
+    "label": "loud",
+    "repeat": 0.83
+   },
+   {
+    "start": 39.4115,
+    "end": 45.6737,
+    "bars": 4,
+    "label": "loud",
+    "repeat": 0.83
+   },
+   {
+    "start": 44.1085,
+    "end": 56.6329,
+    "bars": 8,
+    "label": "loud",
+    "repeat": 0.99
+   },
+   {
+    "start": 58.1994,
+    "end": 83.2484,
+    "bars": 16,
+    "label": "loud",
+    "repeat": 0.94
+   },
+   {
+    "start": 75.4217,
+    "end": 94.2084,
+    "bars": 12,
+    "label": "loud",
+    "repeat": 0.81
+   },
+   {
+    "start": 83.25,
+    "end": 95.7744,
+    "bars": 8,
+    "label": "loud",
+    "repeat": 0.95
+   }
+  ]
+ },
+ {
+  "id": "woodylite_no_vocals",
+  "title": "woodylite no vocals",
+  "file": "woodylite no vocals.wav",
+  "bpm": 101.655,
+  "phase": 0.12,
+  "suggestions": [
+   {
+    "start": 7.2028,
+    "end": 16.6469,
+    "bars": 4,
+    "label": "loud",
+    "repeat": 1.0
+   },
+   {
+    "start": 7.2028,
+    "end": 26.0911,
+    "bars": 8,
+    "label": "loud",
+    "repeat": 0.94
+   },
+   {
+    "start": 7.2028,
+    "end": 35.5353,
+    "bars": 12,
+    "label": "loud",
+    "repeat": 0.94
+   },
+   {
+    "start": 14.2856,
+    "end": 52.0622,
+    "bars": 16,
+    "label": "loud",
+    "repeat": 0.99
+   },
+   {
+    "start": 16.6465,
+    "end": 35.5349,
+    "bars": 8,
+    "label": "loud",
+    "repeat": 0.94
+   },
+   {
+    "start": 23.7293,
+    "end": 33.1734,
+    "bars": 4,
+    "label": "loud",
+    "repeat": 1.0
+   },
+   {
+    "start": 28.4511,
+    "end": 56.7836,
+    "bars": 12,
+    "label": "loud",
+    "repeat": 0.94
+   },
+   {
+    "start": 35.5339,
+    "end": 54.4223,
+    "bars": 8,
+    "label": "loud",
+    "repeat": 0.94
+   },
+   {
+    "start": 59.1432,
+    "end": 96.9199,
+    "bars": 16,
+    "label": "loud",
+    "repeat": 0.81
+   },
+   {
+    "start": 70.9478,
+    "end": 80.392,
+    "bars": 4,
+    "label": "loud",
+    "repeat": 1.0
+   }
+  ]
+ }
+]

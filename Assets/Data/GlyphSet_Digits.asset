@@ -1,0 +1,44 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 82ac6bec0fbea4628a10e63244f86eff, type: 3}
+  m_Name: GlyphSet_Digits
+  m_EditorClassIdentifier: GameOff.Game::GameOff.Game.Data.GlyphSet
+  digits:
+  - {fileID: 21300000, guid: 939024ff4f2134d15af062975e9c9ea5, type: 3}
+  - {fileID: 21300000, guid: 26484bc7ee0ee460ab8b7d9d0fdb92f1, type: 3}
+  - {fileID: 21300000, guid: 5a3464ba50a2240b7a6cb8a662531dea, type: 3}
+  - {fileID: 21300000, guid: 49839e4ca5d534e928eab530f348d65f, type: 3}
+  - {fileID: 21300000, guid: 688a2247643a044d38a0a4f869e80446, type: 3}
+  - {fileID: 21300000, guid: c68dd5ebd98914547b310a4c0742902c, type: 3}
+  - {fileID: 21300000, guid: 0555150b1624c444381ff4680eb98e70, type: 3}
+  - {fileID: 21300000, guid: 963c6efa5d071442cb6a7a456b995f55, type: 3}
+  - {fileID: 21300000, guid: 5314b44a272704b90a6735fbf73a4f3d, type: 3}
+  - {fileID: 21300000, guid: c58f0016b79664152939bf21ef588b06, type: 3}
+  symbols:
+  - {fileID: 21300000, guid: 0077daff442954a698bf63161bdb8b07, type: 3}
+  - {fileID: 21300000, guid: 779713bdce81a47788f77419bf22be01, type: 3}
+  - {fileID: 21300000, guid: b66749f216e8846ccbe193424e3549fc, type: 3}
+  - {fileID: 21300000, guid: cf3b01786460640d98534771098e11f7, type: 3}
+  - {fileID: 21300000, guid: 5e679d56c154c41219626a30e5f6492b, type: 3}
+  - {fileID: 21300000, guid: bda77d026398648d094dbe19718a9a40, type: 3}
+  - {fileID: 21300000, guid: 91b5ebf87835644fc9c324ccea77e767, type: 3}
+  - {fileID: 21300000, guid: 2e2e01a99da4142148f053acfb60c201, type: 3}
+  - {fileID: 21300000, guid: 02249a425a9a64441bb641f74851e049, type: 3}
+  - {fileID: 21300000, guid: f91d96e8599c540d59f156c97524af7f, type: 3}
+  orbiter: {fileID: 21300000, guid: 7051b3550b5e148d28c115d8d0b5207f, type: 3}
+  cent: {fileID: 21300000, guid: 6fefe4eaf8a954847b2ff29211cb36a4, type: 3}
+  sigma: {fileID: 21300000, guid: 902acb98ef70648229511d653989c782, type: 3}
+  plus: {fileID: 21300000, guid: efbf71b814f2f4ce388cdbe788be2594, type: 3}
+  shiftKey: {fileID: 21300000, guid: ba9e385b23fb242c08d46a287a486478, type: 3}
+  shiftFill: {fileID: 21300000, guid: 4ab8bdeb5341b4d8f824177fa645f886, type: 3}
+  shiftDark: {fileID: 21300000, guid: a302e2a2a594543daa2727e19aa6904f, type: 3}
+  pixel: {fileID: 21300000, guid: 1bb24fb66c8c3427f89020165c861db8, type: 3}

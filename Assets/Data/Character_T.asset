@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8bb7eee0015fa4f239fd5d1104985e80, type: 3}
+  m_Name: Character_T
+  m_EditorClassIdentifier: GameOff.Game::GameOff.Game.Data.LetterCharacter
+  letter: 116
+  displayName: T
+  blurb: run, drop turrets, aim
+  lowerForm: {fileID: 11400000, guid: 242e92f1603454ee2a79a83df04ba339, type: 2}
+  upperForm: {fileID: 11400000, guid: 43428123d76374b099464695e608f691, type: 2}
+  maxHealth: 100
+  hurtInvulnerability: 0.9
+  moveset: 2
+  shiftPerPickup: 0.125
+  shiftSeconds: 4.5
+  capsLockSeconds: 7
+  shiftRipple: 0
+  rippleDamage: 8
+  rippleRadius: 7
+  capsRippleDamage: 16
+  capsRippleRadius: 11

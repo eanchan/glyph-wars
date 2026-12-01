@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a035b6d31218745c5848f4d0cfc6b787, type: 3}
+  m_Name: CharacterRoster
+  m_EditorClassIdentifier: GameOff.Game::GameOff.Game.Data.CharacterRoster
+  entries:
+  - character: {fileID: 11400000, guid: 69e36db4203064bbcbcf7f7e292ccf64, type: 2}
+    lockedHint: coming soon
+  - character: {fileID: 11400000, guid: 32ad6d7a54ff043e898451f96ae1c1a4, type: 2}
+    lockedHint: coming soon
+  - character: {fileID: 11400000, guid: 5b893f18cc72741649db4dd965cc60d5, type: 2}
+    lockedHint: coming soon
+  - character: {fileID: 0}
+    lockedHint: soon
