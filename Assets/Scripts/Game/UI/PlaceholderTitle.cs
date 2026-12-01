@@ -44,7 +44,7 @@ namespace GameOff.Game.UI
             if (_loop == null) _loop = FindFirstObjectByType<GameLoop>();
             if (_title == null || _loop == null) return;
 
-            bool on = _loop.State == RunState.Title && _title.text == "GLYPH WAR";
+            bool on = _loop.State == RunState.Title && _title.text == "GLYPH WARS";
             if (_box == null)
             {
                 if (!on) return;

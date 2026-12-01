@@ -1,4 +1,4 @@
-# GLYPH WAR
+# GLYPH WARS
 
 An entry for [GitHub Game Off 2026](https://itch.io/jam/game-off-2026). You are a letter on a battlefield of numbers:
 clear nine waves, race the digits to the green SHIFT keys, build your letter up between waves, and delete the boss

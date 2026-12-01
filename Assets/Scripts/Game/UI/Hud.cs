@@ -46,7 +46,7 @@ namespace GameOff.Game.UI
         [SerializeField] private CanvasGroup runGroup;
         [Tooltip("Dark overlay behind state screens so text stays readable over the live arena.")]
         [SerializeField] private Image scrim;
-        [SerializeField] private string gameTitle = "GLYPH WAR";
+        [SerializeField] private string gameTitle = "GLYPH WARS";
 
         private readonly StringBuilder _sb = new StringBuilder(32);
         private Coroutine _bannerTween;

@@ -94,7 +94,8 @@ namespace GameOff.Game.UI
             items.Add(Button("TEST MODE", () => loop.StartTestMode()));
             items.Add(Button("LAB", () => loop.StartLab()));
             items.Add(Button("OPTIONS", () => OpenOptions(titleMenu)));
-            items.Add(Button("QUIT", Quit));
+            // A browser tab has nothing to quit to (2026-12-02).
+            if (Application.platform != RuntimePlatform.WebGLPlayer) items.Add(Button("QUIT", Quit));
             titleMenu.SetItems(items);
         }
 
