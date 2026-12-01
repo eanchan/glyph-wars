@@ -44,6 +44,8 @@ namespace GameOff.Game.Gameplay
             public int Finger = -1;
             public Vector2 Origin, Value;
             public Image Base, Knob;
+            /// <summary>The circle drawn where the stick is: its edge is as far as the knob travels.</summary>
+            public Image Ring;
         }
 
         private sealed class Pad
@@ -68,6 +70,9 @@ namespace GameOff.Game.Gameplay
         private bool _tapUp;
         private Vector2 _tapAt;
 
+        /// <summary>The two stick circles (tests).</summary>
+        public Image LeftRing => _left.Ring;
+        public Image RightRing => _right.Ring;
         public bool LayerShown => _group != null && _group.alpha > 0.5f;
         public Mouse VirtualMouse => _mouse;
 
@@ -329,7 +334,8 @@ namespace GameOff.Game.Gameplay
             {
                 s.Base = UiKit.Image(_layer, "StickBase", Vector2.zero, new Vector2(300f, 300f), Color.clear, glow);
                 s.Knob = UiKit.Image(_layer, "StickKnob", Vector2.zero, new Vector2(130f, 130f), Color.clear, glow);
-                s.Base.raycastTarget = s.Knob.raycastTarget = false;
+                s.Ring = UiKit.Image(_layer, "StickRing", Vector2.zero, new Vector2(300f, 300f), Color.clear, FeelService.RingSprite);
+                s.Base.raycastTarget = s.Knob.raycastTarget = s.Ring.raycastTarget = false;
             }
             _shift = MakePad("SHIFT", new Vector2(0.91f, 0.56f), 0.085f, Palette.PowerUp, font);
             _bomb = MakePad("BOMB", new Vector2(0.80f, 0.72f), 0.07f, Palette.Accent, font);
@@ -381,6 +387,10 @@ namespace GameOff.Game.Gameplay
             s.Knob.rectTransform.anchoredPosition = local + s.Value * travel;
             s.Base.color = UiKit.WithAlpha(c, held ? 0.22f : 0.1f);
             s.Knob.color = UiKit.WithAlpha(c, held ? 0.6f : 0.25f);
+            // 2026-12-01 (playtest: "draw the circle where the controls are for the joysticks").
+            s.Ring.rectTransform.anchoredPosition = local;
+            s.Ring.rectTransform.sizeDelta = Vector2.one * (travel * 2f + 70f);
+            s.Ring.color = UiKit.WithAlpha(c, held ? 0.85f : 0.5f);
         }
     }
 }
