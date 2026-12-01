@@ -107,7 +107,7 @@ namespace GameOff.Game.Tests
         {
             CollectionAssert.AreEqual(new[] { SigmaAct.Summon, SigmaAct.Volley, SigmaAct.Race, SigmaAct.Volley, SigmaAct.Sweep }, SigmaRules.Loop(1).ToArray(),
                 "ADD: it opens by summing (3 + 7 = 10), races you for a big key, sweeps");
-            CollectionAssert.AreEqual(new[] { SigmaAct.Gather, SigmaAct.Equation, SigmaAct.Cracked, SigmaAct.Dash }, SigmaRules.Loop(2).ToArray(), "GATHER");
+            CollectionAssert.AreEqual(new[] { SigmaAct.Gather, SigmaAct.Equation, SigmaAct.Cracked, SigmaAct.Dash, SigmaAct.Signature }, SigmaRules.Loop(2).ToArray(), "GATHER");
             Assert.AreEqual(3, SigmaRules.Loop(3).Count(a => a == SigmaAct.Teleport), "PAGE: it jumps three times a loop");
             Assert.AreEqual(3, SigmaRules.Loop(3).Count(a => a == SigmaAct.Landed), "and is open after every jump");
             Assert.IsTrue(SigmaRules.Loop(3).Contains(SigmaAct.Turrets) && SigmaRules.Loop(3).Contains(SigmaAct.Highlight) && SigmaRules.Loop(3).Contains(SigmaAct.Signature));

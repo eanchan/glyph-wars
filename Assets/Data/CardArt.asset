@@ -58,6 +58,7 @@ MonoBehaviour:
   - hard_return
   - swash
   - tab
+  - pull_quote
   - dot_leader
   - ctrl_t
   - tab_stop
@@ -208,6 +209,7 @@ MonoBehaviour:
   - {fileID: 21300000, guid: f593fa88fb176413e9028929638660d6, type: 3}
   - {fileID: 21300000, guid: abfd88467baa3454baa4331a56c2446d, type: 3}
   - {fileID: 21300000, guid: fdaed1d4b15234c7a86488950ed0e265, type: 3}
+  - {fileID: 21300000, guid: 0fa5d47c0155d4d5882d60e40e3cd865, type: 3}
   - {fileID: 21300000, guid: adb76d5e93af64fc5ad5c4445307a945, type: 3}
   - {fileID: 21300000, guid: a1cd84e95e1bb438d8e5bf9d176f9c4c, type: 3}
   - {fileID: 21300000, guid: 973b834da32b94313a534e860b39ef1b, type: 3}

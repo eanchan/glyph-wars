@@ -128,7 +128,7 @@ namespace GameOff.Game.Core
             _loops = new[]
             {
                 // ADD, cut down: it sums, then volleys.
-                new[] { SigmaAct.Summon, SigmaAct.Volley, SigmaAct.Volley },
+                new[] { SigmaAct.Summon, SigmaAct.Volley, SigmaAct.Signature, SigmaAct.Volley },
                 // SWING: it opens with its signature, then volleys between them (M21's soak: no more sums here).
                 new[] { SigmaAct.Signature, SigmaAct.Volley, SigmaAct.Volley },
             },

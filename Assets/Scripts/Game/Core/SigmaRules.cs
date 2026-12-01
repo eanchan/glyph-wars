@@ -328,7 +328,9 @@ namespace GameOff.Game.Core
             SigmaAct.Summon, SigmaAct.Volley, SigmaAct.Race, SigmaAct.Volley, SigmaAct.Sweep,
         };
 
-        private static readonly SigmaAct[] Phase2 = { SigmaAct.Gather, SigmaAct.Equation, SigmaAct.Cracked, SigmaAct.Dash };
+        // 2026-12-01 (playtest: "a number from the ring ... floating off and doing something. Can we incorporate that more"):
+        // a ring number leaves at the end of every phase-2 loop too.
+        private static readonly SigmaAct[] Phase2 = { SigmaAct.Gather, SigmaAct.Equation, SigmaAct.Cracked, SigmaAct.Dash, SigmaAct.Signature };
 
         private static readonly SigmaAct[] Phase3 =
         {
@@ -353,6 +355,7 @@ namespace GameOff.Game.Core
         public static int PhaseOf(SigmaAct act)
         {
             if (act == SigmaAct.Denied) return 1;
+            if (act == SigmaAct.Signature) return 3;
             for (int p = 1; p <= Phases; p++)
                 foreach (SigmaAct a in Loop(p))
                     if (a == act) return p;

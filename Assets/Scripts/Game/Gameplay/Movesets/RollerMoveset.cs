@@ -181,6 +181,24 @@ namespace GameOff.Game.Gameplay
             if (_root != null) Object.Destroy(_root);
         }
 
+        /// <summary>Numbers drawn in by the last charge tick (tests).</summary>
+        public int Pulled { get; private set; }
+
+        /// <summary>Pull Quote: while the launch charges, numbers near the O slide toward it (Σ and its kind don't).</summary>
+        private void PullIn(Vector2 pos)
+        {
+            Pulled = 0;
+            foreach (Collider2D c in Physics2D.OverlapCircleAll(pos, RollerRules.PullRadius))
+            {
+                var e = c.GetComponentInParent<EnemyController>();
+                if (e == null || !e.IsAlive || e.IsBoss) continue;
+                Vector2 to = pos - (Vector2)e.transform.position;
+                if (to.magnitude < RollerRules.PullStop) continue;
+                e.Shove(to.normalized * RollerRules.PullSpeed);
+                Pulled++;
+            }
+        }
+
         public override void Tick(IPlayerInput input, float deltaTime)
         {
             var form = Player.CurrentForm;
@@ -215,6 +233,7 @@ namespace GameOff.Game.Gameplay
             {
                 bool wasReady = ChargeReady;
                 _chargeT += deltaTime;
+                if (Player.Stats.PullQuote) PullIn(pos);
                 if (!wasReady && ChargeReady && ChargeMin > 0f) AudioService.Play(SfxId.UiClick, 0.7f, 0f);
                 if (!held)
                 {

@@ -57,7 +57,7 @@ namespace GameOff.Game.Tests
             Assert.AreEqual(2, Mini.PhaseFor(1, max));
             Assert.AreEqual(225, Mini.HitFloor(1, max), "phase 1 stops at half");
             Assert.AreEqual(0, Mini.HitFloor(2, max));
-            CollectionAssert.AreEqual(new[] { SigmaAct.Summon, SigmaAct.Volley, SigmaAct.Volley }, Mini.Loop(1).ToArray(), "a cut-down ADD");
+            CollectionAssert.AreEqual(new[] { SigmaAct.Summon, SigmaAct.Volley, SigmaAct.Signature, SigmaAct.Volley }, Mini.Loop(1).ToArray(), "a cut-down ADD");
             Assert.AreEqual(SigmaAct.Signature, Mini.Loop(2)[0], "phase 2 opens with its swing");
             CollectionAssert.DoesNotContain(Mini.Loop(2).ToArray(), SigmaAct.Summon, "it only sums in ADD (M21's soak)");
             foreach (SigmaAct a in Mini.Loop(1).Concat(Mini.Loop(2)))

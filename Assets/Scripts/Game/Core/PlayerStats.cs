@@ -235,6 +235,8 @@ namespace GameOff.Game.Core
         public int BounceSparks;
         /// <summary>Swash (milestone 18): launches leave a burning streak (level = how long it burns; 0 = none).</summary>
         public int SwashLevel;
+        /// <summary>Pull Quote: charging a launch draws nearby numbers in (RollerRules.Pull*).</summary>
+        public bool PullQuote;
         /// <summary>Tab (milestone 18): rams knock numbers flying into walls and each other (level = how hard a slam is; 0 = off).</summary>
         public int TabLevel;
         /// <summary>Dot Leader (milestone 18): launches drop dots that burst on numbers (level = dots a launch; 0 = none).</summary>

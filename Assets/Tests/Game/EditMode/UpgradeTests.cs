@@ -226,7 +226,7 @@ namespace GameOff.Game.Tests
             // Milestone 14 added 5: Ctrl+Alt+Del, Letter Bomb and Autosave (the bomb branch), En Dash, Shift Lock.
             // Milestone 18 added 3: the O's Swash, Tab and Dot Leader.
             // Milestone 25 added 1: the T's Tab Complete.
-            Assert.AreEqual(94 + 10 + 5 + 3 + 7 + 1 + 5, All.Count(u => !u.IsCombo), "16 cut (M9), 10 new (M10), 5 new (M14), 3 new (M18), 7 the T's (M22), Tab Complete (M25), 3 shield + 2 plain (2026-12-01)");
+            Assert.AreEqual(94 + 10 + 5 + 3 + 7 + 1 + 5 + 1, All.Count(u => !u.IsCombo), "16 cut (M9), 10 new (M10), 5 new (M14), 3 new (M18), 7 the T's (M22), Tab Complete (M25), 3 shield + 2 plain + Pull Quote (2026-12-01)");
             Assert.AreEqual(UpgradeFor.Roller, UpgradeCatalog.Get("tab").For, "the new Tab is the O's");
             Assert.AreEqual(16 + 4 + 1, All.Count(u => u.IsCombo), "every combo stays, 4 new (M10), Tab Stack (M22)");
             // Merged into what was left.

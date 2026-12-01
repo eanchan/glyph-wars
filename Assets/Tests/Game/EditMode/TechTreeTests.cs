@@ -27,6 +27,25 @@ namespace GameOff.Game.Tests
 
         // ---------- The tree ----------
 
+
+        [Test]
+        public void ShockwaveBuild_IsOfferedTheBombUnlockMoreOften()
+        {
+            UpgradeDef bombs = UpgradeCatalog.Get(UpgradeDraft.BombUnlockId);
+            int plain = UpgradeDraft.CardWeight(bombs, Ctx(UpgradeFor.Shooter, "bold"), All);
+            int ripple = UpgradeDraft.CardWeight(bombs, Ctx(UpgradeFor.Shooter, "carriage_return"), All);
+            Assert.AreEqual(plain + UpgradeDraft.BombForRippleWeight, ripple);
+        }
+
+        [Test]
+        public void PullQuote_IsTheOsOnly_AndSwitchesThePullOn()
+        {
+            UpgradeDef pull = UpgradeCatalog.Get("pull_quote");
+            Assert.AreEqual(UpgradeFor.Roller, pull.For);
+            var st = new PlayerStats();
+            pull.Apply(st, 1);
+            Assert.IsTrue(st.PullQuote);
+        }
         [Test]
         public void EveryGate_NamesRealCards_WithoutLoops_AndEveryFamilyGateHasRootsToCount()
         {

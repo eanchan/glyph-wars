@@ -169,6 +169,12 @@ namespace GameOff.Game.Core
         /// 13-40% of the runs that had opened it.
         /// </summary>
         public const int PathWeight = 20;
+        /// <summary>
+        /// Added to Ctrl+Alt+Del (the card that unlocks bombs) while you own a shockwave card: the shockwave goes out with
+        /// bombs too, so the bombs should turn up (2026-12-01 playtest).
+        /// </summary>
+        public const int BombForRippleWeight = 40;
+        public const string BombUnlockId = "ctrl_alt_del";
 
         public static bool FitsCharacter(UpgradeDef def, UpgradeFor character) =>
             character == UpgradeFor.Any || (def.For & character) != 0;
@@ -295,6 +301,13 @@ namespace GameOff.Game.Core
                     break;
                 }
             if (IsNextStep(def, ctx)) w += PathWeight;
+            if (def.Id == BombUnlockId)
+                foreach (UpgradeDef o in owned)
+                    if (o != def && o.HasTag(UpgradeTag.Ripple))
+                    {
+                        w += BombForRippleWeight;
+                        break;
+                    }
             if (ComboRules.IsComboPiece(def, ctx, null, owned, combos, startedOnly: true)) w += ComboPieceWeight;
             return w;
         }

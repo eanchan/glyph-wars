@@ -132,6 +132,9 @@ namespace GameOff.Game.Core
                 UpgradeTag.Launch | UpgradeTag.Damage, 2, UpgradeFor.Roller, "~o", (s, _) => s.SwashLevel += 1),
             T1("tab", "Tab", "Rams knock numbers flying: a slam into a wall or a number hurts both and stuns.",
                 UpgradeTag.Ram | UpgradeTag.Knockback | UpgradeTag.Damage, 2, UpgradeFor.Roller, "->|", (s, _) => s.TabLevel += 1).WithNoExtraLevels(),
+            // 2026-12-01 (playtest: "O should get an extra charging ability ... it draws them in slightly").
+            T1("pull_quote", "Pull Quote", "Charging a launch draws nearby numbers in.", UpgradeTag.Launch | UpgradeTag.Ram, 1,
+                UpgradeFor.Roller, ">o<", (s, _) => s.PullQuote = true, "hotkey"),
             T2("dot_leader", "Dot Leader", "Launches drop 4 dots behind you (+1 a level) that burst on numbers: 6 damage.",
                 UpgradeTag.Launch | UpgradeTag.Explosive, 2, UpgradeFor.Roller, ". . o", (s, _) => s.DotLeaderLevel += 1, "swash"),
 

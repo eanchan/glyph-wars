@@ -48,6 +48,9 @@ namespace GameOff.Game.Core
         /// <summary>A number's edge this close sets an armed dot off.</summary>
         public const float DotTrigger = 0.55f;
         public const float DotRadius = 1.4f;
+
+        /// <summary>Pull Quote: numbers within this of a charging O drift toward it at <see cref="PullSpeed"/>, down to <see cref="PullStop"/>.</summary>
+        public const float PullRadius = 5f, PullSpeed = 3.2f, PullStop = 1.3f;
         public const float DotBaseDamage = 6f;
         /// <summary>The most dots on the floor at once (the oldest fizzles).</summary>
         public const int MaxDots = 14;
