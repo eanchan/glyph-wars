@@ -1012,7 +1012,7 @@ namespace GameOff.Game.Gameplay
                     s.transform.localPosition = new Vector3(Mathf.Cos(a), Mathf.Sin(a), 0f) * r;
                     s.transform.rotation = Quaternion.identity; // upright as the ring turns
                     int d = SigmaRules.HaloDigit(slot);
-                    Color dc = rage ? Color.Lerp(Palette.ForDigit(d), Palette.SigmaRage, 0.6f) : Palette.ForDigit(d);
+                    Color dc = Color.Lerp(Palette.ForDigit(d), Palette.SigmaSign, 0.8f);
                     // A thrown or plucked digit is gone from the ring for a while, then grows back (the 0 never leaves).
                     float back = 1f;
                     if (d != 0)

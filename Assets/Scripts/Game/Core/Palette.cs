@@ -126,6 +126,11 @@ namespace GameOff.Game.Core
         public static readonly Color Sigma = Hex(0xB45CFF);
         public static readonly Color SigmaHot = Hex(0xFF3DB8);
         public static readonly Color SigmaRage = Hex(0xFF2E4D);
+        /// <summary>
+        /// The ring's digits and the sign Σ holds up over a plucked one (2026-12-01 playtest: "make it not red ... more grayed
+        /// out so that it's clear it's not an actual enemy"): a pale grey-blue no number or symbol wears.
+        /// </summary>
+        public static readonly Color SigmaSign = Hex(0x9AA3C7);
         public static readonly Color SigmaCore = Hex(0xFFE6F6);
         /// <summary>Its telegraphs (dash lines, summon tethers): a bright warning pink, apart from the orange enemy shots.</summary>
         public static readonly Color SigmaWarn = Hex(0xFF6FD8);

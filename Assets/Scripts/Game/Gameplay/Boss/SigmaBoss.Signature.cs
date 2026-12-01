@@ -19,6 +19,25 @@ namespace GameOff.Game.Gameplay
         private int _sigStep, _sigDigit, _lastPower, _beforeLastPower;
         private float _sigT, _powerT;
         private SpriteRenderer _sigSprite;
+        /// <summary>The plucked digit's symbol, drawn over the digit (which stays): both in <see cref="Palette.SigmaSign"/>.</summary>
+        private SpriteRenderer _sigSymbol;
+        private bool _sigShifted;
+        public const float SignAlpha = 0.7f;
+        /// <summary>The digit Σ holds up, and the symbol over it (tests).</summary>
+        public SpriteRenderer SignDigit => _sigSprite;
+        public SpriteRenderer SignSymbol => _sigSymbol;
+
+        private static Color Sign(float alpha) => new Color(Palette.SigmaSign.r, Palette.SigmaSign.g, Palette.SigmaSign.b, alpha);
+
+        /// <summary>Put the held-up digit at <paramref name="at"/> with its symbol straight above it.</summary>
+        private void PlaceSign(Vector2 at, float scale)
+        {
+            _sigSprite.transform.position = at;
+            _sigSprite.transform.localScale = Vector3.one * scale * 0.7f;
+            if (_sigSymbol == null) return;
+            _sigSymbol.transform.position = at + Vector2.up * (0.8f * scale);
+            _sigSymbol.transform.localScale = Vector3.one * scale;
+        }
 
         /// <summary>The digit whose symbol's power it's doing (0 when none).</summary>
         public int PowerDigit => Act == SigmaAct.Signature ? _sigDigit : 0;
@@ -47,10 +66,13 @@ namespace GameOff.Game.Gameplay
             if (_sigSprite == null) _sigSprite = MakeSprite("SigmaPower", _arena, null, 9);
             _sigSprite.enabled = true;
             _sigSprite.sprite = Enemy.Glyphs != null ? Enemy.Glyphs.GetDigit(_sigDigit) : null;
-            _sigSprite.color = Palette.ForDigit(_sigDigit);
-            _sigSprite.transform.position = RingSlotPosition(_sigDigit);
-            _sigSprite.transform.localScale = Vector3.one * 1.4f;
-            FeelService.Pop(OverHead(ShellWorldRadius + 0.5f), "SHIFT", Palette.Symbol, 1.3f);
+            _sigSprite.color = Sign(SignAlpha);
+            if (_sigSymbol == null) _sigSymbol = MakeSprite("SigmaPowerSymbol", _arena, null, 9);
+            _sigSymbol.sprite = Enemy.Glyphs != null ? Enemy.Glyphs.GetSymbol(_sigDigit) : null;
+            _sigSymbol.enabled = false;
+            _sigShifted = false;
+            PlaceSign(RingSlotPosition(_sigDigit), 1.4f);
+            FeelService.Pop(OverHead(ShellWorldRadius + 0.5f), "SHIFT", Palette.SigmaSign, 1.3f);
             AudioService.Play(SfxId.Symbol, 1f, 0f);
         }
 
@@ -72,15 +94,15 @@ namespace GameOff.Game.Gameplay
                 case 0:
                 {
                     float k = Mathf.Clamp01(_sigT / SigmaRules.PluckSeconds);
-                    _sigSprite.transform.position = Vector2.Lerp(RingSlotPosition(_sigDigit), PowerSpritePosition, Ease.OutCubic(k));
-                    _sigSprite.transform.localScale = Vector3.one * Mathf.Lerp(1.4f, 2.4f, k);
-                    if (k >= 0.5f && _sigSprite.color != Palette.Symbol)
+                    PlaceSign(Vector2.Lerp(RingSlotPosition(_sigDigit), PowerSpritePosition, Ease.OutCubic(k)), Mathf.Lerp(1.4f, 2.4f, k));
+                    if (k >= 0.5f && !_sigShifted)
                     {
-                        // The digit SHIFTs into its symbol, big.
-                        _sigSprite.sprite = Enemy.Glyphs != null ? Enemy.Glyphs.GetSymbol(_sigDigit) : null;
-                        _sigSprite.color = Palette.Symbol;
-                        FeelService.Burst(_sigSprite.transform.position, Palette.Symbol, 16, 7f);
-                        FeelService.Ring(_sigSprite.transform.position, 1.6f, Palette.Symbol, 0.25f, 0.3f);
+                        // The digit SHIFTs: its symbol comes up over it, big. Grey, like the ring: a sign, not an enemy.
+                        _sigShifted = true;
+                        _sigSymbol.enabled = true;
+                        _sigSymbol.color = Sign(SignAlpha);
+                        FeelService.Burst(_sigSymbol.transform.position, Palette.SigmaSign, 16, 7f);
+                        FeelService.Ring(_sigSymbol.transform.position, 1.6f, Palette.SigmaSign, 0.25f, 0.3f);
                     }
                     if (_sigT >= SigmaRules.PluckSeconds)
                     {
@@ -91,8 +113,7 @@ namespace GameOff.Game.Gameplay
                     break;
                 }
                 case 1:
-                    _sigSprite.transform.position = PowerSpritePosition;
-                    _sigSprite.transform.localScale = Vector3.one * (2.4f + 0.15f * Mathf.Sin(_sigT * 10f));
+                    PlaceSign(PowerSpritePosition, 2.4f + 0.15f * Mathf.Sin(_sigT * 10f));
                     if (UpdatePower(pdt))
                     {
                         EndPower();
@@ -102,7 +123,8 @@ namespace GameOff.Game.Gameplay
                     }
                     break;
                 case 2:
-                    _sigSprite.color = new Color(Palette.Symbol.r, Palette.Symbol.g, Palette.Symbol.b, Mathf.Clamp01(1f - _sigT / 0.4f));
+                    _sigSprite.color = Sign(SignAlpha * Mathf.Clamp01(1f - _sigT / 0.4f));
+                    if (_sigSymbol != null) _sigSymbol.color = _sigSprite.color;
                     if (_sigT >= SigmaRules.ThrowSeconds) return true;
                     break;
             }
@@ -115,6 +137,7 @@ namespace GameOff.Game.Gameplay
         {
             EndPower();
             if (_sigSprite != null) _sigSprite.enabled = false;
+            if (_sigSymbol != null) _sigSymbol.enabled = false;
             _sigStep = 0;
         }
 
