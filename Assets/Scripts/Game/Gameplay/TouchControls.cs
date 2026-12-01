@@ -130,6 +130,8 @@ namespace GameOff.Game.Gameplay
 
         private void Update()
         {
+            // Something else may have switched it off since OnEnable (an input reset): reading touches would throw.
+            if (!EnhancedTouchSupport.enabled) EnhancedTouchSupport.Enable();
             var touches = Touch.activeTouches;
             ControlWords.Touch = Touchy;
             if (!Active)

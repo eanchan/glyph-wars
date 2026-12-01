@@ -110,6 +110,20 @@ namespace GameOff.Game.Tests
         }
 
         [Test]
+        public void FastestBossKill_IsKeptPerMode_AndOnlyAQuickerOneBeatsIt()
+        {
+            Assert.AreEqual(0f, Records.FastestBoss());
+            Assert.IsTrue(Records.SubmitBossKill(60f));
+            Assert.IsFalse(Records.SubmitBossKill(60f), "a tie doesn't count");
+            Assert.IsFalse(Records.SubmitBossKill(75f));
+            Assert.IsTrue(Records.SubmitBossKill(42.5f));
+            Assert.AreEqual(42.5f, Records.FastestBoss(), 1e-4f);
+            Assert.AreEqual(0f, Records.FastestBoss(Difficulty.Hard), "HARD keeps its own");
+            Records.ResetAll();
+            Assert.AreEqual(0f, Records.FastestBoss());
+        }
+
+        [Test]
         public void Story_KeepsItsBestScore_AndFastestClear()
         {
             RecordResult lost = Records.Submit(Story(6, 2000, false, 120f));

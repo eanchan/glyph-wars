@@ -25,6 +25,10 @@ rules (unit-tested), `Gameplay` the MonoBehaviours, `Editor/GameContentBuilder.c
 
 ## Credits
 
-- Design and direction: Ean
-- Boss music: Roger
-- Level music: beats shared with the project by a friend (credit to be added)
+- Game design and coding: Ean (an AI-powered coding tool was also used for development)
+- Music: Andrew Koh and Roger
+
+## Tell us how it went
+
+Post your final build, your score, your biggest hit and your fastest kill of THE SUM (all on the end screen) in the
+comments on the [itch.io page](https://ean-with-an-e.itch.io/glyph-wars).

@@ -518,7 +518,13 @@ namespace GameOff.Game.UI
                 sb.Append($"wave {wave}/{loop.Waves.TotalWaves}{sep}{loop.Score.Kills} deleted{sep}{time}{sep}{money}");
             }
             if (loop.BossDefeated && !loop.IsEndless)
+            {
                 sb.Append($"\n<color=#{Hex(Palette.Sigma)}>THE SUM deleted in {loop.BossKillSeconds:0.0} s</color>");
+                // 2026-12-02 (playtest: "fastest boss kill should be in there as well as a metric").
+                float best = Records.FastestBoss(diff);
+                if (loop.NewFastestBoss) sb.Append($"{sep}<color=#{Hex(Palette.Record)}>FASTEST BOSS KILL!</color>");
+                else if (best > 0f) sb.Append($"{sep}<alpha=#B0>fastest {best:0.0} s<alpha=#FF>");
+            }
             else if (!won && loop.Boss != null && !loop.BossDefeated && loop.Waves.BossWaveNow)
                 sb.Append($"\n<color=#{Hex(Palette.SigmaHot)}>THE SUM held on at {Mathf.CeilToInt(loop.Boss.HpFraction * 100f)}%</color>");
             // Milestone 21: a loss to the subtotal says how close it was.
@@ -844,6 +850,7 @@ namespace GameOff.Game.UI
                 ("BULLETS THAT HIT", st.ShotsFired > 0 ? $"{st.ShotsHit:N0}  ({Mathf.RoundToInt(st.HitRate * 100f)}%)" : "0"),
                 ("DAMAGE DEALT", st.DamageDealt.ToString("N0")),
                 ("BIGGEST HIT", st.BiggestHit.ToString("N0")),
+                ("BOSS KILL", loop.BossDefeated && loop.BossKillSeconds > 0f ? $"{loop.BossKillSeconds:0.0} s" : "-"),
                 ("RUN TIME", Clock(loop.RunTime)),
             });
             y = Mathf.Max(colY[0], colY[1]) - PanelGap + 12f;

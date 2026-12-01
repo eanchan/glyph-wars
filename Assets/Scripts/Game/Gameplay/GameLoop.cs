@@ -451,6 +451,7 @@ namespace GameOff.Game.Gameplay
             if (IsTestMode) Mode = RunMode.Story;
             waves.Endless = Mode == RunMode.Endless && spawnRoster;
             _countsForRecords = spawnRoster && !IsTestMode;
+            NewFastestBoss = false;
             _recorded = false;
             RunTime = 0f;
             player.ControlsEnabled = true;
@@ -585,6 +586,8 @@ namespace GameOff.Game.Gameplay
         /// <summary>Σ was deleted this run, and how long the fight took (game seconds from the end of its intro).</summary>
         public bool BossDefeated { get; private set; }
         public float BossKillSeconds { get; private set; }
+        /// <summary>This run's kill of Σ beat <see cref="Records.FastestBoss"/>.</summary>
+        public bool NewFastestBoss { get; private set; }
         /// <summary>Σ appeared (the HUD's bar and banner listen).</summary>
         public event Action<SigmaBoss> BossAppeared;
         /// <summary>Σs deleted this run (endless brings it back every 10th wave).</summary>
@@ -646,6 +649,8 @@ namespace GameOff.Game.Gameplay
                     BossDefeated = true;
                     BossKills++;
                     BossKillSeconds = Boss != null ? Boss.FightSeconds : 0f;
+                    // 2026-12-02: the quickest kill is a record of its own (story runs that count).
+                    NewFastestBoss = _countsForRecords && !IsEndless && Records.SubmitBossKill(BossKillSeconds, waves.Difficulty);
                     // Its death plays out before the win: nothing can touch you meanwhile.
                     player.Damageable.GrantInvulnerability(SigmaRules.OutroSeconds + 3f);
                     break;

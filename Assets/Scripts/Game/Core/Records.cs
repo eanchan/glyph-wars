@@ -117,6 +117,8 @@ namespace GameOff.Game.Core
         private const string StoryScore = Prefix + "story.score";
         private const string StoryClear = Prefix + "story.clear";
         private const string StoryWins = Prefix + "story.wins";
+        /// <summary>2026-12-02: the quickest kill of THE SUM in a story run (seconds).</summary>
+        private const string BossKill = Prefix + "story.boss";
         /// <summary>Σ has been beaten (set by any story win since milestone 11, when it opened ENDLESS).</summary>
         private const string EndlessOpen = Prefix + "endless.unlocked";
         /// <summary>Milestone 24: wins over Σ as each letter (+ the letter).</summary>
@@ -174,7 +176,7 @@ namespace GameOff.Game.Core
             // Every mode's keys, and the ones an older save may hold (the old EASY's).
             foreach (string suffix in new[] { "", "." + DifficultyRules.Id(Difficulty.Hard), LegacyEasy })
             {
-                foreach (string k in new[] { EndlessWave, EndlessWaveLetter, EndlessWaveTime, EndlessScore, StoryScore, StoryClear, StoryWins })
+                foreach (string k in new[] { EndlessWave, EndlessWaveLetter, EndlessWaveTime, EndlessScore, StoryScore, StoryClear, StoryWins, BossKill })
                     s.DeleteKey(k + suffix);
                 for (char c = 'A'; c <= 'Z'; c++) s.DeleteKey(Prefix + "endless.wave." + c + suffix);
             }
@@ -200,6 +202,21 @@ namespace GameOff.Game.Core
         public static int BestScore(RunMode mode, Difficulty d = Difficulty.Regular) => Store.GetInt(K(mode == RunMode.Endless ? EndlessScore : StoryScore, d), 0);
         /// <summary>The quickest story win (seconds; 0 = never won).</summary>
         public static float FastestClear(Difficulty d = Difficulty.Regular) => Store.GetFloat(K(StoryClear, d), 0f);
+        /// <summary>The quickest kill of THE SUM (seconds; 0 = never deleted).</summary>
+        public static float FastestBoss(Difficulty d = Difficulty.Regular) => Store.GetFloat(K(BossKill, d), 0f);
+
+        /// <summary>Record a kill of THE SUM; true if it is the quickest yet (ties don't count).</summary>
+        public static bool SubmitBossKill(float seconds, Difficulty d = Difficulty.Regular)
+        {
+            if (seconds <= 0f) return false;
+            float prev = FastestBoss(d);
+            if (prev > 0f && seconds >= prev) return false;
+            Store.SetFloat(K(BossKill, d), seconds);
+            Store.Save();
+            Changed?.Invoke();
+            return true;
+        }
+
         public static int StoryWinCount(Difficulty d = Difficulty.Regular) => Store.GetInt(K(StoryWins, d), 0);
 
         /// <summary>
