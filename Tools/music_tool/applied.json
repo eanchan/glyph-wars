@@ -3,8 +3,14 @@
   "angels_beat": {
    "phase": 0.13561134593599578
   },
-  "dont_breathe_beat": {
-   "phase": 1.4048449388533721
+  "woodylite_no_vocals": {
+   "phase": 0.13532272041152563
+  },
+  "class_act_2_no_vocals": {
+   "phase": 0.28378771171171174
+  },
+  "meat_puppet": {
+   "phase": 0.169
   }
  },
  "slots": {
@@ -17,40 +23,31 @@
    "level": true,
    "track": "angels_beat",
    "start": 10.060759189284079,
-   "end": 24.160354824035398
-  },
-  "wave_01": {
-   "mode": "loop",
-   "xfade": 12,
-   "gain": 0,
-   "fadeIn": 5,
-   "fadeOut": 200,
-   "level": true,
-   "track": "woodylite_no_vocals",
-   "start": 14.28556,
-   "end": 52.06225
+   "end": 81.52182366139029
   },
   "wave_02": {
+   "track": "dont_breathe_beat",
+   "start": 14.492222222222221,
+   "end": 42.93666666666667,
    "mode": "loop",
    "xfade": 12,
    "gain": 0,
    "fadeIn": 5,
    "fadeOut": 200,
    "level": true,
-   "track": "class_act_2_no_vocals",
-   "start": 29.19962,
-   "end": 57.83638
+   "lead": 1.1588888888888889
   },
   "wave_03": {
+   "track": "class_act_2_no_vocals",
+   "start": 28.92,
+   "end": 48.02,
    "mode": "loop",
    "xfade": 12,
    "gain": 0,
    "fadeIn": 5,
    "fadeOut": 200,
    "level": true,
-   "track": "a_cat_party",
-   "start": 15.6887,
-   "end": 38.54584
+   "lead": 9.83
   },
   "wave_04": {
    "mode": "loop",
@@ -60,20 +57,21 @@
    "fadeOut": 200,
    "level": true,
    "track": "dont_breathe_beat",
-   "start": 8.515956049964483,
-   "end": 50.29373382774226,
-   "lead": 1.4048449388533721
+   "start": 90.04777777777777,
+   "end": 161.1588888888889,
+   "lead": null
   },
   "wave_05": {
+   "track": "class_act_2_no_vocals",
+   "start": 48.016484609086405,
+   "end": 95.7491815064611,
    "mode": "loop",
    "xfade": 12,
    "gain": 0,
    "fadeIn": 5,
    "fadeOut": 200,
    "level": true,
-   "track": "downdowndown_beat",
-   "start": 16.06161,
-   "end": 36.93118
+   "lead": 19.37686647066159
   },
   "wave_06": {
    "mode": "loop",
@@ -84,7 +82,8 @@
    "level": true,
    "track": "god_complex",
    "start": 54.4826,
-   "end": 74.7643
+   "end": 74.7643,
+   "lead": 40.96195204394211
   },
   "wave_07": {
    "mode": "loop",
@@ -94,30 +93,31 @@
    "fadeOut": 200,
    "level": true,
    "track": "meat_puppet",
-   "start": 4.83837,
-   "end": 23.9112
+   "start": 3.3534014465132027,
+   "end": 66.926
   },
   "wave_08": {
+   "track": "psylife",
+   "start": 60.35,
+   "end": 102.61,
    "mode": "loop",
    "xfade": 12,
    "gain": 0,
    "fadeIn": 5,
    "fadeOut": 200,
    "level": true,
-   "track": "the_kpop_model_no_vocals",
-   "start": 30.01754,
-   "end": 55.06647
+   "lead": 48.273
   },
   "wave_09": {
+   "track": "blood",
+   "start": 34.05278106508876,
+   "end": 68.13562130177515,
    "mode": "loop",
    "xfade": 12,
    "gain": 0,
    "fadeIn": 5,
    "fadeOut": 200,
-   "level": true,
-   "track": "psylife",
-   "start": 65.25362,
-   "end": 89.40457
+   "level": true
   },
   "boss_loop": {
    "mode": "loop",
@@ -127,9 +127,32 @@
    "fadeOut": 200,
    "level": false,
    "track": "roger",
-   "start": 10.735185714285713,
-   "end": 24.449471428571428,
+   "start": 6.878042857142857,
+   "end": 102.87804285714284,
    "lead": 0
+  },
+  "wave_01": {
+   "track": "psylife",
+   "start": 60.3481132668784,
+   "end": 102.61093519071727,
+   "mode": "loop",
+   "xfade": 12,
+   "gain": 0,
+   "fadeIn": 5,
+   "fadeOut": 200,
+   "level": true,
+   "lead": 48.27302128863872
+  },
+  "miniboss": {
+   "track": "roger",
+   "start": 6.88,
+   "end": 34.30661428571428,
+   "mode": "loop",
+   "xfade": 12,
+   "gain": 0,
+   "fadeIn": 5,
+   "fadeOut": 200,
+   "level": true
   }
  }
 }

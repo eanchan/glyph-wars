@@ -105,19 +105,19 @@ MonoBehaviour:
   - {fileID: 8300000, guid: 58310b7e029549049f2d0a9fd932abb9, type: 3}
   - {fileID: 8300000, guid: 44b5cfbc2181450cb96f1364cf83bbcd, type: 3}
   waveMusicIntro:
+  - {fileID: 8300000, guid: a528780ab567473785196314b1d9dd0f, type: 3}
+  - {fileID: 8300000, guid: 0db328b6a9f64d8b84bd77ea49a7edc4, type: 3}
+  - {fileID: 8300000, guid: d6dff1f8cab145cfbe54998e44556d0d, type: 3}
   - {fileID: 0}
+  - {fileID: 8300000, guid: 1b33bbd4f5d642c19e9cff437b01640f, type: 3}
+  - {fileID: 8300000, guid: ae0a599df9a74b0a97365d19086c7066, type: 3}
   - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
+  - {fileID: 8300000, guid: c7a51fbc9fb5415b8ab4ca0bc6b743e4, type: 3}
   - {fileID: 0}
   deathMusic: {fileID: 0}
-  miniBossMusic: {fileID: 0}
+  miniBossMusic: {fileID: 8300000, guid: b6b9e2c242a14fe09d0125c6b4c2e8c0, type: 3}
   miniBossMusicHead: {fileID: 0}
-  miniBossMusicDead: {fileID: 0}
+  miniBossMusicDead: {fileID: 8300000, guid: 801781083ca8494a9d62a3ac8e0d216e, type: 3}
   waveMusicDead:
   - {fileID: 8300000, guid: 616bb409e00d4854b0abda186e3821da, type: 3}
   - {fileID: 8300000, guid: 4ba2362080e242718bc3dbaf56599157, type: 3}
